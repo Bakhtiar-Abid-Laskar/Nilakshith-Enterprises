@@ -1,0 +1,428 @@
+export interface ServiceOfferItem {
+  title: string;
+  description: string;
+}
+
+export interface ServiceFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ServiceDefinition {
+  slug: string;
+  querySlug: string;
+  name: string;
+  shortName: string;
+  metaTitle: string;
+  metaDescription: string;
+  heroIntro: string;
+  overviewText: string;
+  imageSrc: string;
+  imageAlt: string;
+  offers: readonly ServiceOfferItem[];
+  faqs: readonly ServiceFaqItem[];
+  hasAmcAnchor?: boolean;
+}
+
+export const SERVICES_LIST: readonly ServiceDefinition[] = [
+  {
+    slug: 'network-infrastructure',
+    querySlug: 'network-infrastructure',
+    name: 'Network Infrastructure & IT Solutions',
+    shortName: 'Network Infrastructure',
+    metaTitle: 'Network Infrastructure & IT Solutions in Silchar',
+    metaDescription:
+      'LAN/WAN design, structured cabling, fiber optic splicing, router & firewall setup, and wireless networking in Silchar and Barak Valley.',
+    heroIntro:
+      'End-to-end LAN/WAN architecture, structured cabling, fiber optic splicing, and enterprise wireless networks engineered for offices, schools, and businesses across Silchar and Barak Valley.',
+    overviewText:
+      'Nilakshith Enterprise designs, installs, and maintains reliable local and wide-area network infrastructure for commercial, institutional, and residential premises in Silchar and Barak Valley.',
+    imageSrc: '/assets/img/services/network-infrastructure.webp',
+    imageAlt:
+      'Enterprise network rack, structured cabling, fiber optic splicing, and wireless access point illustration',
+    offers: [
+      {
+        title: 'LAN/WAN Network Design & Implementation',
+        description:
+          'Custom local and wide-area network planning and deployment tailored to your building layout and user capacity.',
+      },
+      {
+        title: 'Structured Network Cabling',
+        description:
+          'Neat, labeled Cat6/Cat6A cabling pathways with patch panels and wall jacks for reliable workstation and device connectivity.',
+      },
+      {
+        title: 'Fiber Optic Installation & Splicing',
+        description:
+          'Indoor and campus fiber optic cable laying, fusion splicing, termination, and link testing for high-capacity backbones.',
+      },
+      {
+        title: 'Enterprise Network Setup',
+        description:
+          'Complete multi-floor and multi-department office network deployments built for stability and clean segmentation.',
+      },
+      {
+        title: 'Router, Switch & Firewall Configuration',
+        description:
+          'Configuration of managed L2/L3 switches, VLAN segmentation, enterprise routers, and firewall security policies.',
+      },
+      {
+        title: 'Wi-Fi Solutions & Wireless Networking',
+        description:
+          'Deployment and tuning of commercial wireless access points for seamless indoor and campus coverage across your own network.',
+      },
+      {
+        title: 'Network Troubleshooting & Maintenance',
+        description:
+          'Fast fault isolation, cable and port testing, bottleneck diagnostics, and ongoing preventive network maintenance.',
+      },
+      {
+        title: 'Server Room & Rack Setup',
+        description:
+          'Organized wall-mount and floor-standing server racks with clean patch management, airflow, and UPS power routing.',
+      },
+      {
+        title: 'Network Expansion & Upgradation',
+        description:
+          'Scaling existing office networks with additional switches, fiber uplinks, and access points without disrupting operations.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you handle structured cabling for multi-floor offices and schools in Silchar?',
+        answer:
+          'Yes. We plan, lay, terminate, and label Cat6/Cat6A structured cabling and fiber optic uplinks for multi-floor offices, schools, clinics, and commercial buildings across Silchar and Barak Valley.',
+      },
+      {
+        question: 'Can you configure VLANs and separate guest wireless networks on our existing hardware?',
+        answer:
+          'Yes. We configure VLAN segmentation, managed switches, firewall rules, and wireless access points so staff, CCTV, and guest devices remain isolated and secure.',
+      },
+      {
+        question: 'Do you provide fiber optic splicing and server rack organization?',
+        answer:
+          'Yes. Our local Silchar technicians perform fiber optic splicing, patch-panel termination, and full server rack cleanup and setup.',
+      },
+      {
+        question: 'How quickly can your team inspect a site in Silchar?',
+        answer:
+          'We offer same-day response during business hours (Mon–Sat, 9 AM – 7 PM) for site surveys and network troubleshooting across Silchar.',
+      },
+    ],
+  },
+  {
+    slug: 'cctv-security',
+    querySlug: 'cctv-security',
+    name: 'CCTV & Security Surveillance Solutions',
+    shortName: 'CCTV & Security',
+    metaTitle: 'CCTV & Security Surveillance in Silchar | Nilakshith',
+    metaDescription:
+      'IP and HD CCTV camera installation, NVR/DVR setup, remote mobile viewing, access control, and CCTV AMC in Silchar and Barak Valley.',
+    heroIntro:
+      'Complete indoor and outdoor surveillance systems with IP and HD cameras, NVR/DVR recording, smartphone monitoring, access control, and Annual Maintenance Contracts across Silchar and Barak Valley.',
+    overviewText:
+      'Nilakshith Enterprise delivers end-to-end CCTV installation, system configuration, and preventive AMC servicing for homes, shops, warehouses, schools, and offices in Silchar and Barak Valley.',
+    imageSrc: '/assets/img/services/cctv-security.webp',
+    imageAlt:
+      'IP and HD CCTV security cameras, NVR recording unit, and access control shield illustration',
+    hasAmcAnchor: true,
+    offers: [
+      {
+        title: 'IP Camera Installation',
+        description:
+          'High-clarity PoE IP camera deployments with clean cabling for crisp indoor and perimeter surveillance.',
+      },
+      {
+        title: 'HD CCTV Camera Installation',
+        description:
+          'Reliable analog HD dome and bullet camera setups suited for shops, residences, and commercial corridors.',
+      },
+      {
+        title: 'NVR/DVR Installation & Configuration',
+        description:
+          'Complete recorder setup, surveillance hard drive installation, motion alerts, and retention schedule configuration.',
+      },
+      {
+        title: 'Remote Mobile Surveillance Setup',
+        description:
+          'Secure app configuration so you can view live feeds and playback recordings directly from your phone.',
+      },
+      {
+        title: 'Video Monitoring Solutions',
+        description:
+          'Multi-screen local monitoring setups for security desks, reception counters, and warehouse control rooms.',
+      },
+      {
+        title: 'CCTV Maintenance & Troubleshooting',
+        description:
+          'Prompt repair of camera feeds, power supplies, BNC/RJ45 connectors, and recorder storage issues.',
+      },
+      {
+        title: 'Commercial & Residential Surveillance',
+        description:
+          'Tailored blind-spot coverage plans for homes, apartments, retail showrooms, offices, and institutions.',
+      },
+      {
+        title: 'Access Control & Security Integration',
+        description:
+          'Integration of biometric/card access control and entry security hardware alongside your surveillance system.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I view my CCTV cameras from my mobile phone?',
+        answer:
+          'Yes. During installation we configure the NVR/DVR mobile app on your smartphone so you can view live feeds and recorded footage remotely.',
+      },
+      {
+        question: 'Do you install both IP cameras and HD CCTV cameras?',
+        answer:
+          'Yes. We install both PoE IP camera systems and HD analog DVR camera setups depending on your site layout and coverage requirements.',
+      },
+      {
+        question: 'What is covered under your CCTV Annual Maintenance Contract (AMC)?',
+        answer:
+          'Our CCTV AMC covers scheduled preventive checkups, lens cleaning, connector and cable inspection, NVR/DVR health verification, and priority fault resolution.',
+      },
+      {
+        question: 'Do you provide a site survey before CCTV installation in Silchar?',
+        answer:
+          'Yes. Contact our Silchar team to schedule a site assessment so we can recommend camera angles, recorder capacity, and cabling routes.',
+      },
+    ],
+  },
+  {
+    slug: 'website-design',
+    querySlug: 'website-design',
+    name: 'Website Design & Development',
+    shortName: 'Website Design',
+    metaTitle: 'Website Design & Development in Silchar | Nilakshith',
+    metaDescription:
+      'Business, corporate, e-commerce, and WordPress website design, domain & hosting assistance, redesign, and speed optimization in Silchar.',
+    heroIntro:
+      'Responsive, fast-loading business websites, corporate portals, e-commerce stores, and WordPress sites designed and maintained for organizations in Silchar and Barak Valley.',
+    overviewText:
+      'Nilakshith Enterprise builds modern, mobile-friendly websites with clean navigation, domain and hosting setup assistance, and ongoing maintenance for local businesses and institutions.',
+    imageSrc: '/assets/img/services/website-design.webp',
+    imageAlt:
+      'Responsive business website design on desktop and mobile with performance optimization gauge',
+    offers: [
+      {
+        title: 'Business Website Design',
+        description:
+          'Clean, conversion-focused websites tailored for local businesses, clinics, service providers, and shops.',
+      },
+      {
+        title: 'Corporate Website Development',
+        description:
+          'Structured multi-page corporate websites presenting your company profile, services, and enquiry workflows clearly.',
+      },
+      {
+        title: 'E-commerce Website Development',
+        description:
+          'Product catalogs, shopping carts, and organized storefront layouts built for smooth customer browsing and ordering.',
+      },
+      {
+        title: 'Responsive Website Design',
+        description:
+          'Layouts tested across mobile phones, tablets, and desktop screens so visitors get a consistent experience everywhere.',
+      },
+      {
+        title: 'WordPress Website Development',
+        description:
+          'Custom WordPress setups that let your team update pages, announcements, and blog articles easily.',
+      },
+      {
+        title: 'Domain Registration & Web Hosting Assistance',
+        description:
+          'Guidance and setup support for registering your domain name, configuring DNS records, and provisioning web hosting.',
+      },
+      {
+        title: 'Website Redesign & Maintenance',
+        description:
+          'Modernizing outdated websites with improved layouts, updated content, security updates, and routine backups.',
+      },
+      {
+        title: 'Website Speed & Performance Optimization',
+        description:
+          'Asset compression, clean code structure, and caching improvements to help your website pages load faster.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Will my website work properly on mobile phones and tablets?',
+        answer:
+          'Yes. Every website we build uses responsive design so text, navigation, and enquiry forms adapt cleanly to mobile, tablet, and desktop screens.',
+      },
+      {
+        question: 'Can you help if we do not have a domain name or hosting yet?',
+        answer:
+          'Yes. We provide domain registration and web hosting assistance, including DNS setup and SSL configuration.',
+      },
+      {
+        question: 'Can you redesign an existing outdated website without losing our pages?',
+        answer:
+          'Yes. We handle website redesigns carefully, preserving important pages and setting up clean redirects where URLs change.',
+      },
+      {
+        question: 'Do you build WordPress and e-commerce websites?',
+        answer:
+          'Yes. We develop business websites, corporate sites, WordPress websites, and e-commerce storefronts tailored to your requirements.',
+      },
+    ],
+  },
+  {
+    slug: 'it-support',
+    querySlug: 'it-support',
+    name: 'IT Support & Technical Services',
+    shortName: 'IT Support',
+    metaTitle: 'IT Support & Technical Services in Silchar | Nilakshith',
+    metaDescription:
+      'Office IT setup, computer hardware installation, network monitoring, IT AMC contracts, and institutional IT support in Silchar and Barak Valley.',
+    heroIntro:
+      'Reliable computer setup, office IT maintenance, hardware troubleshooting, IT AMC contracts, and institutional technical support from our local Silchar engineering team.',
+    overviewText:
+      'Nilakshith Enterprise keeps your workstations, printers, switches, and office IT systems running smoothly with responsive on-site technical support and Annual Maintenance Contracts.',
+    imageSrc: '/assets/img/services/it-support.webp',
+    imageAlt:
+      'Computer workstation setup, hardware diagnostics, and IT support maintenance illustration',
+    offers: [
+      {
+        title: 'Computer & IT Infrastructure Setup',
+        description:
+          'End-to-end deployment of desktops, laptops, printers, UPS backups, and shared office peripherals.',
+      },
+      {
+        title: 'Office IT Setup & Maintenance',
+        description:
+          'Complete workstation readiness, software configuration, and routine preventive checkups for growing offices.',
+      },
+      {
+        title: 'Hardware Installation & Troubleshooting',
+        description:
+          'Diagnosis and replacement of faulty drives, memory, power supplies, network cards, and office peripherals.',
+      },
+      {
+        title: 'Network Monitoring & Support',
+        description:
+          'Proactive internal network health checks, switch port diagnostics, and fast resolution of office LAN issues.',
+      },
+      {
+        title: 'IT AMC (Annual Maintenance Contracts)',
+        description:
+          'Predictable year-round preventive maintenance and priority on-site support for your computers and IT assets.',
+      },
+      {
+        title: 'Technical Consultation',
+        description:
+          'Practical hardware and infrastructure guidance before you purchase equipment or expand your workspace.',
+      },
+      {
+        title: 'Institutional IT Infrastructure Support',
+        description:
+          'Dedicated technical support for computer labs, administrative blocks, schools, colleges, and clinics.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What does an IT AMC include for offices and institutions?',
+        answer:
+          'Our IT AMC includes scheduled preventive maintenance visits, workstation and peripheral troubleshooting, internal network checks, and priority response from our Silchar team.',
+      },
+      {
+        question: 'Can you set up an entire new office or computer lab from scratch?',
+        answer:
+          'Yes. We handle desktop and peripheral installation, UPS power planning, cabling, and local network readiness for offices and educational institutions.',
+      },
+      {
+        question: 'Do you offer one-time hardware troubleshooting as well as AMC?',
+        answer:
+          'Yes. You can book a one-time on-site service visit or choose an Annual Maintenance Contract for ongoing coverage.',
+      },
+      {
+        question: 'Which areas do you cover for on-site IT support?',
+        answer:
+          'Our technicians serve Silchar and surrounding areas across Cachar and Barak Valley.',
+      },
+    ],
+  },
+  {
+    slug: 'solar-energy',
+    querySlug: 'solar-energy',
+    name: 'Solar Energy Solutions',
+    shortName: 'Solar Energy',
+    metaTitle: 'Solar Energy Solutions in Silchar | Nilakshith',
+    metaDescription:
+      'On-grid, off-grid, and hybrid solar power systems, residential & commercial solar installation, solar water pumps, and street lighting in Silchar.',
+    heroIntro:
+      'On-grid, off-grid, and hybrid solar power systems, solar water pumps, and solar street lighting designed and installed for homes, businesses, and institutions in Silchar and Barak Valley.',
+    overviewText:
+      'Nilakshith Enterprise delivers practical solar consultation, system sizing, and clean rooftop or ground-mount installations tailored to residential and commercial energy needs in Barak Valley.',
+    imageSrc: '/assets/img/services/solar-energy.webp',
+    imageAlt:
+      'Rooftop solar panels, inverter system, and clean solar energy illustration',
+    offers: [
+      {
+        title: 'On-grid Solar Power Systems',
+        description:
+          'Grid-tied solar installations designed to offset daytime electricity consumption for homes and commercial buildings.',
+      },
+      {
+        title: 'Off-grid Solar Power Systems',
+        description:
+          'Independent solar and battery backup systems for reliable power in areas with frequent outages or no grid access.',
+      },
+      {
+        title: 'Hybrid Solar Solutions',
+        description:
+          'Combined grid and battery storage systems providing both daytime savings and seamless backup during power cuts.',
+      },
+      {
+        title: 'Residential & Commercial Solar Installation',
+        description:
+          'End-to-end rooftop mounting, inverter wiring, earthing, and safety protection for houses, offices, and shops.',
+      },
+      {
+        title: 'Solar Water Pumps',
+        description:
+          'Solar-powered pumping setups suited for agricultural, residential, and institutional water supply requirements.',
+      },
+      {
+        title: 'Solar Street Lighting',
+        description:
+          'Standalone solar street and campus lighting fixtures for residential lanes, commercial yards, and institutions.',
+      },
+      {
+        title: 'Solar Consultation & Project Assistance',
+        description:
+          'Site assessment, shadow analysis, load evaluation, and system planning before installation begins.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which solar system is better for Silchar: on-grid, off-grid, or hybrid?',
+        answer:
+          'On-grid suits premises with stable grid power looking to reduce electricity bills, off-grid fits locations needing full battery backup, and hybrid combines both. We assess your usage during a consultation.',
+      },
+      {
+        question: 'Do you handle both residential and commercial solar installations?',
+        answer:
+          'Yes. We design and install solar systems for individual homes, shops, offices, schools, and commercial facilities across Silchar and Barak Valley.',
+      },
+      {
+        question: 'Do you install solar water pumps and solar street lights?',
+        answer:
+          'Yes. Alongside rooftop solar power systems, we supply and install solar water pumps and standalone solar street lighting.',
+      },
+      {
+        question: 'How do I get started with a solar site survey?',
+        answer:
+          'Submit an enquiry with your property type and optional monthly electricity bill, or call +91 97068 17032 to schedule a consultation.',
+      },
+    ],
+  },
+];
+
+export function getServiceBySlug(slug: string): ServiceDefinition | undefined {
+  return SERVICES_LIST.find((s) => s.slug === slug);
+}

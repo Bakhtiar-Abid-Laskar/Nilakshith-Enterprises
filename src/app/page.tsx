@@ -99,7 +99,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="hero" aria-label="Introduction">
         <div className="container">
-          <div className="hero__grid">
+          <div className="hero__inner">
             <div className="hero__content">
               <div className="hero__badge animate-load hero-badge-fade">
                 <span className="hero__badge-dot" aria-hidden="true" />
@@ -135,18 +135,20 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="hero__stats animate-load hero-subtext-fade-in">
-                <div className="hero__stat">
+              <div className="hero__stats-row animate-load hero-subtext-fade-in">
+                <div className="hero__stat-item">
                   <span className="hero__stat-number">500+</span>
                   <span className="hero__stat-label">Active customers</span>
                 </div>
-                <div className="hero__stat">
+                <span className="hero__stat-divider" aria-hidden="true">|</span>
+                <div className="hero__stat-item">
                   <span className="hero__stat-number" data-count-up="10" data-suffix="+">
                     10+
                   </span>
                   <span className="hero__stat-label">Years of experience</span>
                 </div>
-                <div className="hero__stat">
+                <span className="hero__stat-divider" aria-hidden="true">|</span>
+                <div className="hero__stat-item">
                   <span className="hero__stat-number">Same-Day</span>
                   <span className="hero__stat-label">Local response</span>
                 </div>

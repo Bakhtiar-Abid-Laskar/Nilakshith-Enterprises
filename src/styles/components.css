@@ -230,6 +230,7 @@
   .btn-group {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     gap: 12px !important;
     align-items: center !important;
     flex-wrap: nowrap !important;

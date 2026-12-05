@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Home Page Styles — Signal Line Architecture
+   ========================================================================== */
+
+/* ---------- 1. Invariant 2-Column Hero (never stacks, 360px+) ---------- */
+.ne-hero {
+  background: var(--paper);
+  padding: clamp(24px, 4vw, 64px) 0 clamp(32px, 5vw, 72px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 48px);
+}
+
+.ne-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  background: var(--white);
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 1.4vw, 0.75rem);
+  color: var(--ink-900);
+  letter-spacing: 0.04em;
+  margin-bottom: clamp(10px, 2vw, 18px);
+  max-width: 100%;
+}
+
+.ne-hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22);
+}
+
+.ne-hero__h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-950);
+  margin: 0 0 clamp(10px, 2vw, 18px);
+}
+
+.ne-hero__solar-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.ne-hero__solar-underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.06em;
+  height: 0.22em;
+  background: var(--sun-500);
+  z-index: -1;
+  transform: rotate(-1.2deg);
+  border-radius: 2px;
+}
+
+.ne-hero__subtext {
+  font-size: clamp(0.8125rem, 1.5vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--ink-700);
+  margin: 0 0 clamp(14px, 2.5vw, 24px);
+  max-width: 56ch;
+}
+
+.ne-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(16px, 3vw, 28px);
+}
+
+@media (max-width: 639px) {
+  .ne-hero__ctas .ds-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* 3-cell Trust Row (no orphan "Same-Day") */
+.ne-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+  padding-top: clamp(12px, 2vw, 18px);
+  border-top: 1px solid var(--hairline);
+}
+
+.ne-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ne-hero__stat-val {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  color: var(--ink-950);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.ne-hero__stat-lbl {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+  color: var(--ink-700);
+  line-height: 1.25;
+}
+
+.ne-hero__visual {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---------- 2. Asymmetric 6-Service Showcase ---------- */
+.ne-services-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .ne-services-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ne-service-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 3vw, 36px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .ne-service-featured {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.ne-service-solar-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  background: var(--paper-2);
+  border: 1px solid var(--hairline-strong);
+  border-left: 4px solid var(--sun-500);
+  border-radius: var(--r-md);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+@media (min-width: 768px) {
+  .ne-service-solar-row {
+    grid-template-columns: 140px 1fr auto;
+  }
+}
+
+/* ---------- 3. Dark Ink Stats Band ---------- */
+.ne-stats-band {
+  background: var(--ink-950);
+  color: var(--white);
+  padding: clamp(36px, 5vw, 56px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ne-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .ne-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ne-stats-cell {
+  padding-left: 16px;
+  border-left: 2px solid var(--blue-600);
+}
+
+.ne-stats-cell__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ne-stats-cell__lbl {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-top: 6px;
+}
+
+/* ---------- 4. Signal Line How It Works ---------- */
+.ne-process-wrap {
+  position: relative;
+  margin-top: 32px;
+}
+
+.ne-process-svg {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ne-process-svg {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+}
+
+.ne-process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .ne-process-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.ne-process-step {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+
+/* ---------- 5. Sticky 2-Column FAQ ---------- */
+.ne-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .ne-faq-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ne-faq-sticky {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+/* ---------- 6. Closing CTA + Contact Split ---------- */
+.ne-closing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ne-closing-grid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 48px;
+  }
+}
+
+/* ---------- 7. Full-width FAQ row fix ---------- */
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}

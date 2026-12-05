@@ -64,26 +64,13 @@ export function ConsentIframe({
   if (facadeImage) {
     return (
       <div
-        role="button"
-        tabIndex={0}
-        onClick={() => {
-          if (allowed) setLoaded(true);
-          else window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'));
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            if (allowed) setLoaded(true);
-            else window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'));
-          }
-        }}
         style={{
-          border: '1px solid var(--color-border)',
-          borderRadius: 'var(--radius-lg)',
+          border: '1px solid var(--hairline-strong)',
+          borderRadius: 'var(--r-md)',
           overflow: 'hidden',
           height,
           position: 'relative',
-          cursor: 'pointer',
+          background: 'var(--paper-2)',
           ...style,
         }}
       >
@@ -101,14 +88,65 @@ export function ConsentIframe({
             position: 'absolute',
             inset: 0,
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(0,0,0,0.15)',
+            flexDirection: 'column',
+            justifyContent: 'flex-end',
+            padding: '14px',
+            background:
+              'linear-gradient(180deg, rgba(10,16,32,0.06) 0%, rgba(10,16,32,0.72) 100%)',
           }}
         >
-          <span className="btn btn--primary" style={{ pointerEvents: 'none' }}>
-            {allowed ? 'View Interactive Map' : 'Enable Functional Cookies to View Map'}
-          </span>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+              background: 'rgba(255,255,255,0.96)',
+              padding: '10px 12px',
+              borderRadius: 'var(--r-sm)',
+              border: '1px solid var(--hairline)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: 'var(--blue-600)',
+                }}
+              >
+                Silchar Office · 24.80°N, 92.78°E
+              </div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink-950)' }}>
+                Kathal Road, Rangirkhari, Silchar 788005
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <a
+                href="https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ds-btn ds-btn--secondary"
+                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '0.8rem' }}
+              >
+                Open Maps →
+              </a>
+              <button
+                type="button"
+                className="ds-btn ds-btn--primary"
+                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '0.8rem' }}
+                onClick={() => {
+                  if (allowed) setLoaded(true);
+                  else window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'));
+                }}
+              >
+                {allowed ? 'Load Interactive Map' : 'Enable Map Embed'}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );

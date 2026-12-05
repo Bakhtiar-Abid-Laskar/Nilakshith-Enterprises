@@ -10,24 +10,50 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content">
-      <section className="section" style={{ paddingTop: 'var(--space-10)', textAlign: 'center' }}>
-        <div className="container" style={{ maxWidth: '640px' }}>
-          <span className="eyebrow">404 Error</span>
-          <h1 style={{ marginBottom: 'var(--space-3)' }}>Page Not Found</h1>
-          <p style={{ marginBottom: 'var(--space-5)', color: 'var(--color-text-secondary)' }}>
-            The link may have moved or been updated. Try searching or visit our service pages below.
+    <main id="main-content" className="ds-surface-paper">
+      <section className="ds-section" style={{ textAlign: 'center' }}>
+        <div className="ds-container" style={{ maxWidth: '640px' }}>
+          <svg
+            viewBox="0 0 360 36"
+            width="280"
+            height="28"
+            aria-hidden="true"
+            style={{ margin: '0 auto 18px', display: 'block' }}
+          >
+            <line x1="8" y1="18" x2="148" y2="18" stroke="#1A4FBF" strokeWidth="2.5" />
+            <line
+              x1="158"
+              y1="18"
+              x2="202"
+              y2="18"
+              stroke="#F5A524"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+            />
+            <line x1="212" y1="18" x2="352" y2="18" stroke="#1A4FBF" strokeWidth="2.5" />
+            <circle cx="148" cy="18" r="5" fill="#1A4FBF" />
+            <circle cx="212" cy="18" r="5" fill="#F5A524" />
+          </svg>
+
+          <span className="ds-spec-caption">404 · SIGNAL INTERRUPTED</span>
+          <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+            Page Not Found
+          </h1>
+          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
+            The link may have moved or been updated. Try searching or visit our service pages
+            below.
           </p>
+
           <form
             action="/search"
             method="get"
             role="search"
             style={{
               display: 'flex',
-              gap: 'var(--space-2)',
+              gap: '8px',
               justifyContent: 'center',
               flexWrap: 'wrap',
-              marginBottom: 'var(--space-5)',
+              margin: '24px 0',
             }}
           >
             <label htmlFor="error-search-input" className="sr-only">
@@ -37,25 +63,26 @@ export default function NotFound() {
               id="error-search-input"
               name="q"
               type="search"
-              className="form-input"
+              className="ds-input"
               placeholder="Search network, CCTV, website, IT support, solar..."
               style={{ flex: '1 1 240px', maxWidth: '340px' }}
             />
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="ds-btn ds-btn--primary">
               Search
             </button>
           </form>
-          <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/" className="btn btn--outline">
+
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/" className="ds-btn ds-btn--secondary">
               Home
             </Link>
-            <Link href="/services" className="btn btn--outline">
+            <Link href="/services" className="ds-btn ds-btn--secondary">
               All Services
             </Link>
-            <Link href="/cctv-security" className="btn btn--outline">
+            <Link href="/cctv-security" className="ds-btn ds-btn--secondary">
               CCTV &amp; Security
             </Link>
-            <Link href="/contact" className="btn btn--primary">
+            <Link href="/contact" className="ds-btn ds-btn--primary">
               Contact Us
             </Link>
           </div>

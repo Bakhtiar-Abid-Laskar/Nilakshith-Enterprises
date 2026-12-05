@@ -304,8 +304,31 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
     );
   }
 
+  const step1Done = Boolean(name.trim() && phone.trim());
+  const step2Done = Boolean(service);
+  const step3Done = Boolean(address.trim() && pincode.trim());
+  const step4Done = Boolean(timeSlot);
+
   return (
     <form id="enquiry-form" className="enquiry-form" noValidate onSubmit={handleSubmit}>
+      <div className="ne-form-progress" aria-label="Form progress">
+        <div className={`ne-form-progress__step${step1Done ? ' is-done' : ''}`}>
+          <span className="ne-form-progress__bar" />
+          <span className="ne-form-progress__label">01 Personal</span>
+        </div>
+        <div className={`ne-form-progress__step${step2Done ? ' is-done' : ''}`}>
+          <span className="ne-form-progress__bar" />
+          <span className="ne-form-progress__label">02 Service</span>
+        </div>
+        <div className={`ne-form-progress__step${step3Done ? ' is-done' : ''}`}>
+          <span className="ne-form-progress__bar" />
+          <span className="ne-form-progress__label">03 Address</span>
+        </div>
+        <div className={`ne-form-progress__step${step4Done ? ' is-done' : ''}`}>
+          <span className="ne-form-progress__bar" />
+          <span className="ne-form-progress__label">04 Preferences</span>
+        </div>
+      </div>
       <input
         type="text"
         name="website_url"
@@ -841,29 +864,24 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
         <div className="form-group">
           <label className="form-label">Is this your first time using our services?</label>
-          <div className="radio-group">
-            <label className="radio-label">
-              <input
-                type="radio"
-                name={CONTACT_FORM_FIELDS.newCustomer}
-                value="Yes, I am a new customer"
-                checked={newCustomer === 'Yes, I am a new customer'}
-                onChange={(e) => setNewCustomer(e.target.value)}
-              />
-              <span className="radio-circle" />
-              <span className="radio-text">Yes, I am a new customer</span>
-            </label>
-            <label className="radio-label">
-              <input
-                type="radio"
-                name={CONTACT_FORM_FIELDS.newCustomer}
-                value="No, I am an existing customer"
-                checked={newCustomer === 'No, I am an existing customer'}
-                onChange={(e) => setNewCustomer(e.target.value)}
-              />
-              <span className="radio-circle" />
-              <span className="radio-text">No, I am an existing customer</span>
-            </label>
+          <input type="hidden" name={CONTACT_FORM_FIELDS.newCustomer} value={newCustomer} />
+          <div className="ds-segmented" role="group" aria-label="Customer status">
+            <button
+              type="button"
+              className="ds-segmented__btn"
+              aria-pressed={newCustomer === 'Yes, I am a new customer'}
+              onClick={() => setNewCustomer('Yes, I am a new customer')}
+            >
+              New Customer
+            </button>
+            <button
+              type="button"
+              className="ds-segmented__btn"
+              aria-pressed={newCustomer === 'No, I am an existing customer'}
+              onClick={() => setNewCustomer('No, I am an existing customer')}
+            >
+              Existing Customer
+            </button>
           </div>
         </div>
       </div>
@@ -880,7 +898,8 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
       <button
         type="submit"
-        className="btn btn--primary btn--full form-submit-btn"
+        className="ds-btn ds-btn--primary"
+        style={{ width: '100%' }}
         disabled={submitting}
       >
         <span className="btn-text">{submitting ? 'Submitting...' : 'Submit Enquiry'}</span>

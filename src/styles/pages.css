@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Secondary Pages — About, Contact, Blog, Legal, Search, 404/500
+   Signal Line Design System
+   ========================================================================== */
+
+.ne-page-hero {
+  background: var(--paper);
+  padding: clamp(24px, 4vw, 52px) 0 clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-page-hero__inner {
+  max-width: 780px;
+}
+
+.ne-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-700);
+  margin-bottom: 14px;
+}
+
+.ne-breadcrumb a {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.ne-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Contact 2-Col + Sticky Sidebar ---------- */
+.ne-contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ne-contact-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+  }
+
+  .ne-contact-sidebar {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.ne-form-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-form-progress__step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ne-form-progress__bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  transition: background 180ms var(--ease-out);
+}
+
+.ne-form-progress__step.is-done .ne-form-progress__bar {
+  background: var(--blue-600);
+}
+
+.ne-form-progress__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+}
+
+.ne-form-progress__step.is-done .ne-form-progress__label {
+  color: var(--blue-600);
+  font-weight: 600;
+}
+
+/* ---------- About Grids ---------- */
+.ne-about-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .ne-about-split {
+    grid-template-columns: 0.42fr 0.58fr;
+    gap: 48px;
+  }
+}
+
+.ne-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .ne-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ne-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .ne-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ne-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Blog Progress & Editorial Article ---------- */
+.ne-reading-progress {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 98;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ne-reading-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-600), var(--sun-500));
+  width: 0%;
+  transition: width 80ms linear;
+}
+
+.ne-blog-shell {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 32px var(--container-pad) 64px;
+}
+
+.ne-blog-shell .page-hero {
+  background: transparent;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-blog-shell .section {
+  padding: 28px 0 0;
+}
+
+/* ---------- Legal Sticky TOC + Prose ---------- */
+.ne-legal-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.ne-legal-layout > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .ne-legal-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .ne-legal-toc {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.ne-legal-toc__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 2px solid var(--hairline);
+  padding-left: 12px;
+}
+
+.ne-legal-toc__list a {
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  text-decoration: none;
+}
+
+.ne-legal-toc__list a:hover {
+  color: var(--blue-600);
+}

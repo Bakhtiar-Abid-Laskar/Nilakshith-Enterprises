@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export default function ErrorPage({
   reset,
@@ -9,32 +10,35 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main id="main-content">
-      <section className="section" style={{ paddingTop: 'var(--space-10)', textAlign: 'center' }}>
-        <div className="container" style={{ maxWidth: '620px' }}>
-          <span className="eyebrow">500 Error</span>
-          <h1 style={{ marginBottom: 'var(--space-3)' }}>Something Went Wrong</h1>
-          <p style={{ marginBottom: 'var(--space-5)', color: 'var(--color-text-secondary)' }}>
+    <main id="main-content" className="ds-surface-paper">
+      <section className="ds-section" style={{ textAlign: 'center' }}>
+        <div className="ds-container" style={{ maxWidth: '620px' }}>
+          <span className="ds-spec-caption">500 · TEMPORARY FAULT</span>
+          <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+            Something Went Wrong
+          </h1>
+          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
             Please refresh in a moment. If you need urgent network, CCTV, IT support, or solar
             assistance in Silchar, call us directly or message on WhatsApp.
           </p>
-          <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button type="button" onClick={() => reset()} className="btn btn--outline">
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '24px' }}>
+            <button type="button" onClick={() => reset()} className="ds-btn ds-btn--secondary">
               Try Again
             </button>
-            <Link href="/" className="btn btn--outline">
+            <Link href="/" className="ds-btn ds-btn--secondary">
               Back to Home
             </Link>
-            <a href="tel:+919706817032" className="btn btn--primary">
+            <a href="tel:+919706817032" className="ds-btn ds-btn--primary">
               Call +91 97068 17032
             </a>
             <a
               href="https://wa.me/919706817032?text=Hi%2C%20I%20need%20support."
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--whatsapp"
+              className="ds-btn ds-btn--whatsapp"
             >
-              WhatsApp Us
+              <WhatsAppIcon size={16} />
+              <span>WhatsApp Us</span>
             </a>
           </div>
         </div>

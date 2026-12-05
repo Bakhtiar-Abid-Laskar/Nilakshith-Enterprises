@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import '@/styles/pages.css';
+import { BlogProgressBar } from '@/components/BlogProgressBar';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/content/blog';
 import { JsonLd } from '@/lib/jsonld';
 
@@ -39,12 +41,39 @@ export default async function BlogPostPage({
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
 
+  const wordCount = post.mainHtml.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+  const readMins = Math.max(2, Math.ceil(wordCount / 190));
+
   return (
-    <main id="main-content">
+    <main id="main-content" className="ds-surface-white">
+      <BlogProgressBar />
       {post.jsonLd.map((ld, idx) => (
         <JsonLd key={idx} data={ld} />
       ))}
-      <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />
+
+      <div className="ne-blog-shell">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '10px 14px',
+            background: 'var(--paper)',
+            border: '1px solid var(--hairline)',
+            borderRadius: 'var(--r-sm)',
+            marginBottom: '20px',
+          }}
+        >
+          <span className="ds-spec-caption">ESTIMATED READING TIME · {readMins} MIN</span>
+          <span className="ds-spec-caption">
+            [PLACEHOLDER: Awaiting named author bio &amp; technical reviewer sign-off]
+          </span>
+        </div>
+
+        <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />
+      </div>
     </main>
   );
 }

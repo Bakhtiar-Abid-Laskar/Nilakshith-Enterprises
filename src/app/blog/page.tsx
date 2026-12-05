@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { JsonLd } from '@/lib/jsonld';
+import '@/styles/pages.css';
 import { SITE } from '@/content/site';
+import { JsonLd } from '@/lib/jsonld';
 
 export const metadata: Metadata = {
   title: 'CCTV, Network & IT Guides | Nilakshith Blog',
@@ -19,6 +20,37 @@ export const metadata: Metadata = {
   },
 };
 
+const BLOG_INDEX_CARDS = [
+  {
+    tag: 'CCTV · DEC 6, 2026',
+    title: 'How Many CCTV Cameras Does a Home or Shop Need?',
+    desc: 'A practical blind-spot checklist, camera placement map, and hard-disk storage guide.',
+    href: '/blog/how-many-cctv-cameras-home-shop-silchar',
+    readTime: '4 min read',
+  },
+  {
+    tag: 'CCTV HARDWARE · DEC 6, 2026',
+    title: 'Hikvision vs. Dahua vs. CP Plus in Assam',
+    desc: "What matters in Assam's monsoon humidity and voltage fluctuations when picking a camera ecosystem.",
+    href: '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+    readTime: '5 min read',
+  },
+  {
+    tag: 'NETWORKING · DEC 6, 2026',
+    title: 'Why Office Wireless Drops Under Load — And How VLANs Fix It',
+    desc: 'Fixing single-unit congestion, concrete wall dead zones, and guest isolation with managed access points and VLANs.',
+    href: '/blog/why-office-wifi-drops-vlan-access-points',
+    readTime: '4 min read',
+  },
+  {
+    tag: 'AMC & SUPPORT · DEC 6, 2026',
+    title: 'What to Check Before Signing an IT or CCTV AMC',
+    desc: 'Response windows, spare-part exclusions, and preventive visit schedules to verify in writing.',
+    href: '/blog/what-to-check-before-signing-amc-barak-valley',
+    readTime: '4 min read',
+  },
+] as const;
+
 export default function BlogIndexPage() {
   return (
     <main id="main-content">
@@ -32,16 +64,19 @@ export default function BlogIndexPage() {
         }}
       />
 
-      <section className="page-hero">
-        <div className="container">
-          <div className="page-hero__inner">
-            <nav aria-label="Breadcrumb" className="breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span>{' '}
+      <section className="ne-page-hero">
+        <div className="ds-container">
+          <div className="ne-page-hero__inner">
+            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
               <span aria-current="page">Blog</span>
             </nav>
-            <span className="eyebrow">Guides &amp; Local Tips</span>
-            <h1>CCTV, Network &amp; IT Guides for Silchar</h1>
-            <p>
+            <span className="ds-spec-caption">GUIDES &amp; LOCAL TIPS</span>
+            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+              CCTV, Network &amp; IT Guides for Silchar
+            </h1>
+            <p className="ds-body" style={{ marginTop: '12px' }}>
               Practical, field-tested advice for homes, shops, schools, and offices in Silchar and
               Barak Valley.
             </p>
@@ -49,111 +84,30 @@ export default function BlogIndexPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="services-grid">
-            <article className="service-card">
-              <span
-                style={{ fontSize: 'var(--text-xs)', color: 'var(--color-brand)', fontWeight: 700 }}
-              >
-                CCTV · DEC 6, 2026
-              </span>
-              <h2 style={{ fontSize: 'var(--text-xl)' }}>
-                <Link
-                  href="/blog/how-many-cctv-cameras-home-shop-silchar"
-                  style={{ color: 'var(--color-text-primary)' }}
-                >
-                  How Many CCTV Cameras Does a Home or Shop Need?
+      <section className="ds-section ds-surface-white">
+        <div className="ds-container">
+          <div className="ne-grid-2">
+            {BLOG_INDEX_CARDS.map((post, idx) => (
+              <article key={post.href} className="ds-card-spec spec-frame">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
+                    0{idx + 1} · {post.tag}
+                  </span>
+                  <span className="ds-spec-caption">{post.readTime}</span>
+                </div>
+                <h2 className="ds-h3" style={{ marginTop: '8px' }}>
+                  <Link href={post.href} style={{ color: 'var(--ink-950)', textDecoration: 'none' }}>
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
+                  {post.desc}
+                </p>
+                <Link href={post.href} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
+                  Read guide →
                 </Link>
-              </h2>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-                A practical blind-spot checklist, camera placement map, and hard-disk storage guide.
-              </p>
-              <Link
-                href="/blog/how-many-cctv-cameras-home-shop-silchar"
-                className="service-card__link"
-              >
-                Read guide →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span
-                style={{ fontSize: 'var(--text-xs)', color: 'var(--color-brand)', fontWeight: 700 }}
-              >
-                CCTV HARDWARE · DEC 6, 2026
-              </span>
-              <h2 style={{ fontSize: 'var(--text-xl)' }}>
-                <Link
-                  href="/blog/hikvision-vs-dahua-vs-cp-plus-assam"
-                  style={{ color: 'var(--color-text-primary)' }}
-                >
-                  Hikvision vs. Dahua vs. CP Plus in Assam
-                </Link>
-              </h2>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-                What matters in Assam&apos;s monsoon humidity and voltage fluctuations when picking a
-                camera ecosystem.
-              </p>
-              <Link
-                href="/blog/hikvision-vs-dahua-vs-cp-plus-assam"
-                className="service-card__link"
-              >
-                Read guide →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span
-                style={{ fontSize: 'var(--text-xs)', color: 'var(--color-brand)', fontWeight: 700 }}
-              >
-                NETWORKING · DEC 6, 2026
-              </span>
-              <h2 style={{ fontSize: 'var(--text-xl)' }}>
-                <Link
-                  href="/blog/why-office-wifi-drops-vlan-access-points"
-                  style={{ color: 'var(--color-text-primary)' }}
-                >
-                  Why Office Wireless Drops Under Load — And How VLANs Fix It
-                </Link>
-              </h2>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-                Fixing single-unit congestion, concrete wall dead zones, and guest isolation with
-                managed access points and VLANs.
-              </p>
-              <Link
-                href="/blog/why-office-wifi-drops-vlan-access-points"
-                className="service-card__link"
-              >
-                Read guide →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span
-                style={{ fontSize: 'var(--text-xs)', color: 'var(--color-brand)', fontWeight: 700 }}
-              >
-                AMC &amp; SUPPORT · DEC 6, 2026
-              </span>
-              <h2 style={{ fontSize: 'var(--text-xl)' }}>
-                <Link
-                  href="/blog/what-to-check-before-signing-amc-barak-valley"
-                  style={{ color: 'var(--color-text-primary)' }}
-                >
-                  What to Check Before Signing an IT or CCTV AMC
-                </Link>
-              </h2>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-                Response windows, spare-part exclusions, and preventive visit schedules to verify in
-                writing.
-              </p>
-              <Link
-                href="/blog/what-to-check-before-signing-amc-barak-valley"
-                className="service-card__link"
-              >
-                Read guide →
-              </Link>
-            </article>
+              </article>
+            ))}
           </div>
         </div>
       </section>

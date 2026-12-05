@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/pages.css';
 import { SiteSearch } from '@/components/SiteSearch';
 
 export const metadata: Metadata = {
@@ -12,23 +13,26 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <main id="main-content">
-      <section className="page-hero">
-        <div className="container" style={{ maxWidth: '800px' }}>
-          <nav aria-label="Breadcrumb" className="breadcrumb">
-            <Link href="/">Home</Link> <span aria-hidden="true">/</span>{' '}
+      <section className="ne-page-hero">
+        <div className="ds-container" style={{ maxWidth: '840px' }}>
+          <nav aria-label="Breadcrumb" className="ne-breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">Search</span>
           </nav>
-          <span className="eyebrow">Site Search</span>
-          <h1>Search Nilakshith Enterprise</h1>
-          <p>
+          <span className="ds-spec-caption">SITE SEARCH</span>
+          <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+            Search Nilakshith Enterprise
+          </h1>
+          <p className="ds-body" style={{ marginTop: '10px' }}>
             Find Network Infrastructure, CCTV &amp; Security, Website Design, IT Support, Solar
             Energy, or guides.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container" style={{ maxWidth: '800px' }}>
+      <section className="ds-section ds-surface-white">
+        <div className="ds-container" style={{ maxWidth: '840px' }}>
           <SiteSearch />
         </div>
       </section>

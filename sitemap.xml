@@ -1,12 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="sitemap.xsl"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
-    <loc>https://www.nilakshithenterprise.com/</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.nilakshithenterprise.com/about</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog/fiber-broadband-vs-mobile-hotspot-silchar</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog/hikvision-vs-dahua-vs-cp-plus-assam</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog/how-many-cctv-cameras-home-shop-silchar</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog/what-to-check-before-signing-amc-barak-valley</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/blog/why-office-wifi-drops-vlan-access-points</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/broadband</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/cctv</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/contact</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nilakshithenterprise.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.nilakshithenterprise.com/assets/img/hero-graphic-840.webp</image:loc>
@@ -15,43 +85,22 @@
   </url>
 
   <url>
-    <loc>https://www.nilakshithenterprise.com/broadband.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.nilakshithenterprise.com/networking</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://www.nilakshithenterprise.com/cctv.html</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nilakshithenterprise.com/networking.html</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nilakshithenterprise.com/about.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.nilakshithenterprise.com/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://www.nilakshithenterprise.com/contact.html</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nilakshithenterprise.com/privacy.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.nilakshithenterprise.com/terms</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

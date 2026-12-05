@@ -153,11 +153,18 @@ function initMobileMenu() {
  * 4. ACTIVE NAV LINK HIGHLIGHT
  */
 function initActiveNav() {
-  const path = window.location.pathname.split('/').pop() || 'index.html';
+  const normalize = (p) => {
+    let s = (p || '/').replace(/\/+$/, '');
+    if (s === '' || s === '/index.html' || s === 'index.html') return '/';
+    s = s.replace(/\.html$/, '');
+    return s.startsWith('/') ? s : '/' + s;
+  };
+  const current = normalize(window.location.pathname);
   const allLinks = qsAll('.nav-menu__link, .nav-drawer__link');
   allLinks.forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    if (href === path || (path === '' && href === 'index.html')) {
+    const href = normalize(link.getAttribute('href') || '/');
+    const isBlogPost = current.startsWith('/blog/') && href === '/blog';
+    if (href === current || isBlogPost) {
       link.classList.add('is-active');
       link.setAttribute('aria-current', 'page');
     } else {
@@ -557,27 +564,50 @@ function initEnquiryForm() {
     });
   }
 
+  // Inject honeypot & form load timestamp for spam protection (F3)
+  let honeypot = qs('input[name="website_url"]', form);
+  if (!honeypot) {
+    honeypot = document.createElement('input');
+    honeypot.type = 'text';
+    honeypot.name = 'website_url';
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = 'off';
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+    form.appendChild(honeypot);
+  }
+  const formLoadedAt = Date.now();
+
+  // Link each field to its inline error message via aria-describedby (F2)
+  qsAll('.form-group', form).forEach((group, idx) => {
+    const field = group.querySelector('input, select, textarea');
+    const errEl = group.querySelector('.form-error, .error-message');
+    if (field && errEl) {
+      if (!errEl.id) errEl.id = `field-err-${idx}`;
+      const existing = field.getAttribute('aria-describedby') || '';
+      if (!existing.includes(errEl.id)) {
+        field.setAttribute('aria-describedby', (existing + ' ' + errEl.id).trim());
+      }
+    }
+  });
+
   // Field validation helper
   function validateField(field) {
     const parent = field.closest('.form-group');
     if (!parent) return true;
 
     let isValid = true;
-    
-    // Check built-in HTML5 validation
     if (!field.checkValidity()) {
       isValid = false;
     }
 
-    // Special regex check for 10-digit Indian phone number
     if (field.id === 'form-phone') {
-      const phoneRegex = /^[6-9]\d{9}$/;
-      if (!phoneRegex.test(field.value)) {
+      const digits = (field.value || '').replace(/\D/g, '');
+      if (!(digits.length === 10 || (digits.length === 12 && digits.startsWith('91')))) {
         isValid = false;
       }
     }
 
-    // Special regex check for 6-digit Pincode
     if (field.id === 'form-pincode') {
       const pinRegex = /^\d{6}$/;
       if (field.value && !pinRegex.test(field.value)) {
@@ -587,8 +617,10 @@ function initEnquiryForm() {
 
     if (isValid) {
       parent.classList.remove('has-error');
+      field.removeAttribute('aria-invalid');
     } else {
       parent.classList.add('has-error');
+      field.setAttribute('aria-invalid', 'true');
     }
 
     return isValid;
@@ -607,16 +639,19 @@ function initEnquiryForm() {
     });
   });
 
+  let isSubmitting = false;
+
   // Handle Submit
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     // Validate all fields
     let formIsValid = true;
     let firstErrorField = null;
 
     inputsToValidate.forEach(field => {
-      // Check if field is visible/active (not inside a hidden group)
+      if (field.name === 'website_url') return;
       const condGroup = field.closest('.form-conditional-group');
       const isFieldActive = !condGroup || !condGroup.classList.contains('hidden');
 
@@ -637,83 +672,69 @@ function initEnquiryForm() {
       return;
     }
 
-    // Capture name before form reset
-    const userName = qs('#form-name')?.value || 'Customer';
+    const showInlineError = (msg) => {
+      if (errorCard) {
+        const msgEl = errorCard.querySelector('p') || errorCard;
+        if (msgEl) msgEl.textContent = msg;
+        errorCard.classList.remove('hidden');
+        errorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        alert(msg);
+      }
+    };
 
-    // Show loading spinner
+    if (!navigator.onLine) {
+      showInlineError('You appear to be offline. Your typed details are safe—please reconnect and try again, or call +91 97068 17032.');
+      return;
+    }
+
+    if (errorCard) errorCard.classList.add('hidden');
+
+    const userName = qs('#form-name')?.value || 'Customer';
+    isSubmitting = true;
     submitBtn.setAttribute('disabled', 'true');
     if (btnText) btnText.textContent = 'Submitting...';
     if (btnSpinner) btnSpinner.classList.remove('hidden');
 
-    // ── HIDDEN IFRAME SUBMISSION ─────────────────────────────────────────────
-    // fetch() + no-cors cannot reliably send a body to Google Forms — browsers
-    // discard it due to CORS pre-flight rules. The only client-side solution is
-    // to POST via a real <form> targeting a hidden <iframe>. The browser treats
-    // this as a normal navigation (no CORS), Google records the response, and
-    // the iframe just silently loads Google's "recorded" confirmation page.
-    // ─────────────────────────────────────────────────────────────────────────
-    const actionURL = 'https://docs.google.com/forms/d/e/1FAIpQLSdJ38JpziOKJ7DEL5AquCv7ao8jGfxm9RF2m8leQOoaCyuNaQ/formResponse';
-
-    // 1. Create (or reuse) the hidden iframe
-    let iframe = document.getElementById('_gf_hidden_iframe');
-    if (!iframe) {
-      iframe = document.createElement('iframe');
-      iframe.id = '_gf_hidden_iframe';
-      iframe.name = '_gf_hidden_iframe';
-      iframe.style.cssText = 'display:none;width:0;height:0;border:0;position:absolute;';
-      iframe.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(iframe);
-    }
-
-    // 2. Build a temporary <form> that targets the hidden iframe
-    const tempForm = document.createElement('form');
-    tempForm.method = 'POST';
-    tempForm.action = actionURL;
-    tempForm.target = '_gf_hidden_iframe';
-    tempForm.style.display = 'none';
-
-    // 3. Copy all field values from the visible enquiry form into the temp form
-    const formData = new FormData(form);
-    formData.forEach((value, key) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = key;
-      input.value = value;
-      tempForm.appendChild(input);
+    const payload = {};
+    new FormData(form).forEach((value, key) => {
+      payload[key] = value;
     });
+    payload._form_ts = formLoadedAt;
 
-    document.body.appendChild(tempForm);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
 
-    // 4. When the iframe loads Google's response page, treat it as success
-    const onIframeLoad = () => {
-      iframe.removeEventListener('load', onIframeLoad);
+      if (!response.ok || !result.ok) {
+        showInlineError(result.error || 'Could not submit your enquiry. Your details are preserved—please try again or WhatsApp +91 97068 17032.');
+        return;
+      }
 
-      // Tear down
-      document.body.removeChild(tempForm);
-
-      // Reset form UI
       form.reset();
       toggleGroup(condBroadband, false, broadbandPlan);
       toggleGroup(condCctv, false, cctvCameras);
       toggleGroup(condNetworking, false, networkingReqs);
 
-      // Show success card
       const successNameSpan = qs('#success-name');
       if (successNameSpan) successNameSpan.textContent = userName;
       form.classList.add('hidden');
-      if (successCard) successCard.classList.remove('hidden');
-      successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      // Restore button
+      if (successCard) {
+        successCard.classList.remove('hidden');
+        successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (err) {
+      showInlineError('Network error while submitting. Your typed details are preserved—please retry or call +91 97068 17032.');
+    } finally {
+      isSubmitting = false;
       submitBtn.removeAttribute('disabled');
       if (btnText) btnText.textContent = 'Submit Enquiry';
       if (btnSpinner) btnSpinner.classList.add('hidden');
-    };
-
-    iframe.addEventListener('load', onIframeLoad);
-
-    // 5. Submit — this is a real HTML POST, no CORS involved
-    tempForm.submit();
+    }
   });
 
   // Reset and Retry triggers
@@ -738,27 +759,313 @@ function initEnquiryForm() {
 }
 
 /**
- * 14. COOKIE CONSENT BANNER
+ * 14. COOKIE CONSENT BANNER, PREFERENCES MODAL & CONSENT MODE V2
  */
 function initCookieConsent() {
   const banner = qs('#cookie-consent-banner');
+  const modal = qs('#cookie-prefs-modal');
   const acceptBtn = qs('#btn-accept-cookies');
-  if (!banner || !acceptBtn) return;
+  const rejectBtn = qs('#btn-reject-cookies');
+  const prefsBtn = qs('#btn-prefs-cookies');
+  const closeModalBtn = qs('#btn-close-cookie-modal');
+  const savePrefsBtn = qs('#btn-save-cookie-prefs');
+  const acceptAllModalBtn = qs('#btn-accept-all-modal');
+  const prefFunctional = qs('#pref-functional');
+  const prefAnalytics = qs('#pref-analytics');
+  const CONSENT_KEY = 'ne_consent_v1';
 
-  const consentKey = 'cookie-consent-accepted';
+  const applyConsent = (state) => {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'update', {
+      analytics_storage: state.analytics ? 'granted' : 'denied',
+      functionality_storage: state.functional ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    document.documentElement.dataset.consentFunctional = state.functional ? '1' : '0';
+    document.documentElement.dataset.consentAnalytics = state.analytics ? '1' : '0';
 
-  // Check if consent has already been given
-  if (!localStorage.getItem(consentKey)) {
-    // Show banner after a slight delay
+    // Load deferred map iframes only when functional consent is granted (or user clicks Load Map)
+    if (state.functional) {
+      qsAll('iframe[data-consent-src]').forEach((iframe) => {
+        if (!iframe.getAttribute('src')) {
+          iframe.setAttribute('src', iframe.getAttribute('data-consent-src'));
+        }
+      });
+    }
+  };
+
+  const saveAndClose = (state) => {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...state, updatedAt: new Date().toISOString() }));
+    applyConsent(state);
+    if (banner) banner.classList.add('hidden');
+    if (modal) modal.classList.add('hidden');
+    document.body.classList.remove('cookie-banner-open');
+  };
+
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) { /* ignore */ }
+
+  if (saved) {
+    applyConsent(saved);
+  } else if (banner) {
     setTimeout(() => {
       banner.classList.remove('hidden');
-    }, 1500);
+      document.body.classList.add('cookie-banner-open');
+    }, 800);
   }
 
-  // Handle accept button click
-  acceptBtn.addEventListener('click', () => {
-    banner.classList.add('hidden');
-    localStorage.setItem(consentKey, 'true');
+  const openModal = () => {
+    if (!modal) return;
+    let current = { functional: false, analytics: false };
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (raw) current = JSON.parse(raw);
+    } catch (e) { /* ignore */ }
+    if (prefFunctional) prefFunctional.checked = !!current.functional;
+    if (prefAnalytics) prefAnalytics.checked = !!current.analytics;
+    modal.classList.remove('hidden');
+    if (closeModalBtn) closeModalBtn.focus();
+  };
+
+  if (acceptBtn) acceptBtn.addEventListener('click', () => saveAndClose({ functional: true, analytics: true }));
+  if (rejectBtn) rejectBtn.addEventListener('click', () => saveAndClose({ functional: false, analytics: false }));
+  if (prefsBtn) prefsBtn.addEventListener('click', openModal);
+  if (closeModalBtn) closeModalBtn.addEventListener('click', () => modal && modal.classList.add('hidden'));
+  if (savePrefsBtn) {
+    savePrefsBtn.addEventListener('click', () => saveAndClose({
+      functional: !!(prefFunctional && prefFunctional.checked),
+      analytics: !!(prefAnalytics && prefAnalytics.checked)
+    }));
+  }
+  if (acceptAllModalBtn) acceptAllModalBtn.addEventListener('click', () => saveAndClose({ functional: true, analytics: true }));
+
+  qsAll('[data-open-cookie-prefs]').forEach((btn) => {
+    btn.addEventListener('click', openModal);
+  });
+
+  // Allow clicking "Load Map" buttons directly even if functional cookies were initially rejected
+  qsAll('[data-load-map]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-load-map');
+      const iframe = targetId ? document.getElementById(targetId) : null;
+      if (iframe && iframe.getAttribute('data-consent-src')) {
+        iframe.setAttribute('src', iframe.getAttribute('data-consent-src'));
+        btn.closest('.map-consent-placeholder')?.remove();
+      }
+    });
+  });
+}
+
+/**
+ * 16. LIVE BUSINESS HOURS (IST / Asia/Kolkata)
+ */
+function initBusinessHours() {
+  const els = qsAll('[data-business-status]');
+  if (!els.length) return;
+
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
+
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    const weekday = map.weekday; // Sun, Mon, Tue...
+    const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+    const isOpenDay = weekday !== 'Sun';
+    const isOpenTime = mins >= 9 * 60 && mins < 19 * 60;
+    const isOpen = isOpenDay && isOpenTime;
+
+    const text = isOpen
+      ? 'Open now · Closes 7:00 PM IST'
+      : (isOpenDay && mins < 9 * 60 ? 'Closed now · Opens today at 9:00 AM IST' : 'Closed now · Opens Mon–Sat 9:00 AM IST');
+
+    els.forEach((el) => {
+      el.textContent = text;
+      el.classList.toggle('is-open', isOpen);
+      el.classList.toggle('is-closed', !isOpen);
+    });
+  } catch (e) { /* fallback: leave empty */ }
+}
+
+/**
+ * 17. STICKY MOBILE CTA BAR (keyboard & banner aware)
+ */
+function initStickyMobileCTA() {
+  const bar = qs('#sticky-mobile-cta');
+  if (!bar) return;
+
+  const focusableInputs = 'input, textarea, select';
+  document.addEventListener('focusin', (e) => {
+    if (e.target.matches(focusableInputs)) {
+      bar.classList.add('is-hidden-for-keyboard');
+    }
+  });
+  document.addEventListener('focusout', (e) => {
+    if (e.target.matches(focusableInputs)) {
+      setTimeout(() => {
+        if (!document.activeElement || !document.activeElement.matches(focusableInputs)) {
+          bar.classList.remove('is-hidden-for-keyboard');
+        }
+      }, 150);
+    }
+  });
+}
+
+/**
+ * 18. ACCESSIBLE RICH TOOLTIPS (hover, focus, tap, Escape)
+ */
+function initTooltips() {
+  const triggers = qsAll('[data-tooltip]');
+  if (!triggers.length) return;
+
+  const closeAll = () => {
+    qsAll('.rich-tooltip-trigger[aria-expanded="true"]').forEach((t) => {
+      t.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  triggers.forEach((el) => {
+    el.classList.add('rich-tooltip-trigger');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-expanded', 'false');
+
+    const tipText = el.getAttribute('data-tooltip');
+    const tip = document.createElement('span');
+    tip.className = 'rich-tooltip__bubble';
+    tip.setAttribute('role', 'tooltip');
+    tip.textContent = tipText;
+    el.appendChild(tip);
+
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const open = el.getAttribute('aria-expanded') === 'true';
+      closeAll();
+      el.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+}
+
+/**
+ * 19. CLIENT-SIDE SITE SEARCH (typo-tolerant)
+ */
+function initSiteSearch() {
+  const form = qs('#site-search-form');
+  const input = qs('#site-search-input');
+  const statusEl = qs('#search-status');
+  const resultsEl = qs('#search-results');
+  if (!form || !input || !resultsEl) return;
+
+  const INDEX = [
+    { title: 'Home — Nilakshith Enterprise', url: '/', desc: 'Fiber broadband, Wi-Fi, CCTV installation & AMC, and IT networking in Silchar, Assam.', keywords: 'home wifi broadband cctv silchar barak valley' },
+    { title: 'Fiber Broadband & Wi-Fi Plans', url: '/broadband', desc: 'Unlimited 30–150 Mbps FTTH fiber broadband plans for homes and offices in Silchar.', keywords: 'broadband wifi internet fiber ftth ont router 30mbps 50mbps 100mbps 150mbps fup plans' },
+    { title: 'CCTV Camera Installation & AMC', url: '/cctv', desc: 'Hikvision, Dahua, CP Plus CCTV camera installation, DVR/NVR setup, and Annual Maintenance Contracts.', keywords: 'cctv camera surveillance hikvision dahua cp plus dvr nvr amc maintenance security' },
+    { title: 'IT Networking & Enterprise Wi-Fi', url: '/networking', desc: 'LAN/WAN design, structured cabling, VLAN setup, and commercial Wi-Fi deployment.', keywords: 'networking lan wan vlan structured cabling enterprise wifi switch router office school' },
+    { title: 'About Nilakshith Enterprise', url: '/about', desc: 'Serving Silchar and Cachar since 2022 with local technicians and transparent service.', keywords: 'about company silchar rangirkhari team 2022 cachar' },
+    { title: 'Contact & Free Quote', url: '/contact', desc: 'Enquiry form, +91 97068 17032, WhatsApp, Kathal Road Rangirkhari office address and hours.', keywords: 'contact phone whatsapp address hours quote enquiry' },
+    { title: 'Blog — Guides & Local Tips', url: '/blog', desc: 'Practical guides on fiber broadband, CCTV camera planning, AMC contracts, and office Wi-Fi in Silchar.', keywords: 'blog guides articles tips' },
+    { title: 'Fiber Broadband vs. Mobile Hotspot in Silchar', url: '/blog/fiber-broadband-vs-mobile-hotspot-silchar', desc: 'Latency, upload speeds, monsoon stability, and cost compared for Silchar homes and offices.', keywords: 'fiber hotspot 4g 5g latency upload speed monsoon silchar' },
+    { title: 'How Many CCTV Cameras Does a Home or Shop Need?', url: '/blog/how-many-cctv-cameras-home-shop-silchar', desc: 'Practical camera count, blind-spot checklist, and storage sizing for Silchar homes and shops.', keywords: 'cctv camera count shop home storage hard disk placement' },
+    { title: 'Hikvision vs. Dahua vs. CP Plus in Assam', url: '/blog/hikvision-vs-dahua-vs-cp-plus-assam', desc: 'Comparing camera ecosystems, surge protection, and weatherproofing for Assam conditions.', keywords: 'hikvision dahua cp plus comparison ip67 monsoon power surge' },
+    { title: 'Why Office Wi-Fi Drops Under Load — And How VLANs Fix It', url: '/blog/why-office-wifi-drops-vlan-access-points', desc: 'Fixing congestion, single-router bottlenecks, and guest isolation with access points and VLANs.', keywords: 'office wifi drops vlan access point router congestion' },
+    { title: 'What to Check Before Signing a Broadband or CCTV AMC', url: '/blog/what-to-check-before-signing-amc-barak-valley', desc: 'Response SLAs, spare parts, preventive visits, and hidden exclusions to verify before signing.', keywords: 'amc contract checklist sla preventive maintenance cctv broadband' },
+    { title: 'Privacy & Cookies Policy', url: '/privacy', desc: 'DPDP Act privacy notice, data collected, cookie table, and consent controls.', keywords: 'privacy policy cookies dpdp data' },
+    { title: 'Terms of Service', url: '/terms', desc: 'Service terms, surveys, hardware warranties, and AMC conditions.', keywords: 'terms service warranty amc' }
+  ];
+
+  const editDist = (a, b) => {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+        );
+      }
+    }
+    return dp[a.length][b.length];
+  };
+
+  const runSearch = (raw) => {
+    const q = (raw || '').trim().toLowerCase();
+    if (!q) {
+      if (statusEl) statusEl.textContent = 'Enter a keyword above to search services, pages, or guides.';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = 'Searching...';
+    const tokens = q.split(/\s+/).filter(Boolean);
+
+    const scored = INDEX.map((item) => {
+      const hay = `${item.title} ${item.desc} ${item.keywords}`.toLowerCase();
+      const words = hay.split(/\W+/).filter(Boolean);
+      let score = 0;
+      tokens.forEach((tok) => {
+        if (hay.includes(tok)) {
+          score += item.title.toLowerCase().includes(tok) ? 5 : 2;
+        } else if (tok.length >= 4) {
+          const fuzzy = words.some((w) => editDist(tok, w) <= 1);
+          if (fuzzy) score += 1;
+        }
+      });
+      return { item, score };
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
+
+    if (!scored.length) {
+      if (statusEl) statusEl.textContent = `No results found for "${raw}".`;
+      resultsEl.innerHTML = `
+        <div class="card" style="padding:var(--space-5); border:1px solid var(--color-border); border-radius:var(--radius-lg);">
+          <p style="margin-bottom:var(--space-3);">Try searching for <strong>broadband</strong>, <strong>CCTV</strong>, <strong>AMC</strong>, or <strong>networking</strong>, or contact our Silchar team directly.</p>
+          <a href="/contact" class="btn btn--primary">Contact Us</a>
+        </div>`;
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = `Showing ${scored.length} result${scored.length === 1 ? '' : 's'} for "${raw}"`;
+    resultsEl.innerHTML = scored.map(({ item }) => `
+      <article style="padding:var(--space-4); border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-bg-surface);">
+        <h2 style="font-size:var(--text-lg); margin-bottom:var(--space-1);"><a href="${item.url}" style="color:var(--color-brand); text-decoration:none;">${item.title}</a></h2>
+        <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin:0;">${item.desc}</p>
+      </article>`).join('');
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (initialQ) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  } else {
+    runSearch('');
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value;
+    const nextUrl = q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search';
+    window.history.replaceState({}, '', nextUrl);
+    runSearch(q);
   });
 }
 
@@ -777,6 +1084,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initWhatsAppModal();
   initEnquiryForm();
   initCookieConsent();
+  initBusinessHours();
+  initStickyMobileCTA();
+  initTooltips();
+  initSiteSearch();
   initBrandsCarouselScaling();
 });
 

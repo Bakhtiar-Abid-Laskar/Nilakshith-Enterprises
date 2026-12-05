@@ -14,7 +14,7 @@ const heroReplacement = `<!-- Hero Image Illustration -->
                         assets/img/hero-graphic-840.webp 840w"
                 sizes="(max-width: 768px) 380px, 420px">
               <img src="assets/img/hero-graphic-420.webp"
-                   alt="Best WiFi, high speed broadband and CCTV services in Silchar, Karimganj, and Hailakandi"
+                   alt="Best WiFi, high speed broadband and CCTV services in Silchar"
                    class="floating-illustration"
                    width="420" height="315"
                    loading="eager"

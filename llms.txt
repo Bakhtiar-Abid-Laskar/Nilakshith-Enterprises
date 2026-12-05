@@ -1,0 +1,24 @@
+# Nilakshith Enterprise
+
+> Local fiber broadband, high-speed Wi-Fi, CCTV surveillance & AMC, and IT networking provider based in Silchar, Assam (established 2022).
+
+## Key Pages
+- [Home](https://www.nilakshithenterprise.com/): Overview of broadband, CCTV, and IT networking services in Silchar and Barak Valley.
+- [Broadband & Wi-Fi Plans](https://www.nilakshithenterprise.com/broadband): Unlimited fiber broadband plans (30–150 Mbps) for homes and offices in Silchar.
+- [CCTV Installation & AMC](https://www.nilakshithenterprise.com/cctv): Hikvision, Dahua, and CP Plus camera installation, NVR/DVR setup, and Annual Maintenance Contracts.
+- [IT Networking & Enterprise Wi-Fi](https://www.nilakshithenterprise.com/networking): Structured cabling, LAN/WAN setup, VLAN configuration, and commercial Wi-Fi deployment.
+- [About Us](https://www.nilakshithenterprise.com/about): Company background since 2022, local engineering team, and Silchar/Cachar service coverage.
+- [Contact](https://www.nilakshithenterprise.com/contact): Enquiry form, phone, WhatsApp, office address, and business hours.
+- [Blog](https://www.nilakshithenterprise.com/blog): Practical guides on fiber broadband, CCTV planning, and office networking in Silchar.
+
+## Services
+- Fiber Broadband & Wi-Fi (Residential & Commercial, 30–150 Mbps, FTTH)
+- CCTV Camera Installation & Annual Maintenance Contracts (AMC)
+- IT Networking, Structured Cabling, VLAN & Enterprise Wi-Fi
+
+## Contact & Business Hours
+- Address: Kathal Road, Near Maharishi Vidyamandir, Rangirkhari, Silchar, Assam 788005, India
+- Phone / WhatsApp: +91 97068 17032
+- Email: info@nilakshithenterprise.com
+- Hours: Monday–Saturday, 09:00–19:00 IST (Asia/Kolkata); Sunday Closed
+- GSTIN: 18AMXPD3978P1ZV

@@ -22,7 +22,17 @@ const htmlFiles = [
   'networking.html',
   'about.html',
   'contact.html',
-  'privacy.html'
+  'privacy.html',
+  'terms.html',
+  '404.html',
+  '500.html',
+  'search.html',
+  'blog/index.html',
+  'blog/fiber-broadband-vs-mobile-hotspot-silchar.html',
+  'blog/how-many-cctv-cameras-home-shop-silchar.html',
+  'blog/hikvision-vs-dahua-vs-cp-plus-assam.html',
+  'blog/why-office-wifi-drops-vlan-access-points.html',
+  'blog/what-to-check-before-signing-amc-barak-valley.html'
 ].map(file => path.join(rootDir, file));
 
 htmlFiles.forEach(filePath => {

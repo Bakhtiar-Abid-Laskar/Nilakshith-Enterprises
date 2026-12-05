@@ -1,4 +1,10 @@
 {
+  "scripts": {
+    "build:css": "cleancss -o assets/css/styles.min.css assets/css/styles.css && cleancss -o assets/css/components.min.css assets/css/components.css",
+    "build:js": "uglifyjs assets/js/main.js -c -m -o assets/js/main.min.js",
+    "build:sitemap": "node scripts/generate_sitemap.js",
+    "build": "npm run build:css && npm run build:js && npm run build:sitemap"
+  },
   "dependencies": {
     "sharp": "^0.35.2"
   },

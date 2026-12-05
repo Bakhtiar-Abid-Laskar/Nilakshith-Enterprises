@@ -15,14 +15,14 @@ export function ScrollToTop() {
   return (
     <button
       type="button"
-      className={`scroll-to-top${visible ? ' visible' : ''}`}
+      className={`ne-scroll-top${visible ? ' is-visible' : ''}`}
       aria-label="Scroll to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

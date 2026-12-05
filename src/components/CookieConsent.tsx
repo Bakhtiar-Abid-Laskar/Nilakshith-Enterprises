@@ -110,24 +110,26 @@ export function CookieConsent() {
 
   return (
     <>
-      <div
-        id="cookie-consent-banner"
-        className={`cookie-banner${bannerOpen ? '' : ' hidden'}`}
-        role="region"
-        aria-label="Cookie consent"
-      >
-        <div className="cookie-banner__inner">
-          <div className="cookie-banner__text">
+      {bannerOpen && (
+        <div
+          id="cookie-consent-banner"
+          className="ne-cookie-banner"
+          role="region"
+          aria-label="Cookie consent"
+        >
+          <p className="ne-cookie-banner__title">Cookie &amp; Privacy Settings</p>
+          <p className="ne-cookie-banner__text">
             We use essential cookies and optional analytics/maps.{' '}
-            <Link href="/privacy" className="cookie-banner__link">
+            <Link href="/privacy" style={{ color: 'var(--blue-600)', textDecoration: 'underline' }}>
               Privacy Policy
             </Link>
-          </div>
-          <div className="cookie-banner__actions">
+          </p>
+          <div className="ne-cookie-banner__actions">
             <button
               type="button"
               id="btn-reject-cookies"
-              className="btn btn--cookie-reject"
+              className="ds-btn ds-btn--secondary"
+              style={{ minHeight: '40px', padding: '8px 16px' }}
               onClick={() => saveConsent(false, false)}
             >
               Reject
@@ -135,94 +137,157 @@ export function CookieConsent() {
             <button
               type="button"
               id="btn-accept-cookies"
-              className="btn btn--cookie-accept"
+              className="ds-btn ds-btn--primary"
+              style={{ minHeight: '40px', padding: '8px 16px' }}
               onClick={() => saveConsent(true, true)}
             >
               Accept
             </button>
+            <button
+              type="button"
+              className="ds-btn ds-btn--secondary"
+              style={{ minHeight: '40px', padding: '8px 12px' }}
+              onClick={() => setModalOpen(true)}
+            >
+              Preferences
+            </button>
           </div>
         </div>
-      </div>
+      )}
 
-      <div
-        id="cookie-prefs-modal"
-        className={`cookie-modal${modalOpen ? '' : ' hidden'}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cookie-modal-title"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setModalOpen(false);
-        }}
-      >
-        <div className="cookie-modal__card">
-          <div className="cookie-modal__header">
-            <h2 id="cookie-modal-title">Cookie &amp; Privacy Preferences</h2>
-            <button
-              type="button"
-              id="btn-close-cookie-modal"
-              className="cookie-modal__close"
-              aria-label="Close cookie preferences"
-              onClick={() => setModalOpen(false)}
-            >
-              &times;
-            </button>
-          </div>
-          <p className="cookie-modal__desc">
-            Manage which categories of cookies or third-party embeds are allowed on this browser.
-          </p>
-          <div className="cookie-modal__list">
-            <div className="cookie-modal__item">
-              <div>
-                <strong>Essential Storage</strong>
-                <p>Stores your consent decision and keeps forms secure. Always active.</p>
-              </div>
-              <span className="cookie-modal__always">Always On</span>
+      {modalOpen && (
+        <div
+          id="cookie-prefs-modal"
+          className="ne-cookie-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cookie-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div className="ne-cookie-modal">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+              <h2 id="cookie-modal-title" className="ds-h3" style={{ margin: 0 }}>
+                Cookie &amp; Privacy Preferences
+              </h2>
+              <button
+                type="button"
+                id="btn-close-cookie-modal"
+                className="ds-btn ds-btn--secondary"
+                style={{ minHeight: '40px', padding: '4px 12px', fontSize: '1.25rem' }}
+                aria-label="Close cookie preferences"
+                onClick={() => setModalOpen(false)}
+              >
+                &times;
+              </button>
             </div>
-            <label className="cookie-modal__item" htmlFor="pref-functional">
-              <div>
-                <strong>Functional (Interactive Maps)</strong>
-                <p>Allows embedded Google Maps on About and Contact pages.</p>
+            <p className="ds-body" style={{ fontSize: '0.875rem', marginTop: '8px' }}>
+              Manage which categories of cookies or third-party embeds are allowed on this browser.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '12px',
+                  background: 'var(--paper)',
+                  borderRadius: 'var(--r-sm)',
+                  border: '1px solid var(--hairline)',
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: '0.9rem' }}>Essential Storage</strong>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--ink-700)' }}>
+                    Stores your consent decision and keeps forms secure. Always active.
+                  </p>
+                </div>
+                <span className="ds-mono" style={{ fontSize: '0.75rem', color: 'var(--blue-600)' }}>
+                  Always On
+                </span>
               </div>
-              <input
-                type="checkbox"
-                id="pref-functional"
-                checked={functional}
-                onChange={(e) => setFunctional(e.target.checked)}
-              />
-            </label>
-            <label className="cookie-modal__item" htmlFor="pref-analytics">
-              <div>
-                <strong>Analytics</strong>
-                <p>Helps us measure traffic and AI search referrals (no ad personalization).</p>
-              </div>
-              <input
-                type="checkbox"
-                id="pref-analytics"
-                checked={analytics}
-                onChange={(e) => setAnalytics(e.target.checked)}
-              />
-            </label>
-          </div>
-          <div className="cookie-modal__actions">
-            <button
-              type="button"
-              id="btn-save-cookie-prefs"
-              className="btn btn--primary"
-              onClick={() => saveConsent(functional, analytics)}
-            >
-              Save Preferences
-            </button>
-            <button
-              type="button"
-              id="btn-accept-all-modal"
-              className="btn btn--outline"
-              onClick={() => saveConsent(true, true)}
-            >
-              Accept All
-            </button>
+
+              <label
+                htmlFor="pref-functional"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '12px',
+                  background: 'var(--paper)',
+                  borderRadius: 'var(--r-sm)',
+                  border: '1px solid var(--hairline)',
+                  cursor: 'pointer',
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: '0.9rem' }}>Functional (Interactive Maps)</strong>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--ink-700)' }}>
+                    Allows embedded Google Maps on About and Contact pages.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  id="pref-functional"
+                  checked={functional}
+                  onChange={(e) => setFunctional(e.target.checked)}
+                  style={{ width: '20px', height: '20px' }}
+                />
+              </label>
+
+              <label
+                htmlFor="pref-analytics"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '12px',
+                  background: 'var(--paper)',
+                  borderRadius: 'var(--r-sm)',
+                  border: '1px solid var(--hairline)',
+                  cursor: 'pointer',
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: '0.9rem' }}>Analytics</strong>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--ink-700)' }}>
+                    Helps us measure traffic and AI search referrals (no ad personalization).
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  id="pref-analytics"
+                  checked={analytics}
+                  onChange={(e) => setAnalytics(e.target.checked)}
+                  style={{ width: '20px', height: '20px' }}
+                />
+              </label>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '20px' }}>
+              <button
+                type="button"
+                id="btn-save-cookie-prefs"
+                className="ds-btn ds-btn--primary"
+                onClick={() => saveConsent(functional, analytics)}
+              >
+                Save Preferences
+              </button>
+              <button
+                type="button"
+                id="btn-accept-all-modal"
+                className="ds-btn ds-btn--secondary"
+                onClick={() => saveConsent(true, true)}
+              >
+                Accept All
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

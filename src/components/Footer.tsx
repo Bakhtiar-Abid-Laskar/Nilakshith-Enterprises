@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import path from 'node:path';
 import Link from 'next/link';
 import { BusinessHoursBadge } from './BusinessHoursBadge';
@@ -7,6 +6,7 @@ import { CookieConsent } from './CookieConsent';
 import { ScrollToTop } from './ScrollToTop';
 import { StickyMobileCta } from './StickyMobileCta';
 import { WhatsAppFloat } from './WhatsAppFloat';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 // DO NOT MODIFY: Refrens banner is frozen
 const REFRENS_BANNER_PATH = path.join(
@@ -28,228 +28,240 @@ export function Footer() {
 
   return (
     <>
-      <footer className="footer" role="contentinfo">
-        <div className="footer__main">
-          <div className="container">
-            <div className="footer__grid">
-              {/* Brand */}
-              <div className="footer__brand">
-                <div>
-                  <span className="footer-logo-text">Nilakshith Enterprise</span>
-                  <div className="footer-logo-sub">IT | Security | Web | Solar</div>
-                </div>
-                <p className="footer__tagline">
-                  Providing network infrastructure, CCTV surveillance, website &amp; mobile app
-                  development, IT support, and solar energy solutions in Silchar and Barak Valley.
-                </p>
-                <p className="footer__gst">GSTIN: 18AMXPD3978P1ZV</p>
-                <div className="footer__social">
-                  <a
-                    href="https://wa.me/919706817032"
-                    className="footer__social-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp"
-                    data-wa-cta="footer-social"
+      <footer className="ne-footer" role="contentinfo">
+        <div className="ne-footer__container">
+          <div className="ne-footer__grid">
+            {/* Brand + Frozen Refrens Badge */}
+            <div>
+              <div className="ne-footer__brand-title">Nilakshith Enterprise</div>
+              <div className="ne-footer__brand-sub">IT | Security | Web | Solar</div>
+              <p className="ne-footer__tagline">
+                Providing network infrastructure, CCTV surveillance, website &amp; mobile app
+                development, IT support, and solar energy solutions in Silchar and Barak Valley.
+              </p>
+              <p className="ne-footer__gst">GSTIN: 18AMXPD3978P1ZV</p>
+              <div className="ne-footer__social">
+                <a
+                  href="https://wa.me/919706817032"
+                  className="ne-footer__social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  data-wa-cta="footer-social"
+                >
+                  <WhatsAppIcon size={16} />
+                </a>
+                <a
+                  href="https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z"
+                  className="ne-footer__social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Maps Location"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20.867 13.467A9 9 0 0 1 7.867 20L3 21l1-4.867A9 9 0 1 1 20.867 13.467Z" />
-                      <path d="M8.667 10.933 10.2 9.4 9.8 8H8S7.6 10.533 10.533 13.467 16 16 16 16V14.2L14.6 13.8 13.067 15.333" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z"
-                    className="footer__social-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Google Maps Location"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </a>
-                </div>
-                {/* DO NOT MODIFY: Refrens banner is frozen */}
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </a>
+              </div>
+              {/* DO NOT MODIFY: Refrens banner is frozen */}
+              <div className="ne-footer__refrens-slot">
                 <div
                   style={{ display: 'contents' }}
                   dangerouslySetInnerHTML={{ __html: refrensBannerHtml }}
                 />
               </div>
+            </div>
 
-              {/* Quick Links */}
-              <div>
-                <p className="footer__heading">Quick Links</p>
-                <ul className="footer__links" role="list">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>
-                    <Link href="/about">About Us</Link>
-                  </li>
-                  <li>
-                    <Link href="/blog">Blog</Link>
-                  </li>
-                  <li>
-                    <Link href="/contact">Contact Us</Link>
-                  </li>
-                  <li>
-                    <Link href="/search">Search</Link>
-                  </li>
-                  <li>
-                    <a href="/sitemap.xml">Sitemap</a>
-                  </li>
-                </ul>
+            {/* Quick Links */}
+            <div>
+              <p className="ne-footer__heading">Quick Links</p>
+              <ul className="ne-footer__list" role="list">
+                <li>
+                  <Link href="/" className="ne-footer__link">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="ne-footer__link">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="ne-footer__link">
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="ne-footer__link">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/search" className="ne-footer__link">
+                    Search
+                  </Link>
+                </li>
+                <li>
+                  <a href="/sitemap.xml" className="ne-footer__link">
+                    Sitemap
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <p className="ne-footer__heading">Services</p>
+              <ul className="ne-footer__list" role="list">
+                <li>
+                  <Link href="/services" className="ne-footer__link">
+                    All Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/network-infrastructure" className="ne-footer__link">
+                    Network Infrastructure
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cctv-security" className="ne-footer__link">
+                    CCTV &amp; Security
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/website-design" className="ne-footer__link">
+                    Website Design
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/mobile-app-development" className="ne-footer__link">
+                    Mobile App Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/it-support" className="ne-footer__link">
+                    IT Support &amp; AMC
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/solar-energy" className="ne-footer__link">
+                    Solar Energy
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Contact & Hours */}
+            <div>
+              <p className="ne-footer__heading">Contact &amp; Hours</p>
+              <ul className="ne-footer__list" role="list">
+                <li className="ne-footer__contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <a href="tel:+919706817032" className="ne-footer__link">
+                    +91 97068 17032
+                  </a>
+                </li>
+                <li className="ne-footer__contact-item">
+                  <WhatsAppIcon size={16} />
+                  <a
+                    href="https://wa.me/919706817032"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-cta="footer-contact"
+                    className="ne-footer__link"
+                  >
+                    WhatsApp us
+                  </a>
+                </li>
+                <li className="ne-footer__contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                  <a href="mailto:info@nilakshithenterprise.com" className="ne-footer__link">
+                    info@nilakshithenterprise.com
+                  </a>
+                </li>
+                <li className="ne-footer__contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <a
+                    href="https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ne-footer__link"
+                  >
+                    Kathal Road, Rangirkhari, Silchar, Assam 788005
+                  </a>
+                </li>
+              </ul>
+
+              <div className="ne-footer__meta-block">
+                <p className="ne-footer__meta-label">Opening Hours (IST)</p>
+                <p className="ne-footer__meta-text">Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed</p>
+                <BusinessHoursBadge />
               </div>
 
-              {/* Services */}
-              <div>
-                <p className="footer__heading">Services</p>
-                <ul className="footer__links" role="list">
-                  <li>
-                    <Link href="/services">All Services</Link>
-                  </li>
-                  <li>
-                    <Link href="/network-infrastructure">Network Infrastructure</Link>
-                  </li>
-                  <li>
-                    <Link href="/cctv-security">CCTV &amp; Security</Link>
-                  </li>
-                  <li>
-                    <Link href="/website-design">Website Design</Link>
-                  </li>
-                  <li>
-                    <Link href="/mobile-app-development">Mobile App Development</Link>
-                  </li>
-                  <li>
-                    <Link href="/it-support">IT Support &amp; AMC</Link>
-                  </li>
-                  <li>
-                    <Link href="/solar-energy">Solar Energy</Link>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Contact & Hours */}
-              <div>
-                <p className="footer__heading">Contact &amp; Hours</p>
-                <ul className="footer__contact-list" role="list">
-                  <li className="footer__contact-item">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                    <a href="tel:+919706817032">+91 97068 17032</a>
-                  </li>
-                  <li className="footer__contact-item">
-                    <WhatsAppIcon size={16} />
-                    <a
-                      href="https://wa.me/919706817032"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-wa-cta="footer-contact"
-                    >
-                      WhatsApp us
-                    </a>
-                  </li>
-                  <li className="footer__contact-item">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m22 2-7 20-4-9-9-4Z" />
-                      <path d="M22 2 11 13" />
-                    </svg>
-                    <a href="mailto:info@nilakshithenterprise.com">
-                      info@nilakshithenterprise.com
-                    </a>
-                  </li>
-                  <li className="footer__contact-item">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <a
-                      href="https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Kathal Road, Rangirkhari, Silchar, Assam 788005
-                    </a>
-                  </li>
-                </ul>
-
-                <div className="footer__areas">
-                  <p className="footer__areas-label">Opening Hours (IST)</p>
-                  <p className="footer__areas-text">Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed</p>
-                  <BusinessHoursBadge />
-                </div>
-
-                <div className="footer__areas">
-                  <p className="footer__areas-label">Service Areas</p>
-                  <p className="footer__areas-text">Silchar (Barak Valley, Assam)</p>
-                </div>
+              <div className="ne-footer__meta-block">
+                <p className="ne-footer__meta-label">Service Areas</p>
+                <p className="ne-footer__meta-text">Silchar (Barak Valley, Assam)</p>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Footer bottom bar */}
-        <div className="footer__divider" />
-        <div className="container">
-          <div className="footer__bottom">
-            <p className="footer__copyright">
+          <div className="ne-footer__divider" />
+
+          <div className="ne-footer__bottom">
+            <p className="ne-footer__copyright">
               © 2026 Nilakshith Enterprise. All rights reserved. | Website Developed by{' '}
               <a
                 href="https://bakhtiar-abid-laskar.github.io/bakhtiarabidlaskar.github.io/"
@@ -259,20 +271,30 @@ export function Footer() {
                 Bakhtiar Abid
               </a>
             </p>
-            <ul className="footer__bottom-links" role="list">
+            <ul className="ne-footer__legal-links" role="list">
               <li>
-                <Link href="/privacy">Privacy Policy</Link>
+                <Link href="/privacy" className="ne-footer__legal-link">
+                  Privacy Policy
+                </Link>
               </li>
               <li>
-                <Link href="/terms">Terms of Service</Link>
+                <Link href="/terms" className="ne-footer__legal-link">
+                  Terms of Service
+                </Link>
               </li>
               <li>
-                <button type="button" className="footer__cookie-btn" data-open-cookie-prefs>
+                <button
+                  type="button"
+                  className="ne-footer__legal-link"
+                  data-open-cookie-prefs
+                >
                   Cookie Settings
                 </button>
               </li>
               <li>
-                <a href="/sitemap.xml">Sitemap</a>
+                <a href="/sitemap.xml" className="ne-footer__legal-link">
+                  Sitemap
+                </a>
               </li>
             </ul>
           </div>

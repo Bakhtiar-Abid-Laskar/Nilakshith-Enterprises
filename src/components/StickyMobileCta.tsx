@@ -34,23 +34,23 @@ export function StickyMobileCta() {
   return (
     <div
       id="sticky-mobile-cta"
-      className={`sticky-mobile-cta${inputFocused ? ' hidden' : ''}`}
+      className={`ne-sticky-mobile${inputFocused ? ' is-hidden' : ''}`}
       role="region"
       aria-label="Quick contact actions"
     >
-      <a href="tel:+919706817032" className="sticky-mobile-cta__btn sticky-mobile-cta__btn--call">
+      <a href="tel:+919706817032" className="ne-sticky-mobile__btn ne-sticky-mobile__btn--call">
         Call Now
       </a>
       <a
         href={WA_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="sticky-mobile-cta__btn sticky-mobile-cta__btn--wa"
+        className="ne-sticky-mobile__btn ne-sticky-mobile__btn--wa"
         data-wa-cta="sticky-mobile"
       >
         WhatsApp
       </a>
-      <Link href="/contact" className="sticky-mobile-cta__btn sticky-mobile-cta__btn--quote">
+      <Link href="/contact" className="ne-sticky-mobile__btn ne-sticky-mobile__btn--quote">
         Get Quote
       </Link>
     </div>

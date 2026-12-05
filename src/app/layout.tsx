@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import '@/styles/tokens.css';
-import '@/styles/design-system.css';
 import '@/styles/styles.css';
 import '@/styles/components.css';
+import '@/styles/design-system.css';
+import '@/styles/shell.css';
 import '@/styles/footer-refrens.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';

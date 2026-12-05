@@ -15,7 +15,7 @@ export function buildLocalBusinessNode() {
     '@id': `${SITE.url}/#business`,
     name: SITE.name,
     description:
-      'Network infrastructure, CCTV & security surveillance, website design & development, IT support & AMC, and solar energy solutions in Silchar and Barak Valley, Assam. Serving 500+ customers.',
+      'Network infrastructure, CCTV & security surveillance, website & mobile app development, IT support & AMC, and solar energy solutions in Silchar and Barak Valley, Assam. Serving 500+ customers.',
     url: SITE.url,
     telephone: SITE.phone,
     email: SITE.email,
@@ -28,6 +28,7 @@ export function buildLocalBusinessNode() {
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Network Infrastructure & IT Solutions' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CCTV & Security Surveillance Solutions' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Website Design & Development' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mobile App Development' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'IT Support & Technical Services' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Solar Energy Solutions' } },
       ],

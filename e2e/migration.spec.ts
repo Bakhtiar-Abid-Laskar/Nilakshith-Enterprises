@@ -7,6 +7,7 @@ const INDEXABLE_ROUTES = [
   '/network-infrastructure',
   '/cctv-security',
   '/website-design',
+  '/mobile-app-development',
   '/it-support',
   '/solar-energy',
   '/about',
@@ -94,6 +95,9 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
 
     await page.locator('#form-service').selectOption('Website Design & Development');
     await expect(page.locator('#form-cond-website')).toBeVisible();
+
+    await page.locator('#form-service').selectOption('Mobile App Development');
+    await expect(page.locator('#form-cond-mobile-app')).toBeVisible();
 
     await page.locator('#form-service').selectOption('IT Support & Technical Services');
     await expect(page.locator('#form-cond-it-support')).toBeVisible();

@@ -38,8 +38,8 @@ export function Footer() {
                   <div className="footer-logo-sub">IT | Security | Web | Solar</div>
                 </div>
                 <p className="footer__tagline">
-                  Providing network infrastructure, CCTV surveillance, website design, IT support,
-                  and solar energy solutions in Silchar and Barak Valley.
+                  Providing network infrastructure, CCTV surveillance, website &amp; mobile app
+                  development, IT support, and solar energy solutions in Silchar and Barak Valley.
                 </p>
                 <p className="footer__gst">GSTIN: 18AMXPD3978P1ZV</p>
                 <div className="footer__social">
@@ -138,6 +138,9 @@ export function Footer() {
                   </li>
                   <li>
                     <Link href="/website-design">Website Design</Link>
+                  </li>
+                  <li>
+                    <Link href="/mobile-app-development">Mobile App Development</Link>
                   </li>
                   <li>
                     <Link href="/it-support">IT Support &amp; AMC</Link>

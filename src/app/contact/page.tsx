@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="main-content">
-      <JsonLd key="ld-0" data={{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nilakshith Enterprise","description":"Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.","url":"https://www.nilakshithenterprise.com","telephone":"+919706817032","email":"info@nilakshithenterprise.com","address":{"@type":"PostalAddress","streetAddress":"Kathal Road, Near Maharishi Vidyamandir, Rangirkhari","addressLocality":"Silchar","addressRegion":"Assam","postalCode":"788005","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":24.8025006,"longitude":92.7847028},"areaServed":[{"@type":"AdministrativeArea","name":"Silchar"},{"@type":"AdministrativeArea","name":"Barak Valley"},{"@type":"AdministrativeArea","name":"Assam"}],"serviceType":["Network Infrastructure & IT Solutions","CCTV & Security Surveillance Solutions","Website Design & Development","IT Support & Technical Services","Solar Energy Solutions"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}} />
+      <JsonLd key="ld-0" data={{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nilakshith Enterprise","description":"Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.","url":"https://www.nilakshithenterprise.com","telephone":"+919706817032","email":"info@nilakshithenterprise.com","address":{"@type":"PostalAddress","streetAddress":"Kathal Road, Near Maharishi Vidyamandir, Rangirkhari","addressLocality":"Silchar","addressRegion":"Assam","postalCode":"788005","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":24.8025006,"longitude":92.7847028},"areaServed":[{"@type":"AdministrativeArea","name":"Silchar"},{"@type":"AdministrativeArea","name":"Barak Valley"},{"@type":"AdministrativeArea","name":"Assam"}],"serviceType":["Network Infrastructure & IT Solutions","CCTV & Security Surveillance Solutions","Website Design & Development","Mobile App Development","IT Support & Technical Services","Solar Energy Solutions"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}} />
       
     <section className="page-hero">
       <div className="container">
@@ -185,6 +185,11 @@ export default function ContactPage() {
             <h3 className="service-card__title">Website Design &amp; Development</h3>
             <p className="service-card__desc">Business, corporate, e-commerce, WordPress websites, domain/hosting &amp; speed optimization.</p>
             <Link href="/website-design" className="service-card__link">Learn More <i>→</i></Link>
+          </article>
+          <article className="service-card" data-animate="fade-up" data-animate-delay="200">
+            <h3 className="service-card__title">Mobile App Development</h3>
+            <p className="service-card__desc">Android, iOS &amp; cross-platform apps, UI/UX design, API integration, and maintenance.</p>
+            <Link href="/mobile-app-development" className="service-card__link">Learn More <i>→</i></Link>
           </article>
           <article className="service-card" data-animate="fade-up" data-animate-delay="240">
             <h3 className="service-card__title">IT Support &amp; Technical Services</h3>

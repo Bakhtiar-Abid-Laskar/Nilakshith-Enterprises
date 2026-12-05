@@ -8,16 +8,16 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: 'http://127.0.0.1:3098',
     trace: 'on-first-retry',
   },
   projects: [
     { name: 'Desktop Chrome', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'npm run start -- -p 3000',
-    url: 'http://127.0.0.1:3000',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run start -- -p 3098',
+    url: 'http://127.0.0.1:3098',
+    reuseExistingServer: false,
     timeout: 120 * 1000,
   },
 });

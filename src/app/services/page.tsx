@@ -64,7 +64,7 @@ export default function ServicesHubPage() {
       <section className="section" aria-labelledby="services-hub-grid">
         <div className="container">
           <h2 id="services-hub-grid" className="sr-only">
-            Our Five Core Services
+            Our Core Services
           </h2>
           <div className="services-grid">
             {SERVICES_LIST.map((service) => (

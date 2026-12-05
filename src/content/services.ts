@@ -272,6 +272,86 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     ],
   },
   {
+    slug: 'mobile-app-development',
+    querySlug: 'mobile-app-development',
+    name: 'Mobile App Development',
+    shortName: 'Mobile Apps',
+    metaTitle: 'Mobile App Development in Silchar | Nilakshith',
+    metaDescription:
+      'Android, iOS, and cross-platform mobile app development, UI/UX design, API integration, and maintenance in Silchar and Barak Valley.',
+    heroIntro:
+      'Custom Android, iOS, and cross-platform mobile applications with intuitive UI/UX design, backend API integration, and ongoing maintenance for businesses in Silchar and Barak Valley.',
+    overviewText:
+      'Nilakshith Enterprise designs and builds reliable mobile applications tailored for local businesses, service providers, e-commerce stores, and institutions.',
+    imageSrc: '/assets/img/services/mobile-app-development.webp',
+    imageAlt:
+      'Smartphone displaying mobile app interface cards with UI/UX components and API nodes illustration',
+    offers: [
+      {
+        title: 'Android App Development',
+        description:
+          'Native and modern Android applications built for smooth performance across phones and tablets.',
+      },
+      {
+        title: 'iOS App Development',
+        description:
+          'Clean, responsive iOS applications designed to follow Apple interface guidelines and workflows.',
+      },
+      {
+        title: 'Cross-Platform App Development',
+        description:
+          'Unified mobile codebases targeting both Android and iOS efficiently for faster delivery and maintenance.',
+      },
+      {
+        title: 'Business & Service Booking Apps',
+        description:
+          'Customer-facing apps for appointments, service requests, enquiries, and notifications.',
+      },
+      {
+        title: 'E-commerce Mobile App Development',
+        description:
+          'Mobile storefronts with product browsing, cart management, and order tracking workflows.',
+      },
+      {
+        title: 'UI/UX Design for Mobile Apps',
+        description:
+          'Clear navigation, accessible touch targets, and consistent visual layouts tailored for mobile users.',
+      },
+      {
+        title: 'API & Backend Integration',
+        description:
+          'Secure integration with your website, database, payment gateways, and third-party APIs.',
+      },
+      {
+        title: 'App Maintenance & Performance Optimization',
+        description:
+          'Ongoing OS compatibility updates, bug fixes, crash monitoring, and speed improvements.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you develop mobile apps for both Android and iOS?',
+        answer:
+          'Yes. We build Android, iOS, and cross-platform mobile applications depending on your target users and project scope.',
+      },
+      {
+        question: 'Can you connect a mobile app to our existing website or backend?',
+        answer:
+          'Yes. We handle API and backend integration so your mobile app and website share data cleanly.',
+      },
+      {
+        question: 'Do you assist with UI/UX design before development starts?',
+        answer:
+          'Yes. We design clean screen flows and mobile-friendly interfaces before moving into development and testing.',
+      },
+      {
+        question: 'Do you provide ongoing updates and maintenance after launch?',
+        answer:
+          'Yes. We offer app maintenance and performance optimization to keep your application reliable as mobile OS versions update.',
+      },
+    ],
+  },
+  {
     slug: 'it-support',
     querySlug: 'it-support',
     name: 'IT Support & Technical Services',

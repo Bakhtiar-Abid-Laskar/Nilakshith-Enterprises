@@ -7,6 +7,7 @@ export const SERVICE_OPTIONS = [
   'Network Infrastructure & IT Solutions',
   'CCTV & Security Surveillance Solutions',
   'Website Design & Development',
+  'Mobile App Development',
   'IT Support & Technical Services',
   'Solar Energy Solutions',
 ] as const;
@@ -20,6 +21,9 @@ const SERVICE_QUERY_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = 
   website: 'Website Design & Development',
   'website-design': 'Website Design & Development',
   web: 'Website Design & Development',
+  'mobile-app': 'Mobile App Development',
+  'mobile-app-development': 'Mobile App Development',
+  app: 'Mobile App Development',
   'it-support': 'IT Support & Technical Services',
   it: 'IT Support & Technical Services',
   solar: 'Solar Energy Solutions',
@@ -39,6 +43,8 @@ interface FieldErrors {
   cctvCameras?: string;
   websiteType?: string;
   websiteRequirements?: string;
+  appPlatform?: string;
+  appRequirements?: string;
   itSupportType?: string;
   itSupportRequirements?: string;
   solarType?: string;
@@ -65,6 +71,11 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
   const [websiteType, setWebsiteType] = useState('');
   const [hasExistingDomain, setHasExistingDomain] = useState('No');
   const [websiteRequirements, setWebsiteRequirements] = useState('');
+
+  // Mobile App Development
+  const [appPlatform, setAppPlatform] = useState('');
+  const [appType, setAppType] = useState('Business App');
+  const [appRequirements, setAppRequirements] = useState('');
 
   // IT Support & Technical Services
   const [itSupportType, setItSupportType] = useState('');
@@ -141,6 +152,12 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         next.websiteRequirements = 'Please describe your website requirements';
       }
     }
+    if (service === 'Mobile App Development') {
+      if (!appPlatform) next.appPlatform = 'Please select a target platform';
+      if (!appRequirements.trim()) {
+        next.appRequirements = 'Please describe your mobile app requirements';
+      }
+    }
     if (service === 'IT Support & Technical Services') {
       if (!itSupportType) next.itSupportType = 'Please select an IT support type';
       if (!itSupportRequirements.trim()) {
@@ -169,6 +186,13 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         `Website Type: ${websiteType}`,
         `Existing Domain: ${hasExistingDomain}`,
         `Requirements: ${websiteRequirements.trim()}`,
+      ].join(' | ');
+    }
+    if (service === 'Mobile App Development') {
+      return [
+        `Platform: ${appPlatform}`,
+        `App Type: ${appType}`,
+        `Requirements: ${appRequirements.trim()}`,
       ].join(' | ');
     }
     if (service === 'IT Support & Technical Services') {
@@ -514,6 +538,69 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
               />
               <span id="err-website-reqs" className="form-error-msg">
                 {errors.websiteRequirements || 'Please describe your website requirements'}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {service === 'Mobile App Development' && (
+          <div id="form-cond-mobile-app" className="form-conditional-group">
+            <div className="form-row-two">
+              <div className={`form-group${errors.appPlatform ? ' has-error' : ''}`}>
+                <label htmlFor="form-app-platform" className="form-label">
+                  Target Platform <span className="required">*</span>
+                </label>
+                <select
+                  id="form-app-platform"
+                  className="form-select"
+                  value={appPlatform}
+                  onChange={(e) => setAppPlatform(e.target.value)}
+                  aria-invalid={Boolean(errors.appPlatform)}
+                  aria-describedby="err-app-platform"
+                >
+                  <option value="" disabled>
+                    Choose target platform...
+                  </option>
+                  <option value="Android">Android</option>
+                  <option value="iOS">iOS</option>
+                  <option value="Both (Cross-Platform)">Both (Android &amp; iOS)</option>
+                </select>
+                <span id="err-app-platform" className="form-error-msg">
+                  {errors.appPlatform || 'Please select a target platform'}
+                </span>
+              </div>
+              <div className="form-group">
+                <label htmlFor="form-app-type" className="form-label">
+                  App Category
+                </label>
+                <select
+                  id="form-app-type"
+                  className="form-select"
+                  value={appType}
+                  onChange={(e) => setAppType(e.target.value)}
+                >
+                  <option value="Business App">Business App</option>
+                  <option value="E-commerce App">E-commerce App</option>
+                  <option value="Booking / Service App">Booking / Service App</option>
+                  <option value="Custom App">Custom App</option>
+                </select>
+              </div>
+            </div>
+            <div className={`form-group${errors.appRequirements ? ' has-error' : ''}`}>
+              <label htmlFor="form-app-reqs" className="form-label">
+                Mobile App Requirements <span className="required">*</span>
+              </label>
+              <textarea
+                id="form-app-reqs"
+                className="form-textarea"
+                placeholder="Describe app features, user roles, integrations, or timeline..."
+                value={appRequirements}
+                onChange={(e) => setAppRequirements(e.target.value)}
+                aria-invalid={Boolean(errors.appRequirements)}
+                aria-describedby="err-app-reqs"
+              />
+              <span id="err-app-reqs" className="form-error-msg">
+                {errors.appRequirements || 'Please describe your mobile app requirements'}
               </span>
             </div>
           </div>

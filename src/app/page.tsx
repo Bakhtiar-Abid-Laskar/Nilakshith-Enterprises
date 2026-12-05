@@ -44,7 +44,7 @@ const HOME_FAQS = [
   {
     question: 'What services does Nilakshith Enterprise provide in Silchar?',
     answer:
-      'Nilakshith Enterprise provides five core services across Silchar and Barak Valley: Network Infrastructure & IT Solutions, CCTV & Security Surveillance Solutions, Website Design & Development, IT Support & Technical Services, and Solar Energy Solutions.',
+      'Nilakshith Enterprise provides six core services across Silchar and Barak Valley: Network Infrastructure & IT Solutions, CCTV & Security Surveillance Solutions, Website Design & Development, Mobile App Development, IT Support & Technical Services, and Solar Energy Solutions.',
   },
   {
     question: 'How much does CCTV camera installation cost in Silchar?',
@@ -112,9 +112,9 @@ export default function HomePage() {
               </h1>
 
               <p className="hero__subtext animate-load hero-subtext-fade-in">
-                Enterprise network infrastructure, CCTV &amp; security surveillance, responsive
-                website design, IT support &amp; AMC, and solar energy solutions for homes, offices,
-                and institutions across Barak Valley.
+                Enterprise network infrastructure, CCTV &amp; security surveillance, website &amp;
+                mobile app development, IT support &amp; AMC, and solar energy solutions for homes,
+                offices, and institutions across Barak Valley.
               </p>
 
               <div className="hero__ctas animate-load hero-cta-bounce">
@@ -377,11 +377,11 @@ export default function HomePage() {
               What We Do
             </span>
             <h2 id="services-heading" data-animate="fade-up" data-animate-delay="100">
-              Our Five Core Services
+              Our Core Services
             </h2>
             <p data-animate="fade-up" data-animate-delay="200">
-              Complete IT, security surveillance, web engineering, technical support, and solar energy
-              solutions across Silchar and Barak Valley.
+              Complete IT, security surveillance, web &amp; mobile app engineering, technical
+              support, and solar energy solutions across Silchar and Barak Valley.
             </p>
           </div>
 

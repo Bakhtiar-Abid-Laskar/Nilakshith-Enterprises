@@ -37,6 +37,12 @@ export const SEARCH_INDEX: readonly SearchIndexItem[] = [
     keywords: 'website design development corporate ecommerce wordpress domain hosting redesign speed optimization',
   },
   {
+    title: 'Mobile App Development',
+    url: '/mobile-app-development',
+    desc: 'Android, iOS, and cross-platform mobile app development, UI/UX design, API integration, and maintenance.',
+    keywords: 'mobile app development android ios cross platform flutter react native ui ux api integration',
+  },
+  {
     title: 'IT Support & Technical Services',
     url: '/it-support',
     desc: 'Computer & office IT setup, hardware troubleshooting, network monitoring, IT AMC contracts, and institutional IT support.',

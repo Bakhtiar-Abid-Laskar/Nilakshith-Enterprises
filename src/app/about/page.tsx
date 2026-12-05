@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main-content">
-      <JsonLd key="ld-0" data={{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nilakshith Enterprise","description":"Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.","url":"https://www.nilakshithenterprise.com","telephone":"+919706817032","email":"info@nilakshithenterprise.com","address":{"@type":"PostalAddress","streetAddress":"Kathal Road, Near Maharishi Vidyamandir, Rangirkhari","addressLocality":"Silchar","addressRegion":"Assam","postalCode":"788005","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":24.8025006,"longitude":92.7847028},"areaServed":[{"@type":"AdministrativeArea","name":"Silchar"},{"@type":"AdministrativeArea","name":"Barak Valley"},{"@type":"AdministrativeArea","name":"Assam"}],"serviceType":["Network Infrastructure & IT Solutions","CCTV & Security Surveillance Solutions","Website Design & Development","IT Support & Technical Services","Solar Energy Solutions"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}} />
+      <JsonLd key="ld-0" data={{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nilakshith Enterprise","description":"Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.","url":"https://www.nilakshithenterprise.com","telephone":"+919706817032","email":"info@nilakshithenterprise.com","address":{"@type":"PostalAddress","streetAddress":"Kathal Road, Near Maharishi Vidyamandir, Rangirkhari","addressLocality":"Silchar","addressRegion":"Assam","postalCode":"788005","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":24.8025006,"longitude":92.7847028},"areaServed":[{"@type":"AdministrativeArea","name":"Silchar"},{"@type":"AdministrativeArea","name":"Barak Valley"},{"@type":"AdministrativeArea","name":"Assam"}],"serviceType":["Network Infrastructure & IT Solutions","CCTV & Security Surveillance Solutions","Website Design & Development","Mobile App Development","IT Support & Technical Services","Solar Energy Solutions"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}} />
       
     <section className="page-hero">
       <div className="container">
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <div className="stat-item__label">Years Experience</div>
           </div>
           <div className="stat-item" data-animate="fade-up" data-animate-delay="200">
-            <div className="stat-item__number">5</div>
+            <div className="stat-item__number">6</div>
             <div className="stat-item__label">Core Services</div>
           </div>
           <div className="stat-item" data-animate="fade-up" data-animate-delay="300">
@@ -209,8 +209,8 @@ export default function AboutPage() {
             <div className="service-card__icon-wrap">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" ry="2"/><rect x="10" y="10" width="12" height="12" rx="2" ry="2"/></svg>
             </div>
-            <h3 className="service-card__title">All Five Services Under One Team</h3>
-            <p className="service-card__desc">Network infrastructure, CCTV surveillance, website design, IT support, and solar energy — managed by one local team.</p>
+            <h3 className="service-card__title">All Six Services Under One Team</h3>
+            <p className="service-card__desc">Network infrastructure, CCTV surveillance, website &amp; mobile app development, IT support, and solar energy — managed by one local team.</p>
           </article>
         </div>
       </div>

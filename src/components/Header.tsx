@@ -9,6 +9,7 @@ const SERVICE_LINKS = [
   { href: '/network-infrastructure', label: 'Network Infrastructure & IT Solutions' },
   { href: '/cctv-security', label: 'CCTV & Security Surveillance Solutions' },
   { href: '/website-design', label: 'Website Design & Development' },
+  { href: '/mobile-app-development', label: 'Mobile App Development' },
   { href: '/it-support', label: 'IT Support & Technical Services' },
   { href: '/solar-energy', label: 'Solar Energy Solutions' },
 ] as const;

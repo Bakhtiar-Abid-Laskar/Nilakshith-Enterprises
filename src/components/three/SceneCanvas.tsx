@@ -35,22 +35,24 @@ export function useCanRun3D(): boolean {
   return canRun;
 }
 
-export function SharedSceneCanvas({ eventSource }: { eventSource?: HTMLElement | null }) {
+export function SharedSceneCanvas() {
   const [dpr, setDpr] = useState(1.5);
-  const [degraded, setDegraded] = useState(false);
   const canRun3D = useCanRun3D();
 
-  if (!canRun3D || degraded) return null;
+  if (!canRun3D) return null;
 
   return (
     <Canvas
       dpr={[1, Math.min(dpr, 1.75)]}
-      eventSource={eventSource ?? undefined}
+      eventSource={typeof document !== 'undefined' ? document.body : undefined}
       style={{
         position: 'fixed',
-        inset: 0,
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
         pointerEvents: 'none',
-        zIndex: 5,
+        zIndex: 20,
       }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       shadows
@@ -58,7 +60,6 @@ export function SharedSceneCanvas({ eventSource }: { eventSource?: HTMLElement |
       <PerformanceMonitor
         onDecline={() => {
           if (dpr > 1) setDpr(1);
-          else setDegraded(true);
         }}
       />
       <ambientLight intensity={0.75} />

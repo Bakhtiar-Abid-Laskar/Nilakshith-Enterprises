@@ -311,6 +311,12 @@
   gap: 10px;
 }
 
+.ds-card-featured.ds-surface-ink,
+.ds-surface-ink.ds-card-featured {
+  background-color: var(--ink-950);
+  color: var(--paper);
+}
+
 /* Form Controls */
 .ds-field {
   display: flex;

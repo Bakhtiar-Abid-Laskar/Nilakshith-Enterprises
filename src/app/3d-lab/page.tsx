@@ -95,7 +95,12 @@ export default function ThreeDLabPage() {
                     track={cctvRef as React.RefObject<HTMLElement>}
                     style={{ position: 'absolute', inset: 0 }}
                   >
-                    <DynamicPerspectiveCamera makeDefault position={[0, 0.7, 3.2]} fov={36} />
+                    <DynamicPerspectiveCamera
+                      makeDefault
+                      position={[0, 0.85, 3.3]}
+                      rotation={[-0.223, 0, 0]}
+                      fov={36}
+                    />
                     <DynamicCctvSpotlight />
                   </DynamicView>
                 )}
@@ -110,7 +115,12 @@ export default function ThreeDLabPage() {
                     track={solarRef as React.RefObject<HTMLElement>}
                     style={{ position: 'absolute', inset: 0 }}
                   >
-                    <DynamicPerspectiveCamera makeDefault position={[0, 1.2, 3.8]} fov={36} />
+                    <DynamicPerspectiveCamera
+                      makeDefault
+                      position={[0, 1.3, 4.0]}
+                      rotation={[-0.233, 0, 0]}
+                      fov={36}
+                    />
                     <DynamicSolarSpotlight scrollProgress={solarProgress} />
                   </DynamicView>
                 )}
@@ -127,7 +137,12 @@ export default function ThreeDLabPage() {
                   track={ctaRef as React.RefObject<HTMLElement>}
                   style={{ position: 'absolute', inset: 0 }}
                 >
-                  <DynamicPerspectiveCamera makeDefault position={[0, 0.8, 4.2]} fov={36} />
+                  <DynamicPerspectiveCamera
+                    makeDefault
+                    position={[0, 0.9, 4.4]}
+                    rotation={[-0.202, 0, 0]}
+                    fov={36}
+                  />
                   <DynamicClosingCta />
                 </DynamicView>
               )}

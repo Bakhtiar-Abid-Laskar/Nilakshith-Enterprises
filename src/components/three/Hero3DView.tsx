@@ -74,7 +74,7 @@ export function Hero3DView({
           borderRadius: 'var(--r-lg)',
         }}
       >
-        {/* Pixel-aligned LCP poster image */}
+        {/* Pixel-aligned LCP poster image (stays visible behind transparent WebGL canvas) */}
         <img
           src={posterSrc}
           alt=""
@@ -88,7 +88,7 @@ export function Hero3DView({
             width: '100%',
             height: '100%',
             objectFit: 'contain',
-            opacity: canRun3D && canvasReady ? 0 : 1,
+            opacity: canRun3D && canvasReady ? 0.01 : 1,
             transition: 'opacity 320ms cubic-bezier(0.2, 0.8, 0.2, 1)',
             pointerEvents: 'none',
           }}
@@ -100,7 +100,12 @@ export function Hero3DView({
             track={containerRef as React.RefObject<HTMLElement>}
             style={{ position: 'absolute', inset: 0 }}
           >
-            <DynamicPerspectiveCamera makeDefault position={[0, 2.35, 5.1]} fov={36} />
+            <DynamicPerspectiveCamera
+              makeDefault
+              position={[0, 2.6, 5.6]}
+              rotation={[-0.366, 0, 0]}
+              fov={35}
+            />
             <DynamicConnectedBlock emphasis={emphasis} animate={inView} />
           </DynamicView>
         )}

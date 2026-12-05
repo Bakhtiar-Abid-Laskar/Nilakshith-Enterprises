@@ -5,6 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import * as THREE from 'three';
 import { PALETTE } from './materials';
+import { SceneLighting } from './SceneLighting';
 
 export function CctvSpotlightScene({ animate = true }: { animate?: boolean }) {
   const headRef = useRef<THREE.Group>(null);
@@ -20,6 +21,7 @@ export function CctvSpotlightScene({ animate = true }: { animate?: boolean }) {
 
   return (
     <group position={[0, -0.1, 0]}>
+      <SceneLighting />
       <mesh position={[0, -0.45, 0]} castShadow>
         <cylinderGeometry args={[0.24, 0.3, 0.14, 24]} />
         <meshPhysicalMaterial color={PALETTE.ink700} roughness={0.5} />
@@ -76,6 +78,7 @@ export function SolarSpotlightScene({
 
   return (
     <group position={[0, -0.2, 0]} rotation={[0.1, -0.35, 0]}>
+      <SceneLighting />
       <mesh ref={sunRef} position={[0.8, 1.2, -0.4]}>
         <sphereGeometry args={[0.18, 24, 24]} />
         <meshBasicMaterial color={PALETTE.sun500} />
@@ -113,6 +116,7 @@ export function ClosingCtaObjectsScene({ animate = true }: { animate?: boolean }
 
   return (
     <group ref={groupRef}>
+      <SceneLighting />
       <RoundedBox args={[0.6, 0.9, 0.45]} radius={0.06} position={[-1.1, 0.1, 0]} castShadow>
         <meshPhysicalMaterial color={PALETTE.blue600} roughness={0.45} />
       </RoundedBox>

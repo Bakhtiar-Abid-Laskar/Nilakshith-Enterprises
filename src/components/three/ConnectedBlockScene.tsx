@@ -5,6 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { PALETTE, createSignalCurve, createSignalPulseMaterial } from './materials';
+import { SceneLighting } from './SceneLighting';
 
 export type ServiceEmphasis =
   | 'all'
@@ -155,6 +156,7 @@ export function ConnectedBlockScene({
 
   return (
     <group ref={rootRef} position={[0, -0.15, 0]} rotation={[0.08, -0.42, 0]}>
+      <SceneLighting />
       {/* Isometric Clay-Engineering Plinth */}
       <RoundedBox args={[3.4, 0.36, 3.0]} radius={0.14} smoothness={4} position={[0, 0, 0]} receiveShadow castShadow>
         <meshPhysicalMaterial color={PALETTE.paper} roughness={0.62} metalness={0.04} clearcoat={0.08} />
@@ -180,11 +182,11 @@ export function ConnectedBlockScene({
         scale={scaleFor(['network-infrastructure', 'it-support'])}
       >
         <RoundedBox args={[0.74, 1.12, 0.6]} radius={0.06} smoothness={3} position={[0, 0.56, 0]} castShadow receiveShadow>
-          <meshPhysicalMaterial color={PALETTE.ink950} roughness={0.5} metalness={0.12} />
+          <meshPhysicalMaterial color={PALETTE.ink700} roughness={0.48} metalness={0.14} />
         </RoundedBox>
         {[0.34, 0.56, 0.78].map((y, idx) => (
           <RoundedBox key={idx} args={[0.62, 0.14, 0.04]} radius={0.02} smoothness={2} position={[0, y, 0.29]}>
-            <meshPhysicalMaterial color={PALETTE.ink700} roughness={0.5} />
+            <meshPhysicalMaterial color="#3B4D75" roughness={0.46} />
           </RoundedBox>
         ))}
         <instancedMesh ref={ledsRef} args={[undefined, undefined, LED_COUNT]}>

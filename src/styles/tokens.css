@@ -1,0 +1,80 @@
+:root {
+  /* Ink */
+  --ink-950: #0A1020;
+  --ink-900: #0F1830;
+  --ink-700: #26324F;
+  --ink-500: #4A556E;
+
+  /* Brand Blue */
+  --blue-600: #1A4FBF;
+  --blue-500: #2F6BEA;
+  --blue-100: #E6EEFD;
+
+  /* Solar Amber (<5% per screen) */
+  --sun-500: #F5A524;
+  --sun-300: #FFD27A;
+
+  /* Warm Paper Surfaces */
+  --paper: #F7F5F0;
+  --paper-2: #EEEBE3;
+  --white: #FFFFFF;
+
+  /* WhatsApp Action Only (Ink #0A1020 text/icon = 9.56:1 WCAG AAA) */
+  --wa-green: #25D366;
+  --wa-green-hover: #1EBE57;
+
+  /* Semantic & Hairlines */
+  --success: #15803D;
+  --warning: #B45309;
+  --danger: #B91C1C;
+  --hairline: rgba(11, 19, 36, 0.12);
+  --hairline-strong: rgba(11, 19, 36, 0.24);
+  --hairline-inverse: rgba(247, 245, 240, 0.16);
+
+  /* Typography */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --font-mono-spec: var(--font-jetbrains), monospace;
+
+  /* Fluid Type Scale */
+  --text-h1: clamp(1.75rem, 1.1rem + 3.2vw, 4.75rem);
+  --text-h2: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --text-h3: clamp(1.2rem, 1rem + 0.8vw, 1.625rem);
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-caption: 0.75rem;
+
+  /* Space & Layout (4px base) */
+  --gutter: clamp(16px, 4vw, 40px);
+  --container-max-w: 1240px;
+  --section-pad: clamp(64px, 9vw, 128px);
+  --header-h-desktop: 72px;
+  --header-h-mobile: 64px;
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 9999px;
+
+  /* Elevation (3 physically plausible layered shadows) */
+  --elev-1: 0 1px 2px rgba(10, 16, 32, 0.06), 0 4px 12px rgba(10, 16, 32, 0.04);
+  --elev-2: 0 2px 6px rgba(10, 16, 32, 0.06), 0 12px 28px rgba(10, 16, 32, 0.08);
+  --elev-3: 0 4px 12px rgba(10, 16, 32, 0.08), 0 24px 48px rgba(10, 16, 32, 0.12);
+
+  /* Motion */
+  --ease-signal: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --dur-signal: 800ms;
+}
+
+html {
+  scroll-padding-top: var(--header-h-desktop);
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: var(--header-h-mobile);
+  }
+}

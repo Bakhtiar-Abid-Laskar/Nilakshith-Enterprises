@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import '@/styles/tokens.css';
+import '@/styles/design-system.css';
 import '@/styles/styles.css';
 import '@/styles/components.css';
+import '@/styles/footer-refrens.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Preloader } from '@/components/Preloader';
@@ -9,18 +12,25 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 import { FaqBinder } from '@/components/FaqBinder';
 import { CountUpBinder } from '@/components/CountUpBinder';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'optional',
-  variable: '--font-jakarta',
+  weight: ['600', '700', '800'],
+  display: 'swap',
+  variable: '--font-bricolage',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'optional',
-  variable: '--font-ibm-mono',
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-instrument',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['500'],
+  display: 'swap',
+  variable: '--font-jetbrains',
 });
 
 export const viewport: Viewport = {
@@ -50,7 +60,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         <Preloader />
         <ScrollReveal />

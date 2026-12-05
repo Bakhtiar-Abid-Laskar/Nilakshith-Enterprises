@@ -1,0 +1,22 @@
+/* DO NOT MODIFY: Refrens banner is frozen — verbatim rules from legacy/assets/css/styles.css:2028-2048 */
+.footer__powered-by {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.footer__refrens-badge {
+  height: 60px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  opacity: 0.75;
+  transition: opacity var(--transition-base);
+  border-radius: 4px;
+}
+
+.footer__refrens-badge:hover,
+.footer__powered-by a:hover .footer__refrens-badge {
+  opacity: 1;
+}

@@ -21,7 +21,7 @@ export function ScrollReveal() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const el = entry.target as HTMLElement;
-            const delay = el.getAttribute('data-delay');
+            const delay = el.getAttribute('data-animate-delay') || el.getAttribute('data-delay');
             if (delay) {
               el.style.transitionDelay = `${delay}ms`;
             }

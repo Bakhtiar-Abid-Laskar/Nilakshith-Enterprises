@@ -399,3 +399,42 @@
   background-color: var(--ink-950);
   color: var(--white);
 }
+
+/* Signal Line Process Path (Shared between Home & Service Pages) */
+.ne-process-wrap {
+  position: relative;
+  margin-top: 32px;
+}
+
+.ne-process-svg {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ne-process-svg {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+}
+
+.ne-process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .ne-process-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.ne-process-step {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}

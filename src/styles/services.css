@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Services Hub & Service Detail Pages — Signal Line Design System
+   ========================================================================== */
+
+.ne-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-700);
+  margin-bottom: 16px;
+}
+
+.ne-breadcrumb a {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.ne-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Services Hub Alternating Rows ---------- */
+.ne-hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ne-hub-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 3vw, 36px);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 768px) {
+  .ne-hub-row {
+    grid-template-columns: 0.42fr 0.58fr;
+    gap: 36px;
+  }
+
+  .ne-hub-row--reverse .ne-hub-row__media {
+    order: 2;
+  }
+}
+
+.ne-hub-row__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 24px;
+  min-height: 200px;
+}
+
+/* ---------- Service Detail Hero ---------- */
+.ne-svc-hero {
+  background: var(--paper);
+  padding: clamp(24px, 4vw, 56px) 0 clamp(32px, 5vw, 64px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-svc-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .ne-svc-hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+  }
+}
+
+/* ---------- Offers Grid (Zero Orphans) ---------- */
+.ne-offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .ne-offers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ne-offer-featured {
+  grid-column: 1 / -1;
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  border-left: 4px solid var(--blue-600);
+  border-radius: var(--r-md);
+  padding: 24px;
+}
+
+/* ---------- Signal-Line Service Process ---------- */
+.ne-svc-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .ne-svc-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---------- Why Choose Us 2x2 ---------- */
+.ne-why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .ne-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Related Services Scroller ---------- */
+.ne-related-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 80%);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  margin-top: 24px;
+}
+
+.ne-related-scroller > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .ne-related-scroller {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}

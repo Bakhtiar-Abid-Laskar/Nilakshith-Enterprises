@@ -1,7 +1,14 @@
 import Link from 'next/link';
-import { JsonLd, buildBreadcrumbNode, buildFaqNode, buildLocalBusinessNode } from '@/lib/jsonld';
-import { SITE } from '@/content/site';
+import '@/styles/services.css';
+import { FaqAccordion } from '@/components/FaqAccordion';
+import { SignalProcessPath } from '@/components/HomeClientSections';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import type { ServiceEmphasis } from '@/components/three/ConnectedBlockScene';
+import { Hero3DView } from '@/components/three/Hero3DView';
+import { Lazy3DRoot } from '@/components/three/Lazy3DRoot';
 import { SERVICES_LIST, type ServiceDefinition } from '@/content/services';
+import { SITE } from '@/content/site';
+import { JsonLd, buildBreadcrumbNode, buildFaqNode, buildLocalBusinessNode } from '@/lib/jsonld';
 
 export function ServicePageTemplate({ service }: { service: ServiceDefinition }) {
   const relatedServices = SERVICES_LIST.filter((s) => s.slug !== service.slug);
@@ -31,101 +38,103 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
     ],
   };
 
+  // Eliminate orphan card when offers count is odd (e.g., 7 solar items)
+  const hasFeaturedOffer = service.offers.length % 2 === 1;
+  const featuredOffer = hasFeaturedOffer ? service.offers[0] : null;
+  const gridOffers = hasFeaturedOffer ? service.offers.slice(1) : service.offers;
+
   return (
     <main id="main-content">
       <JsonLd data={schemaGraph} />
+      <Lazy3DRoot />
 
       {/* Page Hero */}
-      <section className="page-hero">
-        <div className="container">
-          <nav aria-label="Breadcrumb" className="breadcrumb">
-            <Link href="/">Home</Link> <span aria-hidden="true">/</span>{' '}
-            <Link href="/services">Services</Link> <span aria-hidden="true">/</span>{' '}
+      <section className="ne-svc-hero">
+        <div className="ds-container">
+          <nav aria-label="Breadcrumb" className="ne-breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/services">Services</Link>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">{service.shortName}</span>
           </nav>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 'var(--space-6)',
-              alignItems: 'center',
-            }}
-          >
+          <div className="ne-svc-hero__grid">
             <div>
-              <span className="eyebrow">Silchar &amp; Barak Valley</span>
-              <h1>{service.name}</h1>
-              <p>{service.heroIntro}</p>
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 'var(--space-3)',
-                  marginTop: 'var(--space-5)',
-                }}
-              >
-                <Link href={`/contact?service=${service.querySlug}`} className="btn btn--primary">
+              <span className="ds-spec-caption">SILCHAR &amp; BARAK VALLEY</span>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                {service.name}
+              </h1>
+              <p className="ds-body" style={{ marginTop: '14px' }}>
+                {service.heroIntro}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '24px' }}>
+                <Link href={`/contact?service=${service.querySlug}`} className="ds-btn ds-btn--primary">
                   Get a Free Quote
                 </Link>
                 <a
                   href={SITE.whatsappDefaultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--whatsapp"
+                  className="ds-btn ds-btn--whatsapp"
                   data-wa-cta={`service-${service.slug}`}
                 >
-                  WhatsApp Us
+                  <WhatsAppIcon size={16} />
+                  <span>WhatsApp Us</span>
                 </a>
               </div>
             </div>
 
-            <div
-              style={{
-                background: 'var(--color-bg-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-4)',
-                textAlign: 'center',
-              }}
-            >
-              <img
-                src={service.imageSrc}
-                alt={service.imageAlt}
-                width={480}
-                height={340}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  maxHeight: '300px',
-                  objectFit: 'contain',
-                  borderRadius: 'var(--radius-lg)',
-                }}
+            <div>
+              <Hero3DView
+                emphasis={service.slug as ServiceEmphasis}
+                posterSrc={`/assets/img/3d/icon-${service.slug}.webp`}
+                caption={service.imageAlt}
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* What We Offer */}
-      <section className="section" aria-labelledby="what-we-offer-heading">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow" data-animate="fade-in">
-              Service Scope
-            </span>
-            <h2 id="what-we-offer-heading" data-animate="fade-up">
+      {/* What We Offer (Zero Orphan Grid) */}
+      <section className="ds-section ds-surface-white" aria-labelledby="what-we-offer-heading">
+        <div className="ds-container">
+          <div style={{ maxWidth: '640px' }}>
+            <span className="ds-spec-caption">SERVICE SCOPE</span>
+            <h2 id="what-we-offer-heading" className="ds-h2" style={{ marginTop: '8px' }}>
               What We Offer
             </h2>
-            <p data-animate="fade-up" data-animate-delay="100">
+            <p className="ds-body" style={{ marginTop: '10px' }}>
               {service.overviewText}
             </p>
           </div>
 
-          <div className="services-grid">
-            {service.offers.map((offer) => (
-              <article key={offer.title} className="service-card" data-animate="fade-up">
-                <h3 className="service-card__title">{offer.title}</h3>
-                <p className="service-card__desc">{offer.description}</p>
+          <div className="ne-offers-grid">
+            {featuredOffer && (
+              <article className="ne-offer-featured">
+                <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
+                  01 / 0{service.offers.length} · CORE CAPABILITY
+                </span>
+                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                  {featuredOffer.title}
+                </h3>
+                <p className="ds-body" style={{ marginTop: '8px' }}>
+                  {featuredOffer.description}
+                </p>
+              </article>
+            )}
+
+            {gridOffers.map((offer, i) => (
+              <article key={offer.title} className="ds-card-spec spec-frame">
+                <span className="ds-spec-caption">
+                  0{i + (hasFeaturedOffer ? 2 : 1)} / 0{service.offers.length}
+                </span>
+                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                  {offer.title}
+                </h3>
+                <p className="ds-body" style={{ marginTop: '6px', fontSize: '0.9375rem' }}>
+                  {offer.description}
+                </p>
               </article>
             ))}
           </div>
@@ -134,109 +143,90 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
 
       {/* CCTV AMC Anchor Section (preserved for /cctv#amc and /cctv-security#amc) */}
       {service.hasAmcAnchor && (
-        <section id="amc" className="section section--surface" aria-labelledby="amc-heading">
-          <div className="container">
-            <div className="section-header">
-              <span className="eyebrow" data-animate="fade-in">
-                Annual Maintenance
+        <section id="amc" className="ds-section ds-surface-paper" aria-labelledby="amc-heading">
+          <div className="ds-container">
+            <div className="ne-offer-featured" style={{ background: 'var(--white)' }}>
+              <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
+                ANNUAL MAINTENANCE
               </span>
-              <h2 id="amc-heading" data-animate="fade-up">
+              <h2 id="amc-heading" className="ds-h2" style={{ marginTop: '6px' }}>
                 CCTV AMC (Annual Maintenance Contracts)
               </h2>
-              <p data-animate="fade-up" data-animate-delay="100">
+              <p className="ds-body" style={{ marginTop: '10px' }}>
                 Keep your cameras, NVR/DVR storage, power supplies, and cabling operating reliably
                 year-round with scheduled preventive visits and priority fault response in Silchar
                 and Barak Valley.
               </p>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <Link href="/contact?service=cctv-security" className="btn btn--primary">
-                Enquire About CCTV AMC
-              </Link>
+              <div style={{ marginTop: '18px' }}>
+                <Link href="/contact?service=cctv-security" className="ds-btn ds-btn--primary">
+                  Enquire About CCTV AMC
+                </Link>
+              </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* How It Works */}
+      {/* How It Works (Signal-Line Process) */}
       <section
-        className={`section${service.hasAmcAnchor ? '' : ' section--surface'}`}
+        className={`ds-section${service.hasAmcAnchor ? ' ds-surface-white' : ' ds-surface-paper'}`}
         aria-labelledby="how-it-works-heading"
       >
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow" data-animate="fade-in">
-              Simple Process
-            </span>
-            <h2 id="how-it-works-heading" data-animate="fade-up">
-              How It Works
-            </h2>
-          </div>
-
-          <div className="steps-grid">
-            <div className="step-card" data-animate="fade-up">
-              <div className="step-card__number">1</div>
-              <h3>Consult</h3>
-              <p>
-                Share your requirements by form, phone, or WhatsApp and schedule a site assessment
-                in Silchar or Barak Valley.
-              </p>
-            </div>
-            <div className="step-card" data-animate="fade-up" data-animate-delay="120">
-              <div className="step-card__number">2</div>
-              <h3>Install / Deliver</h3>
-              <p>
-                Our local engineers complete the installation, configuration, and testing cleanly on
-                schedule.
-              </p>
-            </div>
-            <div className="step-card" data-animate="fade-up" data-animate-delay="240">
-              <div className="step-card__number">3</div>
-              <h3>Support</h3>
-              <p>
-                Rely on same-day local technical support and optional Annual Maintenance Contracts
-                (AMC).
-              </p>
-            </div>
-          </div>
+        <div className="ds-container">
+          <span className="ds-spec-caption">SIMPLE PROCESS</span>
+          <h2 id="how-it-works-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+            How It Works
+          </h2>
+          <SignalProcessPath />
         </div>
       </section>
 
       {/* Why Choose Us */}
-      <section className="section" aria-labelledby="why-choose-heading">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow" data-animate="fade-in">
-              Local Expertise
-            </span>
-            <h2 id="why-choose-heading" data-animate="fade-up">
-              Why Choose Nilakshith Enterprise
-            </h2>
-          </div>
+      <section
+        className={`ds-section${service.hasAmcAnchor ? ' ds-surface-paper' : ' ds-surface-white'}`}
+        aria-labelledby="why-choose-heading"
+      >
+        <div className="ds-container">
+          <span className="ds-spec-caption">LOCAL EXPERTISE</span>
+          <h2 id="why-choose-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+            Why Choose Nilakshith Enterprise
+          </h2>
 
-          <div className="services-grid">
-            <article className="service-card" data-animate="fade-up">
-              <h3 className="service-card__title">Local Silchar Team</h3>
-              <p className="service-card__desc">
+          <div className="ne-why-grid">
+            <article className="ds-card-spec">
+              <span className="ds-spec-caption">01 / 04</span>
+              <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                Local Silchar Team
+              </h3>
+              <p className="ds-body" style={{ fontSize: '0.9375rem' }}>
                 Based at Kathal Road, Rangirkhari, Silchar with 10+ years of experience serving
                 Assam.
               </p>
             </article>
-            <article className="service-card" data-animate="fade-up" data-animate-delay="100">
-              <h3 className="service-card__title">Same-Day Response</h3>
-              <p className="service-card__desc">
+            <article className="ds-card-spec">
+              <span className="ds-spec-caption">02 / 04</span>
+              <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                Same-Day Response
+              </h3>
+              <p className="ds-body" style={{ fontSize: '0.9375rem' }}>
                 Prompt on-site visits and technical assistance Monday through Saturday, 9 AM to 7 PM.
               </p>
             </article>
-            <article className="service-card" data-animate="fade-up" data-animate-delay="200">
-              <h3 className="service-card__title">500+ Happy Clients</h3>
-              <p className="service-card__desc">
+            <article className="ds-card-spec">
+              <span className="ds-spec-caption">03 / 04</span>
+              <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                500+ Happy Clients
+              </h3>
+              <p className="ds-body" style={{ fontSize: '0.9375rem' }}>
                 Trusted by 500+ customers across homes, shops, schools, and offices in Barak Valley.
               </p>
             </article>
-            <article className="service-card" data-animate="fade-up" data-animate-delay="300">
-              <h3 className="service-card__title">AMC Options Available</h3>
-              <p className="service-card__desc">
+            <article className="ds-card-spec">
+              <span className="ds-spec-caption">04 / 04</span>
+              <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                AMC Options Available
+              </h3>
+              <p className="ds-body" style={{ fontSize: '0.9375rem' }}>
                 Flexible Annual Maintenance Contracts to keep your systems dependable all year.
               </p>
             </article>
@@ -245,91 +235,68 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       </section>
 
       {/* FAQs */}
-      <section className="section section--surface" aria-labelledby="service-faq-heading">
-        <div className="container" style={{ maxWidth: '820px' }}>
-          <div className="section-header">
-            <span className="eyebrow" data-animate="fade-in">
-              FAQs
-            </span>
-            <h2 id="service-faq-heading" data-animate="fade-up">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="faq-list">
-            {service.faqs.map((faq) => (
-              <div key={faq.question} className="faq-item">
-                <div className="faq-item__question">
-                  <span>{faq.question}</span>
-                  <span className="faq-item__icon" aria-hidden="true">
-                    +
-                  </span>
-                </div>
-                <div className="faq-item__answer">
-                  <div className="faq-item__answer-inner">
-                    <p>{faq.answer}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section className="ds-section ds-surface-paper" aria-labelledby="service-faq-heading">
+        <div className="ds-container" style={{ maxWidth: '840px' }}>
+          <span className="ds-spec-caption">FAQS</span>
+          <h2 id="service-faq-heading" className="ds-h2" style={{ marginTop: '8px', marginBottom: '24px' }}>
+            Frequently Asked Questions
+          </h2>
+          <FaqAccordion items={service.faqs} />
         </div>
       </section>
 
-      {/* Related Services + Final CTA */}
-      <section className="section" aria-labelledby="related-services-heading">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Explore More</span>
-            <h2 id="related-services-heading">Related Services</h2>
-          </div>
-          <div className="services-grid" style={{ marginBottom: 'var(--space-7)' }}>
+      {/* Related Services */}
+      <section className="ds-section ds-surface-white" aria-labelledby="related-services-heading">
+        <div className="ds-container">
+          <span className="ds-spec-caption">EXPLORE MORE</span>
+          <h2 id="related-services-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+            Related Services
+          </h2>
+
+          <div className="ne-related-scroller">
             {relatedServices.map((rel) => (
-              <article key={rel.slug} className="service-card">
-                <h3 className="service-card__title">{rel.name}</h3>
-                <p className="service-card__desc">{rel.metaDescription}</p>
-                <Link href={`/${rel.slug}`} className="service-card__link">
+              <article key={rel.slug} className="ds-card-spec">
+                <h3 className="ds-h3" style={{ fontSize: '1.05rem' }}>
+                  {rel.shortName}
+                </h3>
+                <p className="ds-body" style={{ fontSize: '0.875rem', marginTop: '6px' }}>
+                  {rel.metaDescription}
+                </p>
+                <Link
+                  href={`/${rel.slug}`}
+                  className="ds-link-arrow"
+                  style={{ marginTop: 'auto', fontSize: '0.875rem' }}
+                >
                   View Service →
                 </Link>
               </article>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div
-            className="cta-banner"
-            style={{
-              background: 'var(--color-bg-dark)',
-              color: 'var(--color-text-inverse)',
-              padding: 'var(--space-7) var(--space-6)',
-              borderRadius: 'var(--radius-xl)',
-              textAlign: 'center',
-            }}
-          >
-            <h2 style={{ color: 'var(--color-text-inverse)', marginBottom: 'var(--space-3)' }}>
-              Ready to Discuss {service.shortName}?
-            </h2>
-            <p
-              style={{
-                color: 'rgba(255,255,255,0.82)',
-                maxWidth: '600px',
-                margin: '0 auto var(--space-5)',
-              }}
+      {/* Dark Ink Final CTA */}
+      <section className="ds-section ds-surface-ink" style={{ textAlign: 'center' }}>
+        <div className="ds-container" style={{ maxWidth: '680px' }}>
+          <span className="ds-spec-caption">FREE SITE CONSULTATION</span>
+          <h2 className="ds-h2" style={{ color: 'var(--white)', marginTop: '8px' }}>
+            Ready to Discuss {service.shortName}?
+          </h2>
+          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
+            Request a free quote from our Silchar team and we will pre-select {service.name} for
+            you.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '24px' }}>
+            <Link href={`/contact?service=${service.querySlug}`} className="ds-btn ds-btn--primary">
+              Get a Free Quote
+            </Link>
+            <a
+              href={`tel:${SITE.phone}`}
+              className="ds-btn ds-btn--secondary"
+              style={{ color: 'var(--white)', borderColor: 'rgba(255,255,255,0.35)' }}
             >
-              Request a free quote from our Silchar team and we will pre-select {service.name} for
-              you.
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
-              <Link href={`/contact?service=${service.querySlug}`} className="btn btn--primary">
-                Get a Free Quote
-              </Link>
-              <a
-                href={`tel:${SITE.phone}`}
-                className="btn btn--outline"
-                style={{ color: '#FFFFFF', borderColor: 'rgba(255,255,255,0.4)' }}
-              >
-                Call {SITE.phoneDisplay}
-              </a>
-            </div>
+              Call {SITE.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>

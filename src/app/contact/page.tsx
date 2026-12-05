@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import { JsonLd } from '@/lib/jsonld';
 import { ConsentIframe } from '@/components/ConsentIframe';
@@ -73,7 +74,7 @@ export default function ContactPage() {
               
               <div className="contact-row-item">
                 <div className="contact-row-item__icon-box whatsapp-box">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.965L2 22l5.233-1.371a9.944 9.944 0 0 0 4.773 1.216h.004c5.506 0 9.989-4.478 9.99-9.984A9.995 9.995 0 0 0 12.012 2zm5.793 13.593c-.319.897-1.558 1.637-2.146 1.745-.589.108-1.168.162-3.834-.912-3.41-1.376-5.607-4.85-5.777-5.077-.17-.228-1.357-1.802-1.357-3.437 0-1.636.852-2.438 1.157-2.775.305-.336.666-.42.887-.42h.638c.204 0 .476.006.697.528.221.522.756 1.834.821 1.971.066.137.108.297.017.476-.09.18-.135.297-.272.456-.137.159-.289.356-.413.476-.137.137-.282.287-.121.562.161.275.717 1.183 1.536 1.91.543.484.992.836 1.357 1.019.365.183.578.115.756-.09.178-.205.757-.88 1.012-1.222.256-.341.512-.284.862-.153.35.13.222.102 2.222 1.102.13.065.215.297.16.592z"/></svg>
+                  <WhatsAppIcon size={20} />
                 </div>
                 <div className="contact-row-item__content">
                   <span className="contact-row-item__label">WhatsApp (fastest response)</span>

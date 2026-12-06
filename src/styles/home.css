@@ -167,9 +167,8 @@
   grid-template-columns: 1fr;
   gap: 20px;
   align-items: center;
-  background: var(--paper-2);
-  border: 1px solid var(--hairline-strong);
-  border-left: 4px solid var(--sun-500);
+  background: #fdf8ec;
+  border: 1px solid rgba(245, 165, 36, 0.45);
   border-radius: var(--r-md);
   padding: clamp(20px, 3vw, 32px);
 }

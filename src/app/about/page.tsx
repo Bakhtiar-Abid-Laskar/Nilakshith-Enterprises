@@ -304,10 +304,10 @@ export default function AboutPage() {
           <blockquote
             style={{
               margin: '24px 0 0',
-              borderLeft: '4px solid var(--blue-600)',
+              border: '1px solid var(--hairline-strong)',
               background: 'var(--paper)',
               padding: '20px 24px',
-              borderRadius: '0 var(--r-md) var(--r-md) 0',
+              borderRadius: 'var(--r-md)',
             }}
           >
             <p className="ds-h3" style={{ fontStyle: 'italic', margin: 0 }}>

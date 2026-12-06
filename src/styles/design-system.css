@@ -438,3 +438,9 @@
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
 }
+
+/* Fix legacy low-contrast optional label in EnquiryForm */
+.form-label .optional {
+  color: #475569;
+  font-weight: 500;
+}

@@ -36,7 +36,7 @@ const ICON_ITEMS = [
 ];
 
 export default function ThreeDLabPage() {
-  const canRun3D = useCanRun3D();
+  const canRun3D = useCanRun3D(true);
   const cctvRef = useRef<HTMLDivElement>(null);
   const solarRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);

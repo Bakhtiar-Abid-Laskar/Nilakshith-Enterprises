@@ -126,10 +126,10 @@ export function Header() {
   return (
     <header className={`ne-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="ne-header__inner" aria-label="Main navigation">
-        <Link href="/" className="ne-header__logo" aria-label="Nilakshith Enterprise — home">
+        <Link href="/" className="ne-header__logo">
           <img
             src="/assets/img/logo_trans_136.webp"
-            alt="Nilakshith Enterprise logo"
+            alt=""
             className="ne-header__logo-img"
             width={44}
             height={44}
@@ -140,6 +140,7 @@ export function Header() {
             <div className="ne-header__brand-name">Nilakshith Enterprise</div>
             <div className="ne-header__brand-sub">IT | Security | Web | Solar</div>
           </div>
+          <span className="sr-only"> — Home</span>
         </Link>
 
         <ul className="ne-nav" role="list">

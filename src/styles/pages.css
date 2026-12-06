@@ -152,8 +152,10 @@
 .ne-reading-progress__fill {
   height: 100%;
   background: linear-gradient(90deg, var(--blue-600), var(--sun-500));
-  width: 0%;
-  transition: width 80ms linear;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 80ms linear;
 }
 
 .ne-blog-shell {

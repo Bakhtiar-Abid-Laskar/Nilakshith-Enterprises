@@ -12,18 +12,25 @@ export function Lazy3DRoot() {
   const [mountCanvas, setMountCanvas] = useState(false);
 
   useEffect(() => {
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
+    let mounted = false;
+    const activate = () => {
+      if (mounted) return;
+      mounted = true;
+      setMountCanvas(true);
+      cleanup();
     };
 
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(() => setMountCanvas(true), { timeout: 900 });
-      return () => win.cancelIdleCallback?.(id);
+    const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
+    events.forEach((ev) => window.addEventListener(ev, activate, { once: true, passive: true }));
+
+    const timer = window.setTimeout(activate, 8000);
+
+    function cleanup() {
+      window.clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, activate));
     }
 
-    const timer = window.setTimeout(() => setMountCanvas(true), 250);
-    return () => window.clearTimeout(timer);
+    return cleanup;
   }, []);
 
   if (!mountCanvas) return null;

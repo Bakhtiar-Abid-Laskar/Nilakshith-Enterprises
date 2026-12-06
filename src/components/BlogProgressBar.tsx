@@ -19,7 +19,10 @@ export function BlogProgressBar() {
 
   return (
     <div className="ne-reading-progress" aria-hidden="true">
-      <div className="ne-reading-progress__fill" style={{ width: `${pct}%` }} />
+      <div
+        className="ne-reading-progress__fill"
+        style={{ transform: `scaleX(${pct / 100})` }}
+      />
     </div>
   );
 }

@@ -580,7 +580,8 @@
 
 .ne-footer__copyright a {
   color: #cbd5e1;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .ne-footer__copyright a:hover {

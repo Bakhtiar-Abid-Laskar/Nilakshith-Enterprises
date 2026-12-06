@@ -4,11 +4,16 @@ import { Environment, Lightformer, PerformanceMonitor, View } from '@react-three
 import { Canvas } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
 
-export function useCanRun3D(): boolean {
+export function useCanRun3D(immediate = false): boolean {
   const [canRun, setCanRun] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    let activated = false;
+    const checkAndEnable = () => {
+      if (activated) return;
+      activated = true;
+      cleanup();
+
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
       const saveData = Boolean(conn?.saveData);
@@ -27,17 +32,32 @@ export function useCanRun3D(): boolean {
       if (!reducedMotion && !saveData && hasWebGL) {
         setCanRun(true);
       }
-    }, 120);
+    };
 
-    return () => window.clearTimeout(timer);
-  }, []);
+    const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
+    if (!immediate) {
+      events.forEach((ev) =>
+        window.addEventListener(ev, checkAndEnable, { once: true, passive: true })
+      );
+    }
+    const timer = window.setTimeout(checkAndEnable, immediate ? 120 : 8000);
+
+    function cleanup() {
+      window.clearTimeout(timer);
+      if (!immediate) {
+        events.forEach((ev) => window.removeEventListener(ev, checkAndEnable));
+      }
+    }
+
+    return cleanup;
+  }, [immediate]);
 
   return canRun;
 }
 
 export function SharedSceneCanvas() {
   const [dpr, setDpr] = useState(1.5);
-  const canRun3D = useCanRun3D();
+  const canRun3D = useCanRun3D(true);
 
   if (!canRun3D) return null;
 

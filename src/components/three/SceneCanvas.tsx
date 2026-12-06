@@ -75,7 +75,7 @@ export function SharedSceneCanvas() {
         zIndex: 20,
       }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      shadows
+      shadows="percentage"
     >
       <PerformanceMonitor
         onDecline={() => {

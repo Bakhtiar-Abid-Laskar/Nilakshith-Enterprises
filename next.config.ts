@@ -6,6 +6,7 @@ const CONTENT_SECURITY_POLICY =
   `default-src 'self'; script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://www.google.com https://maps.google.com https://docs.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://docs.google.com; base-uri 'self'; form-action 'self' https://docs.google.com; frame-ancestors 'self';`;
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['10.198.206.83'],
   trailingSlash: false,
   images: {
     unoptimized: true,

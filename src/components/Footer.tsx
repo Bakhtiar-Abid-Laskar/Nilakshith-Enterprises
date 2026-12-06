@@ -28,6 +28,13 @@ export function Footer() {
 
   return (
     <>
+      <div className="navy-stripe-band" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <footer className="ne-footer" role="contentinfo">
         <div className="ne-footer__container">
           <div className="ne-footer__grid">

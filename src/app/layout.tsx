@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { DM_Serif_Display, Inter, JetBrains_Mono } from 'next/font/google';
 import '@/styles/tokens.css';
 import '@/styles/styles.css';
 import '@/styles/components.css';
@@ -13,18 +13,18 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 import { FaqBinder } from '@/components/FaqBinder';
 import { CountUpBinder } from '@/components/CountUpBinder';
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const dmSerifDisplay = DM_Serif_Display({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  weight: ['400'],
   display: 'swap',
-  variable: '--font-bricolage',
+  variable: '--font-dm-serif',
 });
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-instrument',
+  variable: '--font-inter',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -37,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1A4FBF',
+  themeColor: '#0B1628',
 };
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      className={`${dmSerifDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <Preloader />

@@ -151,7 +151,7 @@
 
 .ne-reading-progress__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--blue-600), var(--sun-500));
+  background: linear-gradient(90deg, var(--navy-950), var(--steel-600), var(--dusty-400));
   width: 100%;
   transform: scaleX(0);
   transform-origin: left center;

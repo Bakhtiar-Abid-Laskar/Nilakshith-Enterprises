@@ -329,7 +329,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Dark Ink Stats Band */}
+      {/* 4. Dark Ink Stats Band + Signature Navy Stripe */}
+      <div className="navy-stripe-band" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <section className="ne-stats-band" aria-label="Company highlights">
         <div className="ds-container">
           <div className="ne-stats-grid">

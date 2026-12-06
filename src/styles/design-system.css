@@ -1,28 +1,28 @@
-/* Nilakshith Enterprise Design System — "Signal Line" */
+/* Nilakshith Enterprise Design System — "Premium Navy" */
 
 ::selection {
-  background-color: var(--blue-100);
-  color: var(--ink-950);
+  background-color: var(--bg-secondary);
+  color: var(--navy-950);
 }
 
 .ds-surface-paper {
-  background-color: var(--paper);
-  color: var(--ink-950);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
 }
 
 .ds-surface-paper-2 {
-  background-color: var(--paper-2);
-  color: var(--ink-950);
+  background-color: var(--bg-secondary);
+  color: var(--navy-950);
 }
 
 .ds-surface-white {
-  background-color: var(--white);
-  color: var(--ink-950);
+  background-color: var(--surface-white);
+  color: var(--text-primary);
 }
 
 .ds-surface-ink {
-  background-color: var(--ink-950);
-  color: var(--paper);
+  background-color: var(--navy-950);
+  color: var(--bg-page);
 }
 
 .ds-container {
@@ -36,34 +36,40 @@
   padding-block: var(--section-pad);
 }
 
-/* Typography */
+/* Editorial Typography (DM Serif Display + Inter) */
 .ds-h1 {
   font-family: var(--font-display);
   font-size: var(--text-h1);
-  font-weight: 800;
-  line-height: 1.05;
+  font-weight: 400;
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  color: inherit;
+  color: var(--navy-950);
   text-wrap: balance;
 }
 
 .ds-h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: inherit;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--navy-950);
   text-wrap: balance;
 }
 
 .ds-h3 {
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: inherit;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--navy-950);
+}
+
+.ds-surface-ink .ds-h1,
+.ds-surface-ink .ds-h2,
+.ds-surface-ink .ds-h3 {
+  color: var(--surface-white);
 }
 
 .ds-body {
@@ -135,7 +141,7 @@
 
 .spec-frame {
   position: relative;
-  border: 1px solid var(--hairline);
+  border: 1px dashed var(--border-grey);
 }
 
 .spec-frame::before,
@@ -144,10 +150,23 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  border-color: var(--blue-600);
+  border-color: var(--steel-600);
   border-style: solid;
   pointer-events: none;
 }
+
+/* Signature 5-Band Navy Stripe Motif (#8CAAC5 -> #315D85 -> #244B70 -> #17365C -> #0B1628) */
+.navy-stripe-band {
+  display: grid;
+  grid-template-rows: 4px 4px 5px 6px 8px;
+  width: 100%;
+}
+
+.navy-stripe-band > span:nth-child(1) { background-color: #8CAAC5; }
+.navy-stripe-band > span:nth-child(2) { background-color: #315D85; }
+.navy-stripe-band > span:nth-child(3) { background-color: #244B70; }
+.navy-stripe-band > span:nth-child(4) { background-color: #17365C; }
+.navy-stripe-band > span:nth-child(5) { background-color: #0B1628; }
 
 .spec-frame::before {
   top: -1px;
@@ -161,7 +180,7 @@
   border-width: 0 2px 2px 0;
 }
 
-/* Buttons */
+/* Buttons (Compact rounded rectangle + instant pointer-down feedback) */
 .ds-btn {
   display: inline-flex;
   align-items: center;
@@ -169,9 +188,9 @@
   gap: 8px;
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -180,17 +199,17 @@
     background-color var(--dur-fast) var(--ease-signal),
     border-color var(--dur-fast) var(--ease-signal),
     color var(--dur-fast) var(--ease-signal),
-    transform var(--dur-fast) var(--ease-signal),
+    transform var(--dur-press) var(--ease-signal),
     box-shadow var(--dur-fast) var(--ease-signal);
 }
 
 .ds-btn:focus-visible {
-  outline: 2px solid var(--blue-600);
+  outline: 2px solid var(--steel-600);
   outline-offset: 2px;
 }
 
 .ds-btn:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .ds-btn:disabled,
@@ -200,36 +219,42 @@
 }
 
 .ds-btn--primary {
-  background-color: var(--blue-600);
-  color: var(--white);
+  background-color: var(--navy-950);
+  color: var(--surface-white);
   box-shadow: var(--elev-1);
 }
 
-.ds-btn--primary:hover:not(:disabled) {
-  background-color: var(--ink-950);
-  box-shadow: var(--elev-2);
+@media (hover: hover) {
+  .ds-btn--primary:hover:not(:disabled) {
+    background-color: var(--navy-900);
+    box-shadow: var(--elev-2);
+  }
 }
 
 .ds-btn--secondary {
-  background-color: transparent;
-  color: var(--ink-950);
-  border-color: var(--hairline-strong);
+  background-color: var(--surface-white);
+  color: var(--navy-950);
+  border-color: var(--border-grey);
 }
 
-.ds-btn--secondary:hover:not(:disabled) {
-  border-color: var(--ink-950);
-  background-color: var(--paper-2);
+@media (hover: hover) {
+  .ds-btn--secondary:hover:not(:disabled) {
+    border-color: var(--navy-950);
+    background-color: var(--bg-page);
+  }
 }
 
 .ds-btn--whatsapp {
   background-color: var(--wa-green);
-  color: var(--ink-950);
+  color: var(--navy-950);
   box-shadow: var(--elev-1);
 }
 
-.ds-btn--whatsapp:hover:not(:disabled) {
-  background-color: var(--wa-green-hover);
-  box-shadow: var(--elev-2);
+@media (hover: hover) {
+  .ds-btn--whatsapp:hover:not(:disabled) {
+    background-color: var(--wa-green-hover);
+    box-shadow: var(--elev-2);
+  }
 }
 
 .ds-link-arrow {

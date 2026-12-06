@@ -16,6 +16,10 @@
   gap: clamp(12px, 3vw, 48px);
 }
 
+.ne-hero__grid > * {
+  min-width: 0;
+}
+
 .ne-hero__badge {
   display: inline-flex;
   align-items: center;
@@ -43,11 +47,11 @@
 
 .ne-hero__h1 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.375rem, 3.8vw, 3.35rem);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 3.6vw, 3.65rem);
   line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--ink-950);
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
   margin: 0 0 clamp(10px, 2vw, 18px);
 }
 
@@ -63,10 +67,11 @@
   left: -2px;
   right: -2px;
   bottom: 0.06em;
-  height: 0.22em;
-  background: var(--sun-500);
+  height: 0.2em;
+  background: var(--dusty-400);
+  opacity: 0.65;
   z-index: -1;
-  transform: rotate(-1.2deg);
+  transform: rotate(-1deg);
   border-radius: 2px;
 }
 
@@ -110,9 +115,9 @@
 
 .ne-hero__stat-val {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(0.95rem, 2vw, 1.35rem);
-  color: var(--ink-950);
+  font-weight: 400;
+  font-size: clamp(1rem, 2.1vw, 1.5rem);
+  color: var(--navy-950);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
@@ -148,11 +153,11 @@
   grid-template-columns: 1fr;
   gap: 24px;
   align-items: center;
-  background: var(--white);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-lg);
+  background: var(--surface-white);
+  border: 1px dashed var(--border-grey);
+  border-radius: var(--r-md);
   padding: clamp(20px, 3vw, 36px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--elev-1);
 }
 
 @media (min-width: 768px) {
@@ -167,8 +172,8 @@
   grid-template-columns: 1fr;
   gap: 20px;
   align-items: center;
-  background: #fdf8ec;
-  border: 1px solid rgba(245, 165, 36, 0.45);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-grey);
   border-radius: var(--r-md);
   padding: clamp(20px, 3vw, 32px);
 }
@@ -207,8 +212,8 @@
 
 .ne-stats-cell__num {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 400;
   color: var(--white);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;

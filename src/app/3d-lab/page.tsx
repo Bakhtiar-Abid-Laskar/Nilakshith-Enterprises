@@ -56,7 +56,7 @@ export default function ThreeDLabPage() {
 
   return (
     <main id="main-content" className="ds-surface-paper">
-      <Lazy3DRoot />
+      <Lazy3DRoot immediate />
 
       <section className="ds-section">
         <div className="ds-container" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>

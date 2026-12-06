@@ -100,8 +100,8 @@
 
 .ne-offer-featured {
   grid-column: 1 / -1;
-  background: var(--paper);
-  border: 1px solid rgba(26, 79, 191, 0.35);
+  background: var(--bg-secondary);
+  border: 1px dashed var(--steel-600);
   border-radius: var(--r-md);
   padding: 24px;
 }

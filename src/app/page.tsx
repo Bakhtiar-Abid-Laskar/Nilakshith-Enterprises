@@ -14,9 +14,7 @@ import { ProofSection } from '@/components/ProofSection';
 import {
   HeroConnectedBlockIllustration,
   ModelTeamIllustration,
-  ServiceIllustration,
   ServiceKeycapIcon,
-  type ServiceIllustrationKey,
 } from '@/components/illustrations/IsometricIllustrations';
 import { Button } from '@/components/ui/Button';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
@@ -98,37 +96,37 @@ const PROTECTED_BRANDS = [
 const WHY_BENTO = [
   {
     index: '01',
-    title: 'Local Engineers in Rangirkhari, Silchar',
-    body: 'Based on Kathal Road, Rangirkhari — our own technicians handle site surveys, structured cabling, and maintenance across Barak Valley without outsourcing.',
+    title: 'Local Rangirkhari Team',
+    body: 'Based on Kathal Road, Silchar — our own engineers handle site surveys, cabling, and maintenance directly.',
     icon: 'local' as const,
     span: 'ne-why-card--span4',
     hasStripeGraphic: true,
   },
   {
     index: '02',
-    title: '10+ Years Field Experience',
-    body: 'Practical hands-on deployment across homes, shops, schools, clinics, and commercial offices in Cachar and Barak Valley.',
+    title: '10+ Years Experience',
+    body: 'Over a decade installing networks, CCTV, and technical systems across Cachar and Barak Valley.',
     icon: 'clock' as const,
     span: 'ne-why-card--span2',
   },
   {
     index: '03',
-    title: 'Same-Day Local Response',
-    body: 'Prompt on-site troubleshooting and consultation during business hours (Mon–Sat, 9 AM – 7 PM IST).',
+    title: 'Same-Day Response',
+    body: 'Prompt on-site troubleshooting Mon–Sat, 9 AM – 7 PM IST across Silchar.',
     icon: 'network-infrastructure' as const,
     span: 'ne-why-card--span2',
   },
   {
     index: '04',
-    title: '99.5% Uptime SLA & AMC Plans',
-    body: 'Scheduled preventive visits and priority fault resolution under CCTV and IT Annual Maintenance Contracts.',
+    title: '99.5% Uptime SLA & AMC',
+    body: 'Scheduled preventive visits and priority fault resolution for CCTV and office IT.',
     icon: 'sla' as const,
     span: 'ne-why-card--span2',
   },
   {
     index: '05',
-    title: '500+ Customers Served',
-    body: 'Trusted by 500+ residential, retail, educational, and commercial clients across Silchar and Barak Valley.',
+    title: '500+ Active Customers',
+    body: 'Trusted by homes, retail showrooms, schools, clinics, and offices across Assam.',
     icon: 'shield' as const,
     span: 'ne-why-card--span2',
   },
@@ -175,9 +173,8 @@ export default function HomePage() {
                 IT, Security, Web &amp; Solar Solutions for Silchar
               </h1>
               <p className="ne-hero-light__sub">
-                Enterprise network infrastructure, CCTV &amp; security surveillance, website &amp;
-                mobile app development, IT support &amp; AMC, and solar energy systems — delivered
-                by one local engineering team.
+                One Silchar engineering team for networking, CCTV, websites, mobile apps, IT AMC,
+                and solar systems.
               </p>
               <div className="ne-hero-light__actions">
                 <Button href="/contact" variant="primary" compact>
@@ -230,8 +227,7 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="ne-hero-dark__descriptor">
-                Serving homes, retail showrooms, schools, clinics, and offices across Silchar,
-                Cachar, and Barak Valley.
+                Serving homes, shops, schools, clinics, and offices across Barak Valley.
               </p>
             </div>
 
@@ -250,6 +246,7 @@ export default function HomePage() {
                             className="brand-logo"
                             width={160}
                             height={160}
+                            loading="eager"
                           />
                         </li>
                       ))}
@@ -263,6 +260,7 @@ export default function HomePage() {
                             className="brand-logo"
                             width={160}
                             height={160}
+                            loading="eager"
                           />
                         </li>
                       ))}
@@ -306,18 +304,16 @@ export default function HomePage() {
 
             <div>
               <Eyebrow align="left">THE MODEL</Eyebrow>
-              <h2 id="model-heading" className="ds-h2" style={{ marginTop: '12px' }}>
-                One local team for everything that keeps your business running.
+              <h2 id="model-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                One local team, end to end.
               </h2>
-              <p className="ds-body" style={{ marginTop: '14px' }}>
-                Instead of coordinating separate vendors for structured cabling, CCTV cameras,
-                website engineering, IT maintenance, and solar power, Nilakshith Enterprise
-                handles design, installation, and long-term AMC from our Rangirkhari, Silchar
-                office.
+              <p className="ds-body" style={{ marginTop: '12px' }}>
+                Instead of managing separate contractors for cabling, cameras, web, IT, and solar,
+                our Rangirkhari team handles design, installation, and AMC support together.
               </p>
-              <div style={{ marginTop: '22px' }}>
+              <div style={{ marginTop: '20px' }}>
                 <Button href="/about" variant="secondary" compact>
-                  About Our Silchar Team →
+                  About Our Team →
                 </Button>
               </div>
             </div>
@@ -330,8 +326,8 @@ export default function HomePage() {
         <div className="ds-container">
           <SectionHeading
             eyebrow="SERVICES"
-            title="Our Core Services"
-            subtitle="Six specialized engineering and digital disciplines delivered across Silchar and Barak Valley."
+            title="Core Services"
+            subtitle="Six engineering and digital disciplines — tap any service for full specifications and pricing factors."
             id="services-heading"
           />
 
@@ -340,10 +336,13 @@ export default function HomePage() {
             <div className="ne-services-313__col">
               {leftServices.map((service, i) => (
                 <article key={service.slug} className="ne-service-index-card">
-                  <IndexLabel index={i + 1} />
+                  <div className="ne-service-index-card__head">
+                    <IndexLabel index={i + 1} />
+                    <ServiceKeycapIcon kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']} size={34} />
+                  </div>
                   <h3 className="ne-service-index-card__title">{service.shortName}</h3>
-                  <p className="ne-service-index-card__desc">{service.metaDescription}</p>
-                  <div style={{ marginTop: '6px' }}>
+                  <p className="ne-service-index-card__desc">{service.cardSummary}</p>
+                  <div style={{ marginTop: '4px' }}>
                     <Button href={`/${service.slug}`} variant="text" compact>
                       Explore {service.shortName} →
                     </Button>
@@ -364,10 +363,13 @@ export default function HomePage() {
             <div className="ne-services-313__col">
               {rightServices.map((service, i) => (
                 <article key={service.slug} className="ne-service-index-card">
-                  <IndexLabel index={i + 4} />
+                  <div className="ne-service-index-card__head">
+                    <IndexLabel index={i + 4} />
+                    <ServiceKeycapIcon kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']} size={34} />
+                  </div>
                   <h3 className="ne-service-index-card__title">{service.shortName}</h3>
-                  <p className="ne-service-index-card__desc">{service.metaDescription}</p>
-                  <div style={{ marginTop: '6px' }}>
+                  <p className="ne-service-index-card__desc">{service.cardSummary}</p>
+                  <div style={{ marginTop: '4px' }}>
                     <Button href={`/${service.slug}`} variant="text" compact>
                       Explore {service.shortName} →
                     </Button>
@@ -379,107 +381,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Service Deep-Dive Rows (All 6 Services, alternating & varied) */}
-      <section className="ds-section ds-surface-white" aria-labelledby="deepdive-heading">
-        <div className="ds-container">
-          <SectionHeading
-            eyebrow="SPECIFICATIONS"
-            title="Inside Each Discipline"
-            subtitle="Detailed capabilities, hardware scopes, and maintenance plans across all six services."
-            id="deepdive-heading"
-          />
-
-          <div className="ne-deepdive-stack" style={{ marginTop: '40px' }}>
-            {SERVICES_LIST.map((service, idx) => {
-              const isDark = idx === 1; // CCTV row on dark navy for visual rhythm
-              const isReverse = idx % 2 === 1;
-              return (
-                <DashedFrame
-                  key={service.slug}
-                  as="article"
-                  variant={isDark ? 'dark' : 'default'}
-                  className={`ne-deepdive-row${isReverse ? ' ne-deepdive-row--reverse' : ''}`}
-                >
-                  <div className="ne-deepdive-row__grid">
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <IndexLabel index={idx + 1} />
-                        <Eyebrow align="left">{service.shortName}</Eyebrow>
-                      </div>
-                      <h3
-                        className="ds-h2"
-                        style={{
-                          marginTop: '10px',
-                          fontSize: 'clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem)',
-                          color: isDark ? 'var(--surface-white)' : undefined,
-                        }}
-                      >
-                        {service.name}
-                      </h3>
-                      <p
-                        className="ds-body"
-                        style={{
-                          marginTop: '10px',
-                          color: isDark ? 'rgba(248, 250, 252, 0.82)' : undefined,
-                        }}
-                      >
-                        {service.heroIntro}
-                      </p>
-
-                      <ul className="ne-deepdive-list ne-deepdive-desktop-list" role="list">
-                        {service.offers.slice(0, 5).map((offer) => (
-                          <li key={offer.title}>
-                            <span className="ne-deepdive-list__dot" aria-hidden="true" />
-                            <span>{offer.title}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <details className="ne-deepdive-mobile-details">
-                        <summary>See what&apos;s included ({service.offers.slice(0, 5).length})</summary>
-                        <ul className="ne-deepdive-list" role="list">
-                          {service.offers.slice(0, 5).map((offer) => (
-                            <li key={offer.title}>
-                              <span className="ne-deepdive-list__dot" aria-hidden="true" />
-                              <span>{offer.title}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-
-                      <Button
-                        href={`/${service.slug}`}
-                        variant={isDark ? 'inverse' : 'primary'}
-                        compact
-                      >
-                        View {service.shortName} →
-                      </Button>
-                    </div>
-
-                    <DashedFrame
-                      variant={isDark ? 'dark' : 'soft'}
-                      className="ne-deepdive-row__visual"
-                    >
-                      <ServiceIllustration slug={service.slug as ServiceIllustrationKey} />
-                      <div className="ne-deepdive-row__stripe-base">
-                        <StripeBand />
-                      </div>
-                    </DashedFrame>
-                  </div>
-                </DashedFrame>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. How It Works (Horizontal Stepped Stripe) */}
-      <section className="ds-section ds-surface-paper" aria-labelledby="how-heading">
+      {/* 4. How It Works (Horizontal Stepped Stripe) */}
+      <section className="ds-section ds-surface-white" aria-labelledby="how-heading">
         <div className="ds-container">
           <SectionHeading
             eyebrow="PROCESS"
             title="How It Works"
-            subtitle="From initial consultation to clean installation and ongoing local support."
+            subtitle="Three simple steps from survey to ongoing AMC."
             id="how-heading"
           />
 
@@ -491,9 +399,8 @@ export default function HomePage() {
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Consult &amp; Survey
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
-                  Share your requirements via our enquiry form, phone, or WhatsApp and schedule an
-                  on-site survey in Silchar or Barak Valley.
+                <p className="ds-body" style={{ marginTop: '8px' }}>
+                  Share requirements via form or WhatsApp and schedule an on-site Silchar survey.
                 </p>
               </div>
             </article>
@@ -505,9 +412,8 @@ export default function HomePage() {
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Install &amp; Deliver
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
-                  Our engineers handle structured cabling, hardware setup, software deployment, and
-                  thorough handover testing.
+                <p className="ds-body" style={{ marginTop: '8px' }}>
+                  Clean cabling, hardware or software deployment, and verified handover testing.
                 </p>
               </div>
             </article>
@@ -519,9 +425,8 @@ export default function HomePage() {
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Ongoing Support
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
-                  Count on our local Rangirkhari team for fast troubleshooting and Annual
-                  Maintenance Contracts (AMC).
+                <p className="ds-body" style={{ marginTop: '8px' }}>
+                  Fast troubleshooting and scheduled AMC visits from our Rangirkhari office.
                 </p>
               </div>
             </article>
@@ -529,11 +434,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Proof Section (hidden behind SHOW_PROOF until real assets/quotes are supplied) */}
+      {/* 5. Proof Section (hidden behind SHOW_PROOF until real assets/quotes are supplied) */}
       <ProofSection />
 
-      {/* 7. "Why Nilakshith" Asymmetric Bento Grid */}
-      <section className="ds-section ds-surface-white" aria-labelledby="why-heading">
+      {/* 6. "Why Nilakshith" Asymmetric Bento Grid */}
+      <section className="ds-section ds-surface-paper" aria-labelledby="why-heading">
         <div className="ds-container">
           <SectionHeading
             eyebrow="WHY US"
@@ -573,36 +478,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. FAQ Accordion + CCTV Cost-Factors Explainer */}
-      <section className="ds-section ds-surface-paper" aria-labelledby="faq-heading">
+      {/* 7. FAQ Accordion + CCTV Cost-Factors Explainer */}
+      <section className="ds-section ds-surface-white" aria-labelledby="faq-heading">
         <div className="ds-container">
           <div className="ne-faq-grid">
             <div className="ne-faq-sticky">
               <Eyebrow align="left">FAQS</Eyebrow>
               <h2 id="faq-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                Frequently Asked Questions
+                Common Questions
               </h2>
               <p className="ds-body" style={{ marginTop: '10px' }}>
-                Direct answers on CCTV installation, AMC plans, networking, web development, and
-                solar systems in Silchar.
+                Quick answers on installation, AMC plans, and project timelines in Silchar.
               </p>
 
-              <DashedFrame className="ne-cost-explainer">
+              <DashedFrame variant="dark" className="ne-cost-explainer">
                 <IndexLabel index="COST GUIDE" />
-                <h3 className="ds-h3" style={{ marginTop: '6px', fontSize: '1.15rem' }}>
-                  What affects CCTV installation cost?
+                <h3 className="ds-h3" style={{ marginTop: '6px', color: 'var(--surface-white)' }}>
+                  What affects CCTV cost?
                 </h3>
                 <ul className="ne-cost-explainer__list">
-                  <li>Number of cameras (indoor dome vs. outdoor bullet)</li>
-                  <li>Camera technology: PoE IP vs. HD analog</li>
-                  <li>NVR/DVR recording storage days (1TB, 2TB, 4TB+)</li>
-                  <li>Cabling distance, conduit routing &amp; site layout</li>
+                  <li>Camera count (indoor dome vs. outdoor bullet)</li>
+                  <li>Camera type (PoE IP vs. HD analog)</li>
+                  <li>NVR/DVR storage days &amp; cabling layout</li>
                 </ul>
-                <p
-                  className="ds-spec-caption"
-                  style={{ marginTop: '12px', color: 'var(--steel-600)' }}
-                >
-                  {/* TODO: Replace with verified starting-from pricing if owner approves */}
+                <p className="ds-spec-caption" style={{ marginTop: '12px' }}>
                   Custom quote provided after site assessment
                 </p>
               </DashedFrame>
@@ -621,18 +520,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Contact & Map Split */}
-      <section id="contact" className="ds-section ds-surface-white" aria-labelledby="contact-heading">
+      {/* 8. Contact & Map Split */}
+      <section id="contact" className="ds-section ds-surface-paper" aria-labelledby="contact-heading">
         <div className="ds-container">
           <div className="ne-contact-grid">
             <div>
               <Eyebrow align="left">GET IN TOUCH</Eyebrow>
               <h2 id="contact-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                Request a Free Quote or Site Survey
+                Request a Free Quote
               </h2>
-              <p className="ds-body" style={{ marginTop: '12px' }}>
-                We respond to all enquiries within the same business day. Reach our Silchar office
-                directly or send your requirements using the form.
+              <p className="ds-body" style={{ marginTop: '10px' }}>
+                Same-day responses during business hours. Send your project details or call our
+                Silchar office directly.
               </p>
 
               <div className="ne-contact-meta">

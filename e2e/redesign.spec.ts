@@ -33,7 +33,7 @@ test.describe('Premium Navy redesign verification', () => {
     await expect(page.locator('#form-onsite-address')).toBeVisible();
   });
 
-  test('Dark dashed frame has solid navy background, mobile details are collapsed, and sticky bar hides near form after navigation', async ({
+  test('Dark dashed frame has solid navy background, mobile FAQ accordion works, mobile typography matches target scale, and sticky bar hides near form', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -45,11 +45,32 @@ test.describe('Premium Navy redesign verification', () => {
       .evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(darkFrameBg).toBe('rgb(5, 11, 20)');
 
-    const firstDetails = page.locator('.ne-deepdive-mobile-details').first();
-    await expect(firstDetails).toBeVisible();
-    await expect(firstDetails).not.toHaveAttribute('open', '');
-    await firstDetails.locator('summary').click();
-    await expect(firstDetails).toHaveAttribute('open', '');
+    // Check mobile-first typography scale (Hero 36-42px, Section H2 27-32px, Card H3 19-22px, Body 15-17px)
+    const typo = await page.evaluate(() => {
+      const h1 = parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize);
+      const h2 = parseFloat(getComputedStyle(document.querySelector('h2')!).fontSize);
+      const cardH3 = parseFloat(
+        getComputedStyle(document.querySelector('.ne-service-index-card__title')!).fontSize
+      );
+      const cardBody = parseFloat(
+        getComputedStyle(document.querySelector('.ne-service-index-card__desc')!).fontSize
+      );
+      return { h1, h2, cardH3, cardBody };
+    });
+    expect(typo.h1).toBeGreaterThanOrEqual(36);
+    expect(typo.h1).toBeLessThanOrEqual(42);
+    expect(typo.h2).toBeGreaterThanOrEqual(27);
+    expect(typo.h2).toBeLessThanOrEqual(32);
+    expect(typo.cardH3).toBeGreaterThanOrEqual(19);
+    expect(typo.cardH3).toBeLessThanOrEqual(22);
+    expect(typo.cardBody).toBeGreaterThanOrEqual(15);
+    expect(typo.cardBody).toBeLessThanOrEqual(17);
+
+    // Check interactive FAQ accordion disclosure on mobile
+    const firstFaqBtn = page.locator('.faq-item__question').first();
+    await expect(firstFaqBtn).toHaveAttribute('aria-expanded', 'false');
+    await firstFaqBtn.click();
+    await expect(firstFaqBtn).toHaveAttribute('aria-expanded', 'true');
 
     await page.goto('/services');
     await page.locator('#sticky-mobile-cta a[href="/contact"]').click();

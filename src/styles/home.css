@@ -10,7 +10,7 @@
 
 .ne-hero-light {
   background-color: var(--bg-page);
-  padding: clamp(32px, 5vw, 68px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(24px, 4vw, 60px) 0 clamp(28px, 4.5vw, 68px);
 }
 
 .ne-hero-light__inner {
@@ -21,19 +21,19 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--text-h1);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--navy-950);
-  margin: 14px 0 18px;
+  margin: 12px 0 14px;
   text-wrap: balance;
 }
 
 .ne-hero-light__sub {
-  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem);
-  line-height: 1.6;
+  font-size: clamp(0.9375rem, 0.91rem + 0.25vw, 1.0625rem);
+  line-height: 1.55;
   color: var(--text-secondary);
-  max-width: 58ch;
-  margin: 0 0 26px;
+  max-width: 54ch;
+  margin: 0 0 22px;
 }
 
 .ne-hero-light__actions {
@@ -70,18 +70,26 @@
 .ne-hero-pedestal-slot {
   position: relative;
   z-index: 2;
-  max-width: 400px;
+  max-width: 240px;
   margin-inline: auto;
-  margin-top: -28px;
-  margin-bottom: -24px;
+  margin-top: -18px;
+  margin-bottom: -14px;
   padding-inline: var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .ne-hero-pedestal-slot {
+    max-width: 320px;
+    margin-top: -24px;
+    margin-bottom: -20px;
+  }
 }
 
 @media (min-width: 1024px) {
   .ne-hero-pedestal-slot {
-    max-width: 440px;
-    margin-top: -110px;
-    margin-bottom: -48px;
+    max-width: 420px;
+    margin-top: -104px;
+    margin-bottom: -44px;
     margin-left: auto;
     margin-right: max(var(--gutter), calc((100vw - var(--container-max-w)) / 2 + var(--gutter)));
   }
@@ -109,7 +117,7 @@
 .ne-hero-dark {
   background-color: var(--navy-950);
   color: var(--bg-page);
-  padding: clamp(32px, 5vw, 56px) 0 clamp(32px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px) 0 clamp(26px, 3.5vw, 42px);
 }
 
 .ne-hero-dark__top {
@@ -303,15 +311,15 @@
 .ne-services-313 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
-  margin-top: 40px;
+  gap: 16px;
+  margin-top: clamp(24px, 4vw, 36px);
   align-items: center;
 }
 
 @media (min-width: 768px) {
   .ne-services-313 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 32px;
+    gap: 20px 28px;
   }
   .ne-services-313__center {
     grid-column: 1 / -1;
@@ -321,8 +329,8 @@
 
 @media (min-width: 1120px) {
   .ne-services-313 {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) minmax(0, 1fr);
-    gap: 28px 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px) minmax(0, 1fr);
+    gap: 24px 32px;
   }
   .ne-services-313__center {
     grid-column: 2;
@@ -334,11 +342,11 @@
 .ne-services-313__col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .ne-service-index-card {
-  padding: 20px;
+  padding: clamp(16px, 2.5vw, 22px);
   background-color: var(--surface-white);
   border: 1px solid var(--border-light);
   border-radius: var(--r-md);
@@ -348,6 +356,13 @@
   transition: border-color var(--dur-fast) var(--ease-signal), transform var(--dur-fast) var(--ease-signal);
 }
 
+.ne-service-index-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .ne-service-index-card:hover {
   border-color: var(--steel-600);
   transform: translateY(-2px);
@@ -355,22 +370,18 @@
 
 .ne-service-index-card__title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--navy-950);
   margin: 0;
 }
 
 .ne-service-index-card__desc {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .ne-services-313__center-frame {
@@ -650,13 +661,19 @@
 }
 
 .ne-why-card {
-  padding: 24px;
+  padding: clamp(18px, 2.5vw, 24px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 196px;
-  gap: 16px;
+  gap: 12px;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .ne-why-card {
+    min-height: 184px;
+    gap: 16px;
+  }
 }
 
 .ne-why-card__top {
@@ -668,15 +685,15 @@
 
 .ne-why-card__title {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.45rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--navy-950);
   margin: 8px 0 0;
 }
 
 .ne-why-card__body {
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--text-secondary);
   margin: 0;
@@ -721,16 +738,20 @@
 }
 
 .ne-cost-explainer {
-  margin-top: 24px;
-  padding: 20px;
+  margin-top: 22px;
+  padding: clamp(18px, 2.5vw, 22px);
 }
 
 .ne-cost-explainer__list {
   margin: 10px 0 0;
   padding-left: 18px;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--text-secondary);
+}
+
+.ds-dashed-frame--dark .ne-cost-explainer__list {
+  color: rgba(248, 250, 252, 0.86);
 }
 
 /* ---------- 9. Contact & Map Split ---------- */

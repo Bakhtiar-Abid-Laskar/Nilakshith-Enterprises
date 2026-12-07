@@ -61,11 +61,11 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono-spec);
 
-  /* Fluid Type Scale (never below 11px for readable text) */
-  --text-h1: clamp(2.35rem, 1.35rem + 3.2vw, 4.75rem);
-  --text-h2: clamp(1.85rem, 1.2rem + 2vw, 3.25rem);
-  --text-h3: clamp(1.25rem, 1.05rem + 0.65vw, 1.75rem);
-  --text-body: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+  /* Fluid Type Scale (mobile-first: H1 36-42px, H2 27-32px, H3 19-22px, Body 15-17px) */
+  --text-h1: clamp(2.25rem, 1.65rem + 2.6vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.5vw, 3rem);
+  --text-h3: clamp(1.1875rem, 1.08rem + 0.45vw, 1.5rem);
+  --text-body: clamp(0.9375rem, 0.91rem + 0.16vw, 1.0625rem);
   --text-caption: 0.75rem;
   --text-eyebrow: 0.75rem;
 
@@ -85,7 +85,7 @@
   --container-max-w: 1320px;
   --container-max: 1320px;
   --container-pad: var(--gutter);
-  --section-pad: clamp(56px, 7.5vw, 104px);
+  --section-pad: clamp(36px, 5.5vw, 88px);
   --header-h-desktop: 72px;
   --header-h-mobile: 64px;
 

@@ -20,8 +20,8 @@ const ORBIT_NODES: ReadonlyArray<{ key: ServiceIllustrationKey; label: string }>
 ];
 
 export function ConvergingCta({
-  title = 'One Local Team for Your Entire Infrastructure',
-  subtitle = 'Request a free site survey or consultation from our Rangirkhari, Silchar engineering team.',
+  title = 'One Local Team for Every System',
+  subtitle = 'Book a free site survey or consultation in Silchar.',
   ctaHref = '/contact',
   ctaLabel = 'Get a Free Quote',
 }: ConvergingCtaProps) {

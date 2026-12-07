@@ -24,42 +24,38 @@ export const metadata: Metadata = {
 };
 
 const CAPABILITIES = [
-  'LAN/WAN & Enterprise Network Setup',
-  'Enterprise Network Solutions',
-  'L2 & L3 Network Support',
-  'Router & Switch Configuration',
-  'VLAN, Routing & Network Optimization',
-  'CCTV Network Integration',
-  'Wireless Network Deployment',
-  'Fiber Optic Installation & Splicing',
-  'Network Monitoring & Maintenance',
-  'AMC & Technical Support Services',
+  'LAN/WAN & Enterprise Network Architecture',
+  'Fiber Optic Splicing & Structured Cabling',
+  'VLAN, Firewall & Wireless Access Points',
+  'IP/HD CCTV Surveillance & Access Control',
+  'Responsive Websites & Mobile Applications',
+  'IT AMC & Rooftop Solar Systems',
 ] as const;
 
 const WHY_ITEMS = [
   {
     title: '10+ Years in Assam',
-    desc: 'Over a decade of hands-on experience installing and maintaining network, security, and technical infrastructure across Barak Valley and nearby districts.',
+    desc: 'Hands-on deployment across Barak Valley homes, schools, clinics, and commercial offices.',
   },
   {
-    title: 'Same-Day Support Response',
-    desc: 'When your network is down, every hour counts. We respond to support calls the same day — no waiting until the next business day.',
+    title: 'Same-Day Support',
+    desc: 'Prompt local response during business hours (Mon–Sat, 9 AM – 7 PM IST).',
   },
   {
-    title: 'Certified Installations',
-    desc: 'Our engineers are trained and certified, working with leading hardware brands to ensure your network is built to last and to spec.',
+    title: 'Certified Hardware',
+    desc: 'Clean, warranty-backed installations built to spec using proven enterprise brands.',
   },
   {
-    title: 'Local Presence in Barak Valley',
-    desc: "We're based here in Barak Valley — not a distant call centre. On-site visits, local knowledge, and community-first service set us apart.",
+    title: 'Local Rangirkhari Team',
+    desc: 'On-site engineers based in Silchar — never an outsourced remote call centre.',
   },
   {
     title: '500+ Active Customers',
-    desc: 'Homes, schools, offices, and institutions across Assam rely on our network every day. Their continued trust is our best credential.',
+    desc: 'Trusted daily by residential, retail, educational, and institutional clients.',
   },
   {
-    title: 'All Six Services Under One Team',
-    desc: 'Network infrastructure, CCTV surveillance, website & mobile app development, IT support, and solar energy — managed by one local team.',
+    title: 'All 6 Disciplines Combined',
+    desc: 'Networking, CCTV, web, apps, IT AMC, and solar coordinated by one team.',
   },
 ] as const;
 
@@ -122,10 +118,9 @@ export default function AboutPage() {
             <h1 className="ds-h1" style={{ marginTop: '8px' }}>
               IT, Security, Web &amp; Solar Solutions for Silchar
             </h1>
-            <p className="ds-body" style={{ marginTop: '12px' }}>
-              Nilakshith Enterprise delivers network infrastructure, CCTV &amp; security
-              surveillance, website design &amp; development, IT support &amp; AMC, and solar energy
-              solutions to homes and businesses across Barak Valley.
+            <p className="ds-body" style={{ marginTop: '10px' }}>
+              Your single Silchar engineering partner for networking, CCTV, websites, IT support, and
+              solar energy.
             </p>
           </div>
         </div>
@@ -211,25 +206,15 @@ export default function AboutPage() {
               <h2 id="story-heading" className="ds-h2" style={{ marginTop: '8px' }}>
                 About Nilakshith Enterprise
               </h2>
-              <p className="ds-body" style={{ marginTop: '14px' }}>
-                Nilakshith Enterprise is an IT, security surveillance, web engineering, and solar
-                energy solutions company dedicated to delivering dependable technology infrastructure
-                and technical support for homes, businesses, educational institutions, and corporate
-                organizations.
-              </p>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                With 10+ years of hands-on experience in networking and technical systems, we
-                specialize in building stable, secure, and scalable infrastructure across Silchar
-                and Barak Valley.
-              </p>
-              <p className="ds-body" style={{ marginTop: '12px' }}>
-                We provide complete deployment, configuration, troubleshooting, maintenance, and
-                support across our core technical capabilities:
+                Backed by 10+ years of field experience, Nilakshith Enterprise builds and maintains
+                dependable IT, surveillance, digital, and solar systems for homes, schools, clinics,
+                and offices across Silchar and Barak Valley.
               </p>
 
               <ul
                 className="ne-grid-2"
-                style={{ listStyle: 'none', padding: 0, margin: '20px 0', gap: '10px 18px' }}
+                style={{ listStyle: 'none', padding: 0, margin: '18px 0', gap: '10px 18px' }}
               >
                 {CAPABILITIES.map((cap, idx) => (
                   <li
@@ -238,11 +223,11 @@ export default function AboutPage() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '10px',
-                      fontSize: '0.9rem',
+                      fontSize: '0.9375rem',
                       color: 'var(--ink-900)',
                     }}
                   >
-                    <span className="ds-mono" style={{ fontSize: '0.72rem', color: 'var(--blue-600)' }}>
+                    <span className="ds-mono" style={{ fontSize: '0.75rem', color: 'var(--blue-600)' }}>
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span>{cap}</span>
@@ -251,12 +236,10 @@ export default function AboutPage() {
               </ul>
 
               <p className="ds-body">
-                At Nilakshith Enterprise, networking is not just our profession—it is our passion. We
-                understand that every minute of downtime impacts productivity, business operations,
-                and customer experience. That is why we focus on proactive support, rapid
-                troubleshooting, and dependable service delivery.
+                Every minute of downtime impacts operations—so our Rangirkhari engineers prioritize
+                clean installations, fast troubleshooting, and long-term AMC accountability.
               </p>
-              <p className="ds-body" style={{ marginTop: '12px', fontWeight: 700, color: 'var(--ink-950)' }}>
+              <p className="ds-body" style={{ marginTop: '10px', fontWeight: 700, color: 'var(--ink-950)' }}>
                 Strong Network. Strong Support. Strong Relationships.
               </p>
             </div>
@@ -270,8 +253,8 @@ export default function AboutPage() {
           <h2 id="why-about-heading" className="ds-h2" style={{ marginTop: '8px' }}>
             Why Nilakshith Enterprise?
           </h2>
-          <p className="ds-body" style={{ marginTop: '8px', marginBottom: '28px' }}>
-            Specific, verifiable reasons why hundreds of homes and businesses trust us every day.
+          <p className="ds-body" style={{ marginTop: '8px', marginBottom: '22px' }}>
+            Local accountability, rapid response, and proven field reliability.
           </p>
 
           <div className="ne-grid-3">
@@ -281,7 +264,7 @@ export default function AboutPage() {
                 <h3 className="ds-h3" style={{ marginTop: '6px' }}>
                   {item.title}
                 </h3>
-                <p className="ds-body" style={{ fontSize: '0.9rem', marginTop: '6px' }}>
+                <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '4px' }}>
                   {item.desc}
                 </p>
               </article>

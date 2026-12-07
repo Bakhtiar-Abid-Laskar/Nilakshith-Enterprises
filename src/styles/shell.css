@@ -810,13 +810,22 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  padding: 0 8px;
   border-radius: var(--r-sm);
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   text-align: center;
   transition: transform 90ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+
+@media (max-width: 380px) {
+  .ne-sticky-mobile__btn {
+    font-size: 0.8125rem;
+    padding: 0 6px;
+  }
 }
 
 .ne-sticky-mobile__btn:active {

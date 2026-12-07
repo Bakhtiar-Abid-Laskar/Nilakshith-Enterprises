@@ -32,12 +32,12 @@
 .ne-hub-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 18px;
   align-items: center;
   background: var(--white);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-lg);
-  padding: clamp(20px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 32px);
   box-shadow: var(--shadow-sm);
 }
 
@@ -66,7 +66,7 @@
 /* ---------- Service Detail Hero ---------- */
 .ne-svc-hero {
   background: var(--paper);
-  padding: clamp(24px, 4vw, 56px) 0 clamp(32px, 5vw, 64px);
+  padding: clamp(20px, 3.5vw, 48px) 0 clamp(26px, 4vw, 56px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -103,7 +103,7 @@
   background: var(--bg-secondary);
   border: 1px dashed var(--steel-600);
   border-radius: var(--r-md);
-  padding: 24px;
+  padding: clamp(18px, 3vw, 24px);
 }
 
 .ne-offer-featured.ds-dashed-frame--dark {

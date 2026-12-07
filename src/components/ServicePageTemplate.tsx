@@ -189,7 +189,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Consult &amp; Survey
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                <p className="ds-body" style={{ marginTop: '8px' }}>
                   Share your requirements and schedule a local site inspection in Silchar or Barak
                   Valley.
                 </p>
@@ -202,7 +202,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Install &amp; Deliver
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                <p className="ds-body" style={{ marginTop: '8px' }}>
                   Clean installation, configuration, testing, and full handover by our local team.
                 </p>
               </div>
@@ -214,7 +214,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <h3 className="ds-h3" style={{ marginTop: '8px' }}>
                   Ongoing Support
                 </h3>
-                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                <p className="ds-body" style={{ marginTop: '8px' }}>
                   Same-day response and optional Annual Maintenance Contracts (AMC).
                 </p>
               </div>
@@ -249,15 +249,13 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             {relatedServices.map((rel, idx) => (
               <article key={rel.slug} className="ds-card-spec">
                 <IndexLabel index={idx + 1} />
-                <h3 className="ds-h3" style={{ fontSize: '1.1rem' }}>
-                  {rel.shortName}
-                </h3>
-                <p className="ds-body" style={{ fontSize: '0.875rem', marginTop: '4px' }}>
-                  {rel.metaDescription}
+                <h3 className="ds-h3">{rel.shortName}</h3>
+                <p className="ds-body" style={{ marginTop: '4px' }}>
+                  {rel.cardSummary}
                 </p>
                 <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
                   <Button href={`/${rel.slug}`} variant="text" compact>
-                    View Service →
+                    Explore {rel.shortName} →
                   </Button>
                 </div>
               </article>

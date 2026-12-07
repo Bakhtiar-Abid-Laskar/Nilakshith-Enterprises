@@ -69,9 +69,9 @@ export default function ServicesHubPage() {
           <h1 className="ds-h1" style={{ marginTop: '10px', maxWidth: '22ch' }}>
             IT, Security, Web &amp; Solar Solutions in Silchar
           </h1>
-          <p className="ds-body" style={{ marginTop: '14px' }}>
-            Comprehensive technology, surveillance, web engineering, and solar energy services for
-            homes, shops, offices, and institutions across Silchar and Barak Valley.
+          <p className="ds-body" style={{ marginTop: '12px' }}>
+            Six specialized engineering and digital disciplines for homes, offices, and institutions
+            across Barak Valley.
           </p>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function ServicesHubPage() {
                     {service.name}
                   </h3>
                   <p className="ds-body" style={{ marginTop: '10px' }}>
-                    {service.metaDescription}
+                    {service.cardSummary}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
                     <Button href={`/${service.slug}`} variant="primary" compact>

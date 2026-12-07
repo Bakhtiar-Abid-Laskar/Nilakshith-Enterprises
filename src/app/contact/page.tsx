@@ -87,10 +87,8 @@ export default function ContactPage() {
             <h1 className="ds-h1" style={{ marginTop: '8px' }}>
               Get IT, Security, Web &amp; Solar Support in Barak Valley
             </h1>
-            <p className="ds-body" style={{ marginTop: '12px' }}>
-              Get in touch with Nilakshith Enterprise today for network infrastructure, CCTV camera
-              installation, website design &amp; development, IT support &amp; AMC, and solar energy
-              solutions in Silchar and Cachar.
+            <p className="ds-body" style={{ marginTop: '10px' }}>
+              Request a site survey or free quote in Silchar and Barak Valley.
             </p>
           </div>
         </div>
@@ -104,7 +102,7 @@ export default function ContactPage() {
               <h2 id="contact-main-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '20px' }}>
                 Send an Enquiry
               </h2>
-              <DashedFrame className="ne-form-frame" style={{ padding: 'clamp(20px, 3vw, 32px)' }}>
+              <DashedFrame className="ne-form-frame" style={{ padding: 'clamp(16px, 3vw, 28px)' }}>
                 <EnquiryForm />
               </DashedFrame>
             </div>
@@ -114,9 +112,8 @@ export default function ContactPage() {
               <h3 className="ds-h3" style={{ marginTop: '4px' }}>
                 Contact Information
               </h3>
-              <p className="ds-body" style={{ fontSize: '0.9rem', marginTop: '6px' }}>
-                Reach us through any of the channels below. Our team is available Mon–Sat, 9 AM to 7
-                PM.
+              <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
+                Available Mon–Sat, 9 AM – 7 PM IST.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '18px' }}>

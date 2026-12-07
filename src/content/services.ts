@@ -13,6 +13,7 @@ export interface ServiceDefinition {
   querySlug: string;
   name: string;
   shortName: string;
+  cardSummary: string;
   metaTitle: string;
   metaDescription: string;
   heroIntro: string;
@@ -30,13 +31,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'network-infrastructure',
     name: 'Network Infrastructure & IT Solutions',
     shortName: 'Network Infrastructure',
+    cardSummary: 'LAN/WAN design, Cat6 cabling, fiber splicing, firewall routing, and business Wi-Fi.',
     metaTitle: 'Network Infrastructure & IT Solutions in Silchar',
     metaDescription:
       'LAN/WAN design, structured cabling, fiber optic splicing, router & firewall setup, and wireless networking in Silchar and Barak Valley.',
     heroIntro:
-      'End-to-end LAN/WAN architecture, structured cabling, fiber optic splicing, and enterprise wireless networks engineered for offices, schools, and businesses across Silchar and Barak Valley.',
+      'End-to-end LAN/WAN networking, structured cabling, fiber splicing, and enterprise Wi-Fi built for offices, schools, and campuses across Silchar.',
     overviewText:
-      'Nilakshith Enterprise designs, installs, and maintains reliable local and wide-area network infrastructure for commercial, institutional, and residential premises in Silchar and Barak Valley.',
+      'Complete local and wide-area network design, cabling, switching, and preventive maintenance.',
     imageSrc: '/assets/img/services/network-infrastructure.webp',
     imageAlt:
       'Enterprise network rack, structured cabling, fiber optic splicing, and wireless access point illustration',
@@ -115,13 +117,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'cctv-security',
     name: 'CCTV & Security Surveillance Solutions',
     shortName: 'CCTV & Security',
+    cardSummary: 'IP & HD cameras, NVR/DVR recording, mobile viewing, access control, and AMC.',
     metaTitle: 'CCTV & Security Surveillance in Silchar | Nilakshith',
     metaDescription:
       'IP and HD CCTV camera installation, NVR/DVR setup, remote mobile viewing, access control, and CCTV AMC in Silchar and Barak Valley.',
     heroIntro:
-      'Complete indoor and outdoor surveillance systems with IP and HD cameras, NVR/DVR recording, smartphone monitoring, access control, and Annual Maintenance Contracts across Silchar and Barak Valley.',
+      'Indoor and perimeter IP/HD surveillance with NVR recording, smartphone live view, access control, and Annual Maintenance Contracts across Barak Valley.',
     overviewText:
-      'Nilakshith Enterprise delivers end-to-end CCTV installation, system configuration, and preventive AMC servicing for homes, shops, warehouses, schools, and offices in Silchar and Barak Valley.',
+      'End-to-end camera installation, storage configuration, remote monitoring, and preventive AMC servicing.',
     imageSrc: '/assets/img/services/cctv-security.webp',
     imageAlt:
       'IP and HD CCTV security cameras, NVR recording unit, and access control shield illustration',
@@ -196,13 +199,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'website-design',
     name: 'Website Design & Development',
     shortName: 'Website Design',
+    cardSummary: 'Fast mobile-first business websites, WordPress, e-commerce stores, and hosting setup.',
     metaTitle: 'Website Design & Development in Silchar | Nilakshith',
     metaDescription:
       'Business, corporate, e-commerce, and WordPress website design, domain & hosting assistance, redesign, and speed optimization in Silchar.',
     heroIntro:
-      'Responsive, fast-loading business websites, corporate portals, e-commerce stores, and WordPress sites designed and maintained for organizations in Silchar and Barak Valley.',
+      'Responsive, fast-loading business websites, corporate portals, e-commerce stores, and WordPress builds tailored for Silchar organizations.',
     overviewText:
-      'Nilakshith Enterprise builds modern, mobile-friendly websites with clean navigation, domain and hosting setup assistance, and ongoing maintenance for local businesses and institutions.',
+      'Modern mobile-friendly websites with domain and hosting setup, speed tuning, and ongoing care.',
     imageSrc: '/assets/img/services/website-design.webp',
     imageAlt:
       'Responsive business website design on desktop and mobile with performance optimization gauge',
@@ -276,13 +280,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'mobile-app-development',
     name: 'Mobile App Development',
     shortName: 'Mobile Apps',
+    cardSummary: 'Android, iOS, and cross-platform business apps with clean UI/UX and APIs.',
     metaTitle: 'Mobile App Development in Silchar | Nilakshith',
     metaDescription:
       'Android, iOS, and cross-platform mobile app development, UI/UX design, API integration, and maintenance in Silchar and Barak Valley.',
     heroIntro:
-      'Custom Android, iOS, and cross-platform mobile applications with intuitive UI/UX design, backend API integration, and ongoing maintenance for businesses in Silchar and Barak Valley.',
+      'Custom Android, iOS, and cross-platform apps with intuitive UI/UX, backend API integration, and post-launch support in Silchar.',
     overviewText:
-      'Nilakshith Enterprise designs and builds reliable mobile applications tailored for local businesses, service providers, e-commerce stores, and institutions.',
+      'Reliable mobile applications built for bookings, e-commerce, workflows, and customer engagement.',
     imageSrc: '/assets/img/services/mobile-app-development.webp',
     imageAlt:
       'Smartphone displaying mobile app interface cards with UI/UX components and API nodes illustration',
@@ -356,13 +361,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'it-support',
     name: 'IT Support & Technical Services',
     shortName: 'IT Support',
+    cardSummary: 'Workstation setup, hardware repair, network diagnostics, and office IT AMC.',
     metaTitle: 'IT Support & Technical Services in Silchar | Nilakshith',
     metaDescription:
       'Office IT setup, computer hardware installation, network monitoring, IT AMC contracts, and institutional IT support in Silchar and Barak Valley.',
     heroIntro:
-      'Reliable computer setup, office IT maintenance, hardware troubleshooting, IT AMC contracts, and institutional technical support from our local Silchar engineering team.',
+      'On-site computer setup, hardware repair, office IT maintenance, and institutional AMC coverage across Silchar and Barak Valley.',
     overviewText:
-      'Nilakshith Enterprise keeps your workstations, printers, switches, and office IT systems running smoothly with responsive on-site technical support and Annual Maintenance Contracts.',
+      'Responsive local engineering support keeping workstations, peripherals, and office networks running.',
     imageSrc: '/assets/img/services/it-support.webp',
     imageAlt:
       'Computer workstation setup, hardware diagnostics, and IT support maintenance illustration',
@@ -431,13 +437,14 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     querySlug: 'solar-energy',
     name: 'Solar Energy Solutions',
     shortName: 'Solar Energy',
+    cardSummary: 'On-grid, off-grid, and hybrid solar systems, water pumps, and street lights.',
     metaTitle: 'Solar Energy Solutions in Silchar | Nilakshith',
     metaDescription:
       'On-grid, off-grid, and hybrid solar power systems, residential & commercial solar installation, solar water pumps, and street lighting in Silchar.',
     heroIntro:
-      'On-grid, off-grid, and hybrid solar power systems, solar water pumps, and solar street lighting designed and installed for homes, businesses, and institutions in Silchar and Barak Valley.',
+      'On-grid, off-grid, and hybrid solar systems, water pumps, and street lighting sized and installed cleanly across Silchar and Barak Valley.',
     overviewText:
-      'Nilakshith Enterprise delivers practical solar consultation, system sizing, and clean rooftop or ground-mount installations tailored to residential and commercial energy needs in Barak Valley.',
+      'Site shadow analysis, load sizing, and dependable rooftop or ground-mount solar installations.',
     imageSrc: '/assets/img/services/solar-energy.webp',
     imageAlt:
       'Rooftop solar panels, inverter system, and clean solar energy illustration',

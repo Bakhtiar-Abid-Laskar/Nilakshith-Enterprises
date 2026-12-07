@@ -36,6 +36,10 @@
   padding-block: var(--section-pad);
 }
 
+#main-content > .ds-section:first-of-type {
+  padding-top: var(--page-top-space);
+}
+
 /* Editorial Typography (DM Serif Display + Inter) */
 .ds-h1 {
   font-family: var(--font-display);

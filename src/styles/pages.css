@@ -5,7 +5,7 @@
 
 .ne-page-hero {
   background: var(--paper);
-  padding: clamp(20px, 3.5vw, 48px) 0 clamp(24px, 3.5vw, 44px);
+  padding: var(--page-top-space) 0 clamp(24px, 3.5vw, 44px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -167,7 +167,12 @@
 .ne-blog-shell {
   max-width: 760px;
   margin-inline: auto;
-  padding: 32px var(--container-pad) 64px;
+  padding: var(--page-top-space) var(--container-pad) 64px;
+}
+
+.ne-blog-shell article.section {
+  padding-top: 0 !important;
+  padding-bottom: 0;
 }
 
 .ne-blog-shell .page-hero {

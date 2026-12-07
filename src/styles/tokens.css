@@ -86,6 +86,7 @@
   --container-max: 1320px;
   --container-pad: var(--gutter);
   --section-pad: clamp(36px, 5.5vw, 88px);
+  --page-top-space: 12px;
   --header-h-desktop: 72px;
   --header-h-mobile: 64px;
 
@@ -115,15 +116,35 @@
   --dur-signal: 800ms;
 }
 
+@media (min-width: 640px) {
+  :root {
+    --page-top-space: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-top-space: 20px;
+  }
+}
+
 html {
   scroll-padding-top: var(--header-h-desktop);
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h-desktop) + 16px);
+}
+
 @media (max-width: 768px) {
   html {
     scroll-padding-top: var(--header-h-mobile);
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h-mobile) + 16px);
   }
 }
 

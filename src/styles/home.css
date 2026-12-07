@@ -10,11 +10,14 @@
 
 .ne-hero-light {
   background-color: var(--bg-page);
-  padding: clamp(24px, 4vw, 60px) 0 clamp(28px, 4.5vw, 68px);
+  padding: var(--page-top-space) 0 clamp(28px, 4.5vw, 68px);
 }
 
 .ne-hero-light__inner {
   max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .ne-hero-light__h1 {
@@ -24,7 +27,7 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--navy-950);
-  margin: 12px 0 14px;
+  margin: 10px 0 14px;
   text-wrap: balance;
 }
 

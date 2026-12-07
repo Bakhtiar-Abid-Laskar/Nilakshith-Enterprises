@@ -5,7 +5,6 @@ import { BusinessHoursBadge } from './BusinessHoursBadge';
 import { CookieConsent } from './CookieConsent';
 import { ScrollToTop } from './ScrollToTop';
 import { StickyMobileCta } from './StickyMobileCta';
-import { WhatsAppFloat } from './WhatsAppFloat';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 // DO NOT MODIFY: Refrens banner is frozen
@@ -310,7 +309,6 @@ export function Footer() {
 
       <CookieConsent />
       <StickyMobileCta />
-      <WhatsAppFloat />
       <ScrollToTop />
     </>
   );

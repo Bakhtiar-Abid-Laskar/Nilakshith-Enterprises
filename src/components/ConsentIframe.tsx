@@ -1,6 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { SITE } from '@/content/site';
 import { getStoredConsent, type ConsentState } from './CookieConsent';
 
 interface ConsentIframeProps {
@@ -23,8 +25,8 @@ export function ConsentIframe({
   allowFullScreen = true,
   referrerPolicy = 'no-referrer-when-downgrade',
   facadeImage,
-  facadeAlt = 'Interactive map preview',
-  height = '300px',
+  facadeAlt = 'Nilakshith Enterprise service area map in Silchar',
+  height = '260px',
 }: ConsentIframeProps) {
   const [allowed, setAllowed] = useState(false);
   const [loaded, setLoaded] = useState(!facadeImage);
@@ -53,7 +55,14 @@ export function ConsentIframe({
         src={src}
         title={title}
         className={className}
-        style={{ border: 0, width: '100%', height, display: 'block', ...style }}
+        style={{
+          border: 0,
+          width: '100%',
+          height,
+          display: 'block',
+          borderRadius: 'var(--r-md)',
+          ...style,
+        }}
         loading="lazy"
         allowFullScreen={allowFullScreen}
         referrerPolicy={referrerPolicy}
@@ -65,22 +74,20 @@ export function ConsentIframe({
     return (
       <div
         style={{
-          border: '1px solid var(--hairline-strong)',
+          border: '1px dashed var(--border-grey)',
           borderRadius: 'var(--r-md)',
           overflow: 'hidden',
           height,
           position: 'relative',
-          background: 'var(--paper-2)',
+          background: 'var(--bg-secondary)',
           ...style,
         }}
       >
-        <img
+        <Image
           src={facadeImage}
           width={600}
           height={400}
           alt={facadeAlt}
-          loading="lazy"
-          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <div
@@ -90,9 +97,9 @@ export function ConsentIframe({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
-            padding: '14px',
+            padding: '12px',
             background:
-              'linear-gradient(180deg, rgba(10,16,32,0.06) 0%, rgba(10,16,32,0.72) 100%)',
+              'linear-gradient(180deg, rgba(11,22,40,0.04) 0%, rgba(11,22,40,0.68) 100%)',
           }}
         >
           <div
@@ -102,48 +109,46 @@ export function ConsentIframe({
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '10px',
-              background: 'rgba(255,255,255,0.96)',
-              padding: '10px 12px',
+              background: 'var(--surface-white)',
+              padding: '12px 14px',
               borderRadius: 'var(--r-sm)',
-              border: '1px solid var(--hairline)',
+              border: '1px solid var(--border-light)',
             }}
           >
             <div>
               <div
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.7rem',
+                  fontFamily: 'var(--font-mono-spec)',
+                  fontSize: '0.75rem',
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  color: 'var(--blue-600)',
+                  color: 'var(--steel-600)',
                 }}
               >
                 Silchar Office · 24.80°N, 92.78°E
               </div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink-950)' }}>
-                Kathal Road, Rangirkhari, Silchar 788005
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy-950)' }}>
+                {SITE.address.shortStreet}
               </div>
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <a
-                href="https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005"
+                href={SITE.address.mapsShortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ds-btn ds-btn--secondary"
-                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '0.8rem' }}
+                className="ds-btn ds-btn--primary ds-btn--compact"
               >
-                Open Maps →
+                Open in Google Maps →
               </a>
               <button
                 type="button"
-                className="ds-btn ds-btn--primary"
-                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '0.8rem' }}
+                className="ds-btn ds-btn--secondary ds-btn--compact"
                 onClick={() => {
                   if (allowed) setLoaded(true);
                   else window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'));
                 }}
               >
-                {allowed ? 'Load Interactive Map' : 'Enable Map Embed'}
+                {allowed ? 'Interactive Map' : 'Load Map Embed'}
               </button>
             </div>
           </div>
@@ -161,28 +166,39 @@ export function ConsentIframe({
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
-        padding: 'var(--space-6)',
-        background: 'var(--color-bg-surface)',
-        border: '1px solid var(--color-border)',
-        borderRadius: 'var(--radius-lg)',
+        padding: '24px',
+        background: 'var(--bg-page)',
+        border: '1px dashed var(--border-grey)',
+        borderRadius: 'var(--r-md)',
         minHeight: height,
-        gap: 'var(--space-3)',
+        gap: '12px',
         ...style,
       }}
     >
-      <p style={{ fontWeight: 700, color: 'var(--color-text-primary)', margin: 0 }}>
-        Interactive Map Blocked Until Consent
+      <p style={{ fontWeight: 600, color: 'var(--navy-950)', margin: 0 }}>
+        Interactive Map Requires Functional Cookies
       </p>
-      <p style={{ color: 'var(--color-text-secondary)', maxWidth: '420px', margin: 0 }}>
-        Functional cookies are disabled. Allow functional cookies to load this embedded map.
+      <p style={{ color: 'var(--text-secondary)', maxWidth: '420px', margin: 0, fontSize: '0.9rem' }}>
+        Allow functional cookies to load the embedded map, or open our Silchar office directly in
+        Google Maps.
       </p>
-      <button
-        type="button"
-        className="btn btn--primary"
-        onClick={() => window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'))}
-      >
-        Cookie Preferences
-      </button>
+      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <a
+          href={SITE.address.mapsShortUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ds-btn ds-btn--primary ds-btn--compact"
+        >
+          Open in Google Maps →
+        </a>
+        <button
+          type="button"
+          className="ds-btn ds-btn--secondary ds-btn--compact"
+          onClick={() => window.dispatchEvent(new CustomEvent('ne:open-cookie-prefs'))}
+        >
+          Cookie Preferences
+        </button>
+      </div>
     </div>
   );
 }

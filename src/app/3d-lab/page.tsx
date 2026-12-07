@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Hero3DView } from '@/components/three/Hero3DView';
 import { Lazy3DRoot } from '@/components/three/Lazy3DRoot';
@@ -162,7 +163,7 @@ export default function ThreeDLabPage() {
             >
               {ICON_ITEMS.map((item) => (
                 <div key={item.slug} className="ds-card-spec" style={{ alignItems: 'center' }}>
-                  <img
+                  <Image
                     src={`/assets/img/3d/icon-${item.slug}.webp`}
                     alt={item.label}
                     width={160}

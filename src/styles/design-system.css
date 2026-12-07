@@ -43,6 +43,7 @@
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
+  font-optical-sizing: auto;
   color: var(--navy-950);
   text-wrap: balance;
 }
@@ -53,6 +54,7 @@
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.015em;
+  font-optical-sizing: auto;
   color: var(--navy-950);
   text-wrap: balance;
 }
@@ -63,6 +65,7 @@
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -0.01em;
+  font-optical-sizing: auto;
   color: var(--navy-950);
 }
 
@@ -76,6 +79,7 @@
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.6;
+  font-optical-sizing: auto;
   max-width: 68ch;
   color: var(--ink-700);
 }
@@ -469,3 +473,253 @@
   color: #475569;
   font-weight: 500;
 }
+
+/* ==========================================================================
+   Premium Navy Editorial & Architectural Primitives (Famaash-inspired)
+   ========================================================================== */
+
+/* Eyebrow flanked by short dashes: — WHY US — */
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--steel-600);
+  line-height: 1.2;
+}
+
+.ds-eyebrow::before,
+.ds-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.ds-eyebrow--left::before {
+  display: none;
+}
+
+.ds-surface-ink .ds-eyebrow,
+.ds-dashed-frame--dark .ds-eyebrow {
+  color: var(--dusty-400);
+}
+
+/* Bracketed Index Label: [01] */
+.ds-index {
+  display: inline-block;
+  font-family: var(--font-mono-spec);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--steel-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-surface-ink .ds-index,
+.ds-dashed-frame--dark .ds-index {
+  color: var(--dusty-400);
+}
+
+/* Dashed Architectural Frame (featured frames, illustration frames, bento cards only) */
+.ds-dashed-frame {
+  position: relative;
+  border: 1px dashed var(--dashed-border);
+  border-radius: var(--r-xl);
+  background-color: var(--surface-white);
+}
+
+.ds-dashed-frame--soft {
+  border-color: var(--border-grey);
+}
+
+.ds-dashed-frame--dark {
+  background-color: var(--navy-950);
+  border-color: rgba(140, 170, 197, 0.35);
+  color: var(--bg-page);
+}
+
+.ds-surface-ink .ds-dashed-frame,
+.ds-dashed-frame--dark .ds-dashed-frame--dark {
+  background-color: rgba(23, 54, 92, 0.24);
+  border-color: rgba(140, 170, 197, 0.35);
+  color: var(--bg-page);
+}
+
+/* Compact Uppercase Buttons */
+.ds-btn--compact {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--r-sm);
+}
+
+@media (max-width: 767px) {
+  .ds-btn--compact {
+    min-height: 44px;
+  }
+}
+
+.ds-btn--inverse {
+  background-color: var(--surface-white);
+  color: var(--navy-950);
+  box-shadow: var(--elev-1);
+}
+
+@media (hover: hover) {
+  .ds-btn--inverse:hover:not(:disabled) {
+    background-color: var(--bg-secondary);
+    color: var(--navy-950);
+  }
+}
+
+.ds-btn--text {
+  background: transparent;
+  color: var(--navy-950);
+  border-color: transparent;
+  padding-inline: 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+@media (hover: hover) {
+  .ds-btn--text:hover:not(:disabled) {
+    color: var(--steel-600);
+  }
+  .ds-btn--text:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.ds-btn--text svg {
+  transition: transform var(--dur-fast) var(--ease-signal);
+}
+
+.ds-surface-ink .ds-btn--text {
+  color: var(--surface-white);
+}
+
+.ds-surface-ink .ds-btn--text:hover:not(:disabled) {
+  color: var(--dusty-400);
+}
+
+/* Scroll Reveal (IntersectionObserver driven, zero layout shift) */
+.ds-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms var(--ease-signal),
+    transform 460ms var(--ease-signal);
+}
+
+.ds-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ds-btn:active {
+    transform: none !important;
+  }
+}
+
+/* Stepped Stripe Horizon Divider */
+.ds-stripe-horizon {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ds-stripe-horizon__bar {
+  width: 100%;
+  display: block;
+}
+
+.ds-stripe-horizon__bar--1 { height: 5px; background-color: var(--stripe-1); }
+.ds-stripe-horizon__bar--2 { height: 6px; background-color: var(--stripe-2); }
+.ds-stripe-horizon__bar--3 { height: 7px; background-color: var(--stripe-3); }
+.ds-stripe-horizon__bar--4 { height: 8px; background-color: var(--stripe-4); }
+.ds-stripe-horizon__bar--5 { height: 10px; background-color: var(--stripe-5); }
+
+/* Tiny Stripe-Edge Margin Notches */
+.ds-stripe-notches {
+  position: relative;
+  overflow-x: clip;
+}
+
+.ds-stripe-notches::before,
+.ds-stripe-notches::after {
+  content: '';
+  position: absolute;
+  top: 48px;
+  width: 6px;
+  height: 44px;
+  background: linear-gradient(
+    to bottom,
+    var(--stripe-1) 0% 20%,
+    var(--stripe-2) 20% 40%,
+    var(--stripe-3) 40% 60%,
+    var(--stripe-4) 60% 80%,
+    var(--stripe-5) 80% 100%
+  );
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .ds-stripe-notches::before {
+    display: block;
+    left: 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .ds-stripe-notches::after {
+    display: block;
+    right: 0;
+    border-radius: 3px 0 0 3px;
+  }
+}
+
+/* FAQ Accordion: grid-template-rows + icon rotation (no max-height lag) */
+.faq-item__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-height: none !important;
+  transition: grid-template-rows 220ms var(--ease-signal);
+}
+
+.faq-item.open .faq-item__answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item__answer-inner {
+  overflow: hidden;
+}
+
+.faq-item__icon {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-signal);
+}
+
+.faq-item.open .faq-item__icon {
+  transform: rotate(45deg);
+}
+

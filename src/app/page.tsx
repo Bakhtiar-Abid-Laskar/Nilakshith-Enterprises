@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Image from 'next/image';
 import '@/styles/home.css';
 import {
   JsonLd,
@@ -10,14 +10,21 @@ import {
 import { ConsentIframe } from '@/components/ConsentIframe';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { ProofSection } from '@/components/ProofSection';
 import {
-  ClosingCtaVisual,
-  HomeSpotlights,
-  SignalProcessPath,
-} from '@/components/HomeClientSections';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { Hero3DView } from '@/components/three/Hero3DView';
-import { Lazy3DRoot } from '@/components/three/Lazy3DRoot';
+  HeroConnectedBlockIllustration,
+  ModelTeamIllustration,
+  ServiceIllustration,
+  ServiceKeycapIcon,
+  type ServiceIllustrationKey,
+} from '@/components/illustrations/IsometricIllustrations';
+import { Button } from '@/components/ui/Button';
+import { ConvergingCta } from '@/components/ui/ConvergingCta';
+import { DashedFrame } from '@/components/ui/DashedFrame';
+import { Eyebrow } from '@/components/ui/Eyebrow';
+import { IndexLabel } from '@/components/ui/IndexLabel';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
@@ -88,6 +95,45 @@ const PROTECTED_BRANDS = [
   { src: '/brands/zudio_160.webp', alt: 'Zudio' },
 ] as const;
 
+const WHY_BENTO = [
+  {
+    index: '01',
+    title: 'Local Engineers in Rangirkhari, Silchar',
+    body: 'Based on Kathal Road, Rangirkhari — our own technicians handle site surveys, structured cabling, and maintenance across Barak Valley without outsourcing.',
+    icon: 'local' as const,
+    span: 'ne-why-card--span4',
+    hasStripeGraphic: true,
+  },
+  {
+    index: '02',
+    title: '10+ Years Field Experience',
+    body: 'Practical hands-on deployment across homes, shops, schools, clinics, and commercial offices in Cachar and Barak Valley.',
+    icon: 'clock' as const,
+    span: 'ne-why-card--span2',
+  },
+  {
+    index: '03',
+    title: 'Same-Day Local Response',
+    body: 'Prompt on-site troubleshooting and consultation during business hours (Mon–Sat, 9 AM – 7 PM IST).',
+    icon: 'network-infrastructure' as const,
+    span: 'ne-why-card--span2',
+  },
+  {
+    index: '04',
+    title: '99.5% Uptime SLA & AMC Plans',
+    body: 'Scheduled preventive visits and priority fault resolution under CCTV and IT Annual Maintenance Contracts.',
+    icon: 'sla' as const,
+    span: 'ne-why-card--span2',
+  },
+  {
+    index: '05',
+    title: '500+ Customers Served',
+    body: 'Trusted by 500+ residential, retail, educational, and commercial clients across Silchar and Barak Valley.',
+    icon: 'shield' as const,
+    span: 'ne-why-card--span2',
+  },
+] as const;
+
 export default function HomePage() {
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -105,350 +151,467 @@ export default function HomePage() {
         about: { '@id': `${SITE.url}/#business` },
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.ne-hero__subtext', '.service-card__title', '.service-card__desc'],
+          cssSelector: ['h1', '.ne-hero-light__sub', '.ne-service-index-card__title'],
         },
       },
       buildFaqNode(HOME_FAQS),
     ],
   };
 
-  const featuredService = SERVICES_LIST[0];
-  const gridServices = SERVICES_LIST.slice(1, 5);
-  const solarService = SERVICES_LIST[5];
+  const leftServices = SERVICES_LIST.slice(0, 3);
+  const rightServices = SERVICES_LIST.slice(3, 6);
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="ds-stripe-notches">
       <JsonLd data={schemaGraph} />
-      <Lazy3DRoot />
 
-      {/* 1. Invariant 2-Column Hero */}
-      <section className="ne-hero" aria-label="Introduction">
-        <div className="ds-container">
-          <div className="ne-hero__grid">
-            <div>
-              <div className="ne-hero__badge">
-                <span className="ne-hero__dot" aria-hidden="true" />
-                <span>Mon–Sat 9–7 IST · Silchar, Barak Valley</span>
-              </div>
-
-              <h1 className="ne-hero__h1">
-                IT, Security, Web &amp;{' '}
-                <span className="ne-hero__solar-underline">Solar</span> Solutions for Silchar
+      {/* 1. Hero: Light/Dark Split with Horizon Stripe */}
+      <section className="ne-hero-split" aria-label="Introduction">
+        <div className="ne-hero-light">
+          <div className="ds-container">
+            <div className="ne-hero-light__inner">
+              <Eyebrow align="left">SILCHAR · BARAK VALLEY, ASSAM</Eyebrow>
+              <h1 className="ne-hero-light__h1">
+                IT, Security, Web &amp; Solar Solutions for Silchar
               </h1>
-
-              <p className="ne-hero__subtext">
+              <p className="ne-hero-light__sub">
                 Enterprise network infrastructure, CCTV &amp; security surveillance, website &amp;
-                mobile app development, IT support &amp; AMC, and solar energy solutions for homes,
-                offices, and institutions across Barak Valley.
+                mobile app development, IT support &amp; AMC, and solar energy systems — delivered
+                by one local engineering team.
               </p>
-
-              <div className="ne-hero__ctas">
-                <Link href="/contact" className="ds-btn ds-btn--primary">
+              <div className="ne-hero-light__actions">
+                <Button href="/contact" variant="primary" compact>
                   Get a Free Quote
-                </Link>
+                </Button>
+                <Button href="/services" variant="text" compact>
+                  Explore Services →
+                </Button>
                 <a
                   href={SITE.whatsappDefaultUrl}
-                  className="ds-btn ds-btn--whatsapp"
+                  className="ne-hero-light__wa"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-wa-cta="hero"
                 >
-                  <WhatsAppIcon size={16} />
-                  <span>WhatsApp Us</span>
+                  WhatsApp Us
                 </a>
-                <Link href="/services" className="ds-btn ds-btn--secondary">
-                  Explore Services
-                </Link>
-              </div>
-
-              <div className="ne-hero__stats">
-                <div className="ne-hero__stat">
-                  <span className="ne-hero__stat-val">500+</span>
-                  <span className="ne-hero__stat-lbl">Active customers</span>
-                </div>
-                <div className="ne-hero__stat">
-                  <span className="ne-hero__stat-val">10+</span>
-                  <span className="ne-hero__stat-lbl">Years experience</span>
-                </div>
-                <div className="ne-hero__stat">
-                  <span className="ne-hero__stat-val">Same-Day</span>
-                  <span className="ne-hero__stat-lbl">Local response</span>
-                </div>
               </div>
             </div>
-
-            <div className="ne-hero__visual">
-              <Hero3DView emphasis="all" />
-            </div>
           </div>
         </div>
-      </section>
 
-      {/* 2. Trusted by Brands Strip (PROTECTED) */}
-      <section className="brands-section" aria-label="Trusted by Brands">
-        <div className="ds-container">
-          <p className="brands-label">Trusted by Brands</p>
-        </div>
-        <div className="brands-track-wrapper" aria-hidden="true">
-          <div className="brands-fade brands-fade--left" />
-          <div className="brands-fade brands-fade--right" />
-          <div className="brands-track">
-            <ul className="brands-list" role="list">
-              {PROTECTED_BRANDS.map((b) => (
-                <li key={b.alt} className="brand-item">
-                  <img
-                    src={b.src}
-                    alt={b.alt}
-                    className="brand-logo"
-                    loading="lazy"
-                    decoding="async"
-                    width={80}
-                    height={80}
-                  />
-                </li>
-              ))}
-            </ul>
-            <ul className="brands-list brands-list--dupe" role="list" aria-hidden="true">
-              {PROTECTED_BRANDS.map((b) => (
-                <li key={`dupe-${b.alt}`} className="brand-item">
-                  <img
-                    src={b.src}
-                    alt={b.alt}
-                    className="brand-logo"
-                    loading="lazy"
-                    decoding="async"
-                    width={80}
-                    height={80}
-                  />
-                </li>
-              ))}
-            </ul>
+        {/* Horizon Stripe + Isometric Connected Block on Pedestal */}
+        <div className="ne-hero-horizon-wrap">
+          <StripeBand variant="horizon" />
+          <div className="ne-hero-pedestal-slot">
+            <HeroConnectedBlockIllustration className="ne-hero-pedestal-svg" />
           </div>
         </div>
-      </section>
 
-      {/* 3. Asymmetric 6-Service Showcase */}
-      <section id="services" className="ds-section ds-surface-paper" aria-labelledby="services-heading">
-        <div className="ds-container">
-          <div style={{ maxWidth: '640px', marginBottom: '32px' }}>
-            <span className="ds-spec-caption">FIG. 01 — WHAT WE DO</span>
-            <h2 id="services-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-              Our Core Services
-            </h2>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              Complete IT, security surveillance, web &amp; mobile app engineering, technical
-              support, and solar energy solutions across Silchar and Barak Valley.
-            </p>
-          </div>
-
-          <div className="ne-services-layout">
-            {/* 01 Featured Wide Card */}
-            <article className="ne-service-featured spec-frame">
+        {/* Dark Lower Band */}
+        <div className="ne-hero-dark">
+          <div className="ds-container">
+            <div className="ne-hero-dark__top">
               <div>
-                <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
-                  01 / 06 · CORE INFRASTRUCTURE
-                </span>
-                <h3 className="service-card__title ds-h3" style={{ marginTop: '8px' }}>
-                  {featuredService.name}
-                </h3>
-                <p className="service-card__desc ds-body" style={{ marginTop: '10px' }}>
-                  {featuredService.metaDescription}
-                </p>
-                <div style={{ marginTop: '18px' }}>
-                  <Link href={`/${featuredService.slug}`} className="ds-link-arrow">
-                    Learn More →
-                  </Link>
+                <p className="ne-hero-dark__hours">Mon–Sat 9–7 IST · Silchar</p>
+                <div className="ne-hero-dark__stats">
+                  <div>
+                    <div className="ne-hero-dark__stat-val">500+</div>
+                    <div className="ne-hero-dark__stat-lbl">Active customers</div>
+                  </div>
+                  <div>
+                    <div className="ne-hero-dark__stat-val">10+</div>
+                    <div className="ne-hero-dark__stat-lbl">Years experience</div>
+                  </div>
+                  <div>
+                    <div className="ne-hero-dark__stat-val">Same-Day</div>
+                    <div className="ne-hero-dark__stat-lbl">Local response</div>
+                  </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <img
-                  src={`/assets/img/3d/icon-${featuredService.slug}.webp`}
-                  alt={featuredService.imageAlt}
-                  width={220}
-                  height={220}
-                  loading="lazy"
-                  style={{ width: '180px', height: '180px', objectFit: 'contain' }}
-                />
-              </div>
-            </article>
+              <p className="ne-hero-dark__descriptor">
+                Serving homes, retail showrooms, schools, clinics, and offices across Silchar,
+                Cachar, and Barak Valley.
+              </p>
+            </div>
 
-            {/* 02–05 Balanced 2x2 Spec Grid */}
-            {gridServices.map((service, i) => (
-              <article key={service.slug} className="ds-card-spec spec-frame">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="ds-spec-caption">0{i + 2} / 06</span>
-                  <img
-                    src={`/assets/img/3d/icon-${service.slug}.webp`}
-                    alt={service.imageAlt}
-                    width={84}
-                    height={84}
-                    loading="lazy"
-                    style={{ width: '72px', height: '72px', objectFit: 'contain' }}
-                  />
+            <div className="ne-hero-dark__bottom">
+              {/* Client Strip (Dark-Band Variant) */}
+              <div className="ne-clients-dark" aria-label="Clients we've served">
+                <p className="ne-clients-dark__label">Clients we&apos;ve served</p>
+                <div className="brands-track-wrapper" aria-hidden="true">
+                  <div className="brands-track">
+                    <ul className="brands-list" role="list">
+                      {PROTECTED_BRANDS.map((b) => (
+                        <li key={b.alt} className="brand-item">
+                          <Image
+                            src={b.src}
+                            alt={b.alt}
+                            className="brand-logo"
+                            width={80}
+                            height={36}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="brands-list brands-list--dupe" role="list" aria-hidden="true">
+                      {PROTECTED_BRANDS.map((b) => (
+                        <li key={`dupe-${b.alt}`} className="brand-item">
+                          <Image
+                            src={b.src}
+                            alt={b.alt}
+                            className="brand-logo"
+                            width={80}
+                            height={36}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <h3 className="service-card__title ds-h3">{service.name}</h3>
-                <p className="service-card__desc ds-body" style={{ fontSize: '0.9375rem' }}>
-                  {service.metaDescription}
-                </p>
-                <Link href={`/${service.slug}`} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
-                  Learn More →
-                </Link>
-              </article>
-            ))}
-
-            {/* 06 Solar Full-Width Accent Row (Zero Orphan Cards) */}
-            <article className="ne-service-solar-row">
-              <img
-                src={`/assets/img/3d/icon-${solarService.slug}.webp`}
-                alt={solarService.imageAlt}
-                width={120}
-                height={120}
-                loading="lazy"
-                style={{ width: '110px', height: '110px', objectFit: 'contain' }}
-              />
-              <div>
-                <span className="ds-spec-caption">06 / 06 · RENEWABLE POWER</span>
-                <h3 className="service-card__title ds-h3" style={{ marginTop: '4px' }}>
-                  {solarService.name}
-                </h3>
-                <p className="service-card__desc ds-body" style={{ marginTop: '6px', fontSize: '0.9375rem' }}>
-                  {solarService.metaDescription}
-                </p>
               </div>
-              <Link href={`/${solarService.slug}`} className="ds-btn ds-btn--secondary">
-                Explore Solar →
-              </Link>
-            </article>
-          </div>
 
-          <div style={{ marginTop: '28px' }}>
-            <Link href="/services" className="ds-btn ds-btn--secondary">
-              View All Services Overview
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Dark Ink Stats Band + Signature Navy Stripe */}
-      <div className="navy-stripe-band" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-      <section className="ne-stats-band" aria-label="Company highlights">
-        <div className="ds-container">
-          <div className="ne-stats-grid">
-            <div className="ne-stats-cell">
-              <div className="ne-stats-cell__num">500+</div>
-              <div className="ne-stats-cell__lbl">Happy Clients</div>
-            </div>
-            <div className="ne-stats-cell">
-              <div className="ne-stats-cell__num" data-count-up="10" data-suffix="+">
-                10+
-              </div>
-              <div className="ne-stats-cell__lbl">Years Experience</div>
-            </div>
-            <div className="ne-stats-cell">
-              <div className="ne-stats-cell__num">24/7</div>
-              <div className="ne-stats-cell__lbl">Tech Support</div>
-            </div>
-            <div className="ne-stats-cell">
-              <div className="ne-stats-cell__num">99.5%</div>
-              <div className="ne-stats-cell__lbl">Uptime SLA</div>
+              <a
+                href="#the-model"
+                className="ne-scroll-down"
+                aria-label="Scroll down to explore services"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Signal Line How It Works */}
-      <section className="ds-section ds-surface-white" aria-labelledby="how-heading">
+      {/* 2. "The Model" Split Section */}
+      <section id="the-model" className="ds-section ds-surface-white" aria-labelledby="model-heading">
         <div className="ds-container">
-          <div style={{ maxWidth: '620px' }}>
-            <span className="ds-spec-caption">SIMPLE PROCESS</span>
-            <h2 id="how-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-              How It Works
-            </h2>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              From consultation to clean installation and ongoing support in three simple steps.
-            </p>
-          </div>
-          <SignalProcessPath />
-        </div>
-      </section>
+          <div className="ne-model-grid">
+            <DashedFrame className="ne-model-frame">
+              <ModelTeamIllustration />
+            </DashedFrame>
 
-      {/* 6. Interactive 3D Spotlights (CCTV & Solar) */}
-      <section className="ds-section ds-surface-paper" aria-label="Interactive Engineering Spotlights">
-        <div className="ds-container">
-          <span className="ds-spec-caption">ENGINEERING SPOTLIGHTS</span>
-          <h2 className="ds-h2" style={{ marginTop: '8px' }}>
-            Security &amp; Solar Systems Built for Assam
-          </h2>
-          <HomeSpotlights />
-        </div>
-      </section>
-
-      {/* 7. About Silchar & Useful Map */}
-      <section className="ds-section ds-surface-white" aria-labelledby="about-heading">
-        <div className="ds-container">
-          <div className="ne-closing-grid">
             <div>
-              <span className="ds-spec-caption">ABOUT US</span>
-              <h2 id="about-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-                Local IT, Security, Web &amp; Solar Partner in Silchar
+              <Eyebrow align="left">THE MODEL</Eyebrow>
+              <h2 id="model-heading" className="ds-h2" style={{ marginTop: '12px' }}>
+                One local team for everything that keeps your business running.
               </h2>
               <p className="ds-body" style={{ marginTop: '14px' }}>
-                Nilakshith Enterprise serves homes, retail stores, schools, clinics, and offices
-                across Silchar and Barak Valley with structured network infrastructure, CCTV
-                surveillance, website development, IT support &amp; AMC, and solar power systems.
+                Instead of coordinating separate vendors for structured cabling, CCTV cameras,
+                website engineering, IT maintenance, and solar power, Nilakshith Enterprise
+                handles design, installation, and long-term AMC from our Rangirkhari, Silchar
+                office.
               </p>
-              <p className="ds-body" style={{ marginTop: '12px', marginBottom: '22px' }}>
-                Based at Kathal Road, Rangirkhari, Silchar, our engineers bring 10+ years of
-                practical field experience and transparent local service.
-              </p>
-              <Link href="/about" className="ds-btn ds-btn--secondary">
-                More About Nilakshith Enterprise
-              </Link>
-            </div>
-
-            <div className="ds-card-spec spec-frame">
-              <span className="ds-spec-caption">SERVICE AREA · BARAK VALLEY</span>
-              <h3 className="ds-h3" style={{ marginTop: '4px' }}>
-                Where We Operate
-              </h3>
-              <p className="ds-body" style={{ fontSize: '0.9rem' }}>
-                We serve Silchar and surrounding areas across Cachar and Barak Valley with prompt
-                on-site response.
-              </p>
-              <ConsentIframe
-                src={SITE.address.mapsEmbedUrl}
-                title="Nilakshith Enterprise Service Area Map"
-                facadeImage="/assets/img/map_placeholder.webp"
-                facadeAlt="Nilakshith Enterprise service area map in Silchar"
-                height="240px"
-              />
+              <div style={{ marginTop: '22px' }}>
+                <Button href="/about" variant="secondary" compact>
+                  About Our Silchar Team →
+                </Button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Sticky 2-Column FAQs */}
+      {/* 3. Services Overview: 3-1-3 Index Composition */}
+      <section id="services" className="ds-section ds-surface-paper" aria-labelledby="services-heading">
+        <div className="ds-container">
+          <SectionHeading
+            eyebrow="SERVICES"
+            title="Our Core Services"
+            subtitle="Six specialized engineering and digital disciplines delivered across Silchar and Barak Valley."
+            id="services-heading"
+          />
+
+          <div className="ne-services-313">
+            {/* Left Column [01]–[03] */}
+            <div className="ne-services-313__col">
+              {leftServices.map((service, i) => (
+                <article key={service.slug} className="ne-service-index-card">
+                  <IndexLabel index={i + 1} />
+                  <h3 className="ne-service-index-card__title">{service.shortName}</h3>
+                  <p className="ne-service-index-card__desc">{service.metaDescription}</p>
+                  <div style={{ marginTop: '6px' }}>
+                    <Button href={`/${service.slug}`} variant="text" compact>
+                      Explore {service.shortName} →
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Central Dashed Illustration Frame */}
+            <div className="ne-services-313__center">
+              <DashedFrame className="ne-services-313__center-frame">
+                <span className="ds-spec-caption">INTEGRATED STACK · 01–06</span>
+                <HeroConnectedBlockIllustration />
+              </DashedFrame>
+            </div>
+
+            {/* Right Column [04]–[06] */}
+            <div className="ne-services-313__col">
+              {rightServices.map((service, i) => (
+                <article key={service.slug} className="ne-service-index-card">
+                  <IndexLabel index={i + 4} />
+                  <h3 className="ne-service-index-card__title">{service.shortName}</h3>
+                  <p className="ne-service-index-card__desc">{service.metaDescription}</p>
+                  <div style={{ marginTop: '6px' }}>
+                    <Button href={`/${service.slug}`} variant="text" compact>
+                      Explore {service.shortName} →
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Service Deep-Dive Rows (All 6 Services, alternating & varied) */}
+      <section className="ds-section ds-surface-white" aria-labelledby="deepdive-heading">
+        <div className="ds-container">
+          <SectionHeading
+            eyebrow="SPECIFICATIONS"
+            title="Inside Each Discipline"
+            subtitle="Detailed capabilities, hardware scopes, and maintenance plans across all six services."
+            id="deepdive-heading"
+          />
+
+          <div className="ne-deepdive-stack" style={{ marginTop: '40px' }}>
+            {SERVICES_LIST.map((service, idx) => {
+              const isDark = idx === 1; // CCTV row on dark navy for visual rhythm
+              const isReverse = idx % 2 === 1;
+              return (
+                <DashedFrame
+                  key={service.slug}
+                  as="article"
+                  variant={isDark ? 'dark' : 'default'}
+                  className={`ne-deepdive-row${isReverse ? ' ne-deepdive-row--reverse' : ''}`}
+                >
+                  <div className="ne-deepdive-row__grid">
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <IndexLabel index={idx + 1} />
+                        <Eyebrow align="left">{service.shortName}</Eyebrow>
+                      </div>
+                      <h3
+                        className="ds-h2"
+                        style={{
+                          marginTop: '10px',
+                          fontSize: 'clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem)',
+                          color: isDark ? 'var(--surface-white)' : undefined,
+                        }}
+                      >
+                        {service.name}
+                      </h3>
+                      <p
+                        className="ds-body"
+                        style={{
+                          marginTop: '10px',
+                          color: isDark ? 'rgba(248, 250, 252, 0.82)' : undefined,
+                        }}
+                      >
+                        {service.heroIntro}
+                      </p>
+
+                      <ul className="ne-deepdive-list ne-deepdive-desktop-list" role="list">
+                        {service.offers.slice(0, 5).map((offer) => (
+                          <li key={offer.title}>
+                            <span className="ne-deepdive-list__dot" aria-hidden="true" />
+                            <span>{offer.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <details className="ne-deepdive-mobile-details">
+                        <summary>See what&apos;s included ({service.offers.slice(0, 5).length})</summary>
+                        <ul className="ne-deepdive-list" role="list">
+                          {service.offers.slice(0, 5).map((offer) => (
+                            <li key={offer.title}>
+                              <span className="ne-deepdive-list__dot" aria-hidden="true" />
+                              <span>{offer.title}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+
+                      <Button
+                        href={`/${service.slug}`}
+                        variant={isDark ? 'inverse' : 'primary'}
+                        compact
+                      >
+                        View {service.shortName} →
+                      </Button>
+                    </div>
+
+                    <DashedFrame
+                      variant={isDark ? 'dark' : 'soft'}
+                      className="ne-deepdive-row__visual"
+                    >
+                      <ServiceIllustration slug={service.slug as ServiceIllustrationKey} />
+                      <div className="ne-deepdive-row__stripe-base">
+                        <StripeBand />
+                      </div>
+                    </DashedFrame>
+                  </div>
+                </DashedFrame>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. How It Works (Horizontal Stepped Stripe) */}
+      <section className="ds-section ds-surface-paper" aria-labelledby="how-heading">
+        <div className="ds-container">
+          <SectionHeading
+            eyebrow="PROCESS"
+            title="How It Works"
+            subtitle="From initial consultation to clean installation and ongoing local support."
+            id="how-heading"
+          />
+
+          <div className="ne-stepped-process">
+            <article className="ne-stepped-process__item">
+              <div className="ne-stepped-process__bar" aria-hidden="true" />
+              <div className="ne-stepped-process__body">
+                <IndexLabel index={1} />
+                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                  Consult &amp; Survey
+                </h3>
+                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                  Share your requirements via our enquiry form, phone, or WhatsApp and schedule an
+                  on-site survey in Silchar or Barak Valley.
+                </p>
+              </div>
+            </article>
+
+            <article className="ne-stepped-process__item">
+              <div className="ne-stepped-process__bar" aria-hidden="true" />
+              <div className="ne-stepped-process__body">
+                <IndexLabel index={2} />
+                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                  Install &amp; Deliver
+                </h3>
+                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                  Our engineers handle structured cabling, hardware setup, software deployment, and
+                  thorough handover testing.
+                </p>
+              </div>
+            </article>
+
+            <article className="ne-stepped-process__item">
+              <div className="ne-stepped-process__bar" aria-hidden="true" />
+              <div className="ne-stepped-process__body">
+                <IndexLabel index={3} />
+                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                  Ongoing Support
+                </h3>
+                <p className="ds-body" style={{ marginTop: '8px', fontSize: '0.92rem' }}>
+                  Count on our local Rangirkhari team for fast troubleshooting and Annual
+                  Maintenance Contracts (AMC).
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Proof Section (hidden behind SHOW_PROOF until real assets/quotes are supplied) */}
+      <ProofSection />
+
+      {/* 7. "Why Nilakshith" Asymmetric Bento Grid */}
+      <section className="ds-section ds-surface-white" aria-labelledby="why-heading">
+        <div className="ds-container">
+          <SectionHeading
+            eyebrow="WHY US"
+            title="Built for Reliability in Barak Valley"
+            subtitle="Local presence, transparent execution, and accountable post-installation support."
+            id="why-heading"
+          />
+
+          <div className="ne-why-bento">
+            {WHY_BENTO.map((card) => (
+              <DashedFrame
+                key={card.index}
+                as="article"
+                className={`ne-why-card ${card.span}`}
+              >
+                <div className="ne-why-card__top">
+                  <div>
+                    <IndexLabel index={card.index} />
+                    <h3 className="ne-why-card__title">{card.title}</h3>
+                  </div>
+                  <ServiceKeycapIcon kind={card.icon} size={42} />
+                </div>
+
+                {'hasStripeGraphic' in card && card.hasStripeGraphic && (
+                  <div className="ne-why-card__stepped-graphic" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                )}
+
+                <p className="ne-why-card__body">{card.body}</p>
+              </DashedFrame>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FAQ Accordion + CCTV Cost-Factors Explainer */}
       <section className="ds-section ds-surface-paper" aria-labelledby="faq-heading">
         <div className="ds-container">
           <div className="ne-faq-grid">
             <div className="ne-faq-sticky">
-              <span className="ds-spec-caption">FAQS</span>
-              <h2 id="faq-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+              <Eyebrow align="left">FAQS</Eyebrow>
+              <h2 id="faq-heading" className="ds-h2" style={{ marginTop: '10px' }}>
                 Frequently Asked Questions
               </h2>
-              <p className="ds-body" style={{ marginTop: '10px', marginBottom: '20px' }}>
+              <p className="ds-body" style={{ marginTop: '10px' }}>
                 Direct answers on CCTV installation, AMC plans, networking, web development, and
                 solar systems in Silchar.
               </p>
-              <Link href="/contact" className="ds-link-arrow">
-                Ask a technical question →
-              </Link>
+
+              <DashedFrame className="ne-cost-explainer">
+                <IndexLabel index="COST GUIDE" />
+                <h3 className="ds-h3" style={{ marginTop: '6px', fontSize: '1.15rem' }}>
+                  What affects CCTV installation cost?
+                </h3>
+                <ul className="ne-cost-explainer__list">
+                  <li>Number of cameras (indoor dome vs. outdoor bullet)</li>
+                  <li>Camera technology: PoE IP vs. HD analog</li>
+                  <li>NVR/DVR recording storage days (1TB, 2TB, 4TB+)</li>
+                  <li>Cabling distance, conduit routing &amp; site layout</li>
+                </ul>
+                <p
+                  className="ds-spec-caption"
+                  style={{ marginTop: '12px', color: 'var(--steel-600)' }}
+                >
+                  {/* TODO: Replace with verified starting-from pricing if owner approves */}
+                  Custom quote provided after site assessment
+                </p>
+              </DashedFrame>
+
+              <div style={{ marginTop: '20px' }}>
+                <Button href="/contact" variant="text" compact>
+                  Ask a technical question →
+                </Button>
+              </div>
             </div>
 
             <div>
@@ -458,66 +621,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Closing 3D CTA & Inline Enquiry Band */}
-      <section id="contact" className="ds-section ds-surface-ink" aria-labelledby="contact-heading">
+      {/* 9. Contact & Map Split */}
+      <section id="contact" className="ds-section ds-surface-white" aria-labelledby="contact-heading">
         <div className="ds-container">
-          <div className="ne-closing-grid">
+          <div className="ne-contact-grid">
             <div>
-              <span className="ds-spec-caption">GET IN TOUCH</span>
-              <h2 id="contact-heading" className="ds-h2" style={{ marginTop: '8px', color: 'var(--white)' }}>
-                Send Us an Enquiry
+              <Eyebrow align="left">GET IN TOUCH</Eyebrow>
+              <h2 id="contact-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                Request a Free Quote or Site Survey
               </h2>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                We respond to all enquiries within the same business day. Fill the form or reach us
-                on WhatsApp.
+                We respond to all enquiries within the same business day. Reach our Silchar office
+                directly or send your requirements using the form.
               </p>
 
-              <ClosingCtaVisual />
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                  marginTop: '20px',
-                  paddingTop: '20px',
-                  borderTop: '1px solid rgba(255,255,255,0.14)',
-                  fontSize: '0.9375rem',
-                }}
-              >
+              <div className="ne-contact-meta">
                 <div>
-                  <span className="ds-spec-caption">PHONE</span>
-                  <div>
-                    <a href={`tel:${SITE.phone}`} style={{ color: 'var(--white)', fontWeight: 600 }}>
-                      {SITE.phoneDisplay}
-                    </a>
+                  <div className="ne-contact-meta__lbl">Phone</div>
+                  <div className="ne-contact-meta__val">
+                    <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
                   </div>
                 </div>
                 <div>
-                  <span className="ds-spec-caption">EMAIL</span>
-                  <div>
-                    <a href={`mailto:${SITE.email}`} style={{ color: 'var(--white)' }}>
-                      {SITE.email}
-                    </a>
+                  <div className="ne-contact-meta__lbl">Email</div>
+                  <div className="ne-contact-meta__val">
+                    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   </div>
                 </div>
                 <div>
-                  <span className="ds-spec-caption">OFFICE ADDRESS</span>
-                  <div style={{ color: '#cbd5e1' }}>{SITE.address.shortStreet}</div>
+                  <div className="ne-contact-meta__lbl">Office</div>
+                  <div className="ne-contact-meta__val">{SITE.address.shortStreet}</div>
                 </div>
                 <div>
-                  <span className="ds-spec-caption">OPENING HOURS</span>
-                  <div style={{ color: '#cbd5e1' }}>{SITE.hours.display}</div>
+                  <div className="ne-contact-meta__lbl">Hours</div>
+                  <div className="ne-contact-meta__val">{SITE.hours.display}</div>
                 </div>
               </div>
+
+              <ConsentIframe
+                src={SITE.address.mapsEmbedUrl}
+                title="Nilakshith Enterprise Service Area Map"
+                facadeImage="/assets/img/map_placeholder.webp"
+                facadeAlt="Nilakshith Enterprise service area map in Silchar"
+                height="240px"
+              />
             </div>
 
-            <div className="ds-card-featured" style={{ color: 'var(--ink-950)' }}>
+            <DashedFrame className="ne-form-frame">
               <EnquiryForm />
-            </div>
+            </DashedFrame>
           </div>
         </div>
       </section>
+
+      {/* 10. Final CTA ("Converging Stripes") */}
+      <ConvergingCta />
     </main>
   );
 }

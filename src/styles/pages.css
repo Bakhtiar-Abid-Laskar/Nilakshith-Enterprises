@@ -81,7 +81,7 @@
 
 .ne-form-progress__label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-700);
@@ -217,4 +217,20 @@
 
 .ne-legal-toc__list a:hover {
   color: var(--blue-600);
+}
+
+/* Enquiry form conditional & success entry bridges */
+.enquiry-result--success,
+#form-onsite-address {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 240ms var(--ease-signal), transform 240ms var(--ease-signal);
+}
+
+@starting-style {
+  .enquiry-result--success,
+  #form-onsite-address {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
 }

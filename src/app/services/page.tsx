@@ -1,6 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/services.css';
+import {
+  ServiceIllustration,
+  type ServiceIllustrationKey,
+} from '@/components/illustrations/IsometricIllustrations';
+import { Button } from '@/components/ui/Button';
+import { ConvergingCta } from '@/components/ui/ConvergingCta';
+import { DashedFrame } from '@/components/ui/DashedFrame';
+import { Eyebrow } from '@/components/ui/Eyebrow';
+import { IndexLabel } from '@/components/ui/IndexLabel';
+import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
@@ -44,7 +55,7 @@ export default function ServicesHubPage() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="ds-stripe-notches">
       <JsonLd data={schemaGraph} />
 
       <section className="ne-svc-hero">
@@ -54,8 +65,8 @@ export default function ServicesHubPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Services</span>
           </nav>
-          <span className="ds-spec-caption">ALL SOLUTIONS · 01–06</span>
-          <h1 className="ds-h1" style={{ marginTop: '8px', maxWidth: '22ch' }}>
+          <Eyebrow align="left">ALL SOLUTIONS · 01–06</Eyebrow>
+          <h1 className="ds-h1" style={{ marginTop: '10px', maxWidth: '22ch' }}>
             IT, Security, Web &amp; Solar Solutions in Silchar
           </h1>
           <p className="ds-body" style={{ marginTop: '14px' }}>
@@ -65,31 +76,28 @@ export default function ServicesHubPage() {
         </div>
       </section>
 
-      <section className="ds-section ds-surface-paper" aria-labelledby="services-hub-grid">
+      <StripeBand variant="horizon" />
+
+      <section className="ds-section ds-surface-white" aria-labelledby="services-hub-grid">
         <div className="ds-container">
           <h2 id="services-hub-grid" className="sr-only">
             Our Core Services
           </h2>
           <div className="ne-hub-list">
             {SERVICES_LIST.map((service, idx) => (
-              <article
+              <DashedFrame
                 key={service.slug}
+                as="article"
                 className={`ne-hub-row${idx % 2 === 1 ? ' ne-hub-row--reverse' : ''}`}
               >
                 <div className="ne-hub-row__media">
-                  <img
-                    src={`/assets/img/3d/icon-${service.slug}.webp`}
-                    alt={service.imageAlt}
-                    width={220}
-                    height={220}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    style={{ width: '180px', height: '180px', objectFit: 'contain' }}
+                  <ServiceIllustration
+                    slug={service.slug as ServiceIllustrationKey}
+                    style={{ maxWidth: '220px', width: '100%', height: 'auto' }}
                   />
                 </div>
                 <div>
-                  <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
-                    0{idx + 1} / 06
-                  </span>
+                  <IndexLabel index={idx + 1} />
                   <h3 className="ds-h2" style={{ marginTop: '6px' }}>
                     {service.name}
                   </h3>
@@ -97,47 +105,21 @@ export default function ServicesHubPage() {
                     {service.metaDescription}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
-                    <Link href={`/${service.slug}`} className="ds-btn ds-btn--primary">
-                      Explore Service →
-                    </Link>
-                    <Link
-                      href={`/contact?service=${service.querySlug}`}
-                      className="ds-btn ds-btn--secondary"
-                    >
-                      Get Quote
-                    </Link>
+                    <Button href={`/${service.slug}`} variant="primary" compact>
+                      Explore {service.shortName} →
+                    </Button>
+                    <Button href={`/contact?service=${service.querySlug}`} variant="secondary" compact>
+                      Request Quote
+                    </Button>
                   </div>
                 </div>
-              </article>
+              </DashedFrame>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="ds-section ds-surface-ink" style={{ textAlign: 'center' }}>
-        <div className="ds-container" style={{ maxWidth: '680px' }}>
-          <span className="ds-spec-caption">BARAK VALLEY COVERAGE</span>
-          <h2 className="ds-h2" style={{ marginTop: '8px', color: 'var(--white)' }}>
-            Need a Custom Quote for Your Premises?
-          </h2>
-          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
-            Tell us what you need and our Silchar engineering team will respond within the same
-            business day.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '24px' }}>
-            <Link href="/contact" className="ds-btn ds-btn--primary">
-              Get a Free Quote
-            </Link>
-            <a
-              href={`tel:${SITE.phone}`}
-              className="ds-btn ds-btn--secondary"
-              style={{ color: 'var(--white)', borderColor: 'rgba(255,255,255,0.35)' }}
-            >
-              Call {SITE.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </section>
+      <ConvergingCta />
     </main>
   );
 }

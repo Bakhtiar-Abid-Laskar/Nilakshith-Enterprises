@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages.css';
+import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { SITE } from '@/content/site';
 import { JsonLd } from '@/lib/jsonld';
 
@@ -111,6 +113,8 @@ export default function BlogIndexPage() {
           </div>
         </div>
       </section>
+
+      <ConvergingCta />
     </main>
   );
 }

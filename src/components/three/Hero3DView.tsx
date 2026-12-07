@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { ServiceEmphasis } from './ConnectedBlockScene';
 import { useCanRun3D } from './SceneCanvas';
@@ -75,13 +76,12 @@ export function Hero3DView({
         }}
       >
         {/* Pixel-aligned LCP poster image (stays visible behind transparent WebGL canvas) */}
-        <img
+        <Image
           src={posterSrc}
           alt=""
           width={640}
           height={480}
-          fetchPriority="high"
-          decoding="async"
+          priority
           style={{
             position: 'absolute',
             inset: 0,

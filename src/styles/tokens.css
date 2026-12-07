@@ -6,6 +6,13 @@
   --steel-600: #315D85;
   --dusty-400: #8CAAC5;
 
+  /* Signature Stripe Sequence (top to bottom) */
+  --stripe-1: #8CAAC5;
+  --stripe-2: #315D85;
+  --stripe-3: #244B70;
+  --stripe-4: #17365C;
+  --stripe-5: #0B1628;
+
   /* Backgrounds & Surfaces */
   --bg-page: #F8FAFC;
   --bg-secondary: #DCE8F2;
@@ -20,7 +27,7 @@
   --border-grey: #D7E0EA;
   --border-light: #E5EAF0;
 
-  /* Semantic Aliases (unified across DS & components) */
+  /* Semantic Aliases */
   --ink-950: var(--navy-950);
   --ink-900: var(--navy-900);
   --ink-700: var(--text-secondary);
@@ -45,6 +52,7 @@
   --hairline: var(--border-light);
   --hairline-strong: var(--border-grey);
   --hairline-inverse: rgba(248, 250, 252, 0.16);
+  --dashed-border: #94A3B8;
 
   /* Editorial Typography */
   --font-display: var(--font-dm-serif), Georgia, serif;
@@ -53,19 +61,31 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono-spec);
 
-  /* Fluid Type Scale */
-  --text-h1: clamp(2rem, 1.2rem + 3vw, 4.5rem);
-  --text-h2: clamp(1.625rem, 1.1rem + 1.8vw, 3rem);
-  --text-h3: clamp(1.25rem, 1.05rem + 0.65vw, 1.625rem);
+  /* Fluid Type Scale (never below 11px for readable text) */
+  --text-h1: clamp(2.35rem, 1.35rem + 3.2vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 1.2rem + 2vw, 3.25rem);
+  --text-h3: clamp(1.25rem, 1.05rem + 0.65vw, 1.75rem);
   --text-body: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
   --text-caption: 0.75rem;
+  --text-eyebrow: 0.75rem;
 
   /* Space & Layout (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 88px;
+  --space-10: 112px;
+
   --gutter: clamp(16px, 4vw, 40px);
-  --container-max-w: 1280px;
-  --container-max: 1280px;
+  --container-max-w: 1320px;
+  --container-max: 1320px;
   --container-pad: var(--gutter);
-  --section-pad: clamp(64px, 8vw, 112px);
+  --section-pad: clamp(56px, 7.5vw, 104px);
   --header-h-desktop: 72px;
   --header-h-mobile: 64px;
 
@@ -74,17 +94,18 @@
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
+  --r-xl: 24px;
   --r-pill: 9999px;
 
   /* Minimal Architectural Shadows */
-  --elev-1: 0 1px 2px rgba(11, 22, 40, 0.05), 0 4px 12px rgba(11, 22, 40, 0.03);
-  --elev-2: 0 2px 6px rgba(11, 22, 40, 0.05), 0 12px 24px rgba(11, 22, 40, 0.06);
-  --elev-3: 0 4px 12px rgba(11, 22, 40, 0.07), 0 20px 36px rgba(11, 22, 40, 0.09);
+  --elev-1: 0 1px 2px rgba(11, 22, 40, 0.04), 0 4px 12px rgba(11, 22, 40, 0.03);
+  --elev-2: 0 2px 6px rgba(11, 22, 40, 0.05), 0 12px 24px rgba(11, 22, 40, 0.05);
+  --elev-3: 0 4px 12px rgba(11, 22, 40, 0.07), 0 20px 36px rgba(11, 22, 40, 0.08);
   --shadow-sm: var(--elev-1);
   --shadow-md: var(--elev-2);
   --shadow-lg: var(--elev-3);
 
-  /* Motion (Apple/Emil calibrated curves) */
+  /* Motion */
   --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: var(--ease-signal);
   --dur-press: 100ms;
@@ -96,6 +117,8 @@
 
 html {
   scroll-padding-top: var(--header-h-desktop);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {

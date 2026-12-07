@@ -100,9 +100,12 @@ export function ConnectedBlockScene({
     const t = state.clock.getElapsedTime();
 
     if (animate) {
-      for (const line of signalLines) {
-        line.material.uniforms.uTime.value = t;
-      }
+      signalLines.forEach((line) => {
+        const mat = line.material as THREE.ShaderMaterial;
+        if (mat.uniforms?.uTime) {
+          mat.uniforms.uTime.value = t;
+        }
+      });
 
       // Blinking instanced rack LEDs at different rates
       const mesh = ledsRef.current;

@@ -1,8 +1,11 @@
 'use client';
 
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { SITE } from '@/content/site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 const SERVICE_LINKS = [
@@ -15,14 +18,13 @@ const SERVICE_LINKS = [
   { href: '/solar-energy', label: 'Solar Energy Solutions', idx: '06' },
 ] as const;
 
-const WA_URL =
-  'https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.';
-
 export function Header() {
   const pathname = usePathname() || '/';
   const [scrolled, setScrolled] = useState(false);
   const [openForPath, setOpenForPath] = useState<string | null>(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dropdownHover, setDropdownHover] = useState(false);
+  const [dropdownPinned, setDropdownPinned] = useState(false);
+  const dropdownOpen = dropdownHover || dropdownPinned;
   const menuOpen = openForPath === pathname;
 
   const setMenuOpen = (next: boolean | ((prev: boolean) => boolean)) => {
@@ -45,18 +47,34 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close desktop mega-menu on Escape or outside click
+  // Close desktop mega-menu on Escape, outside click, or arrow-key navigation
   useEffect(() => {
     if (!dropdownOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setDropdownOpen(false);
+        setDropdownPinned(false);
+        setDropdownHover(false);
         dropdownTriggerRef.current?.focus();
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const links = Array.from(
+          dropdownRef.current?.querySelectorAll<HTMLAnchorElement>('.ne-megamenu a') || []
+        );
+        if (links.length === 0) return;
+        const currentIdx = links.indexOf(document.activeElement as HTMLAnchorElement);
+        e.preventDefault();
+        if (e.key === 'ArrowDown') {
+          links[(currentIdx + 1) % links.length].focus();
+        } else {
+          links[(currentIdx - 1 + links.length) % links.length].focus();
+        }
       }
     };
     const onClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
+        setDropdownPinned(false);
+        setDropdownHover(false);
       }
     };
     document.addEventListener('keydown', onKey);
@@ -127,14 +145,13 @@ export function Header() {
     <header className={`ne-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="ne-header__inner" aria-label="Main navigation">
         <Link href="/" className="ne-header__logo">
-          <img
+          <Image
             src="/assets/img/logo_trans_136.webp"
             alt=""
             className="ne-header__logo-img"
             width={44}
             height={44}
-            fetchPriority="high"
-            decoding="async"
+            priority
           />
           <div>
             <div className="ne-header__brand-name">Nilakshith Enterprise</div>
@@ -157,16 +174,16 @@ export function Header() {
           <li
             ref={dropdownRef}
             className={`ne-nav__item ne-nav__item--dropdown${dropdownOpen ? ' is-open' : ''}`}
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
+            onMouseEnter={() => setDropdownHover(true)}
+            onMouseLeave={() => setDropdownHover(false)}
           >
             <button
               ref={dropdownTriggerRef}
               type="button"
-              className={`ne-nav__link${isServicesActive ? ' is-active' : ''}`}
+              className={`ne-nav__link nav-menu__dropdown-trigger${isServicesActive ? ' is-active' : ''}`}
               aria-expanded={dropdownOpen}
               aria-haspopup="true"
-              onClick={() => setDropdownOpen((prev) => !prev)}
+              onClick={() => setDropdownPinned((prev) => !prev)}
             >
               Services
               <svg
@@ -185,11 +202,14 @@ export function Header() {
               </svg>
             </button>
 
-            <div className="ne-megamenu" role="region" aria-label="Services menu">
+            <div className="ne-megamenu nav-dropdown" role="region" aria-label="Services menu">
               <Link
                 href={hubLink.href}
                 className={`ne-megamenu__hub${isActive(hubLink.href) ? ' is-active' : ''}`}
-                onClick={() => setDropdownOpen(false)}
+                onClick={() => {
+                  setDropdownPinned(false);
+                  setDropdownHover(false);
+                }}
               >
                 <span>{hubLink.label}</span>
                 <span className="ds-mono" style={{ fontSize: '0.75rem' }}>
@@ -202,9 +222,12 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={`ne-megamenu__item-link${isActive(item.href) ? ' is-active' : ''}`}
-                      onClick={() => setDropdownOpen(false)}
+                      onClick={() => {
+                        setDropdownPinned(false);
+                        setDropdownHover(false);
+                      }}
                     >
-                      <span className="ne-megamenu__idx">{item.idx}</span>
+                      <span className="ne-megamenu__idx">[{item.idx}]</span>
                       <span className="ne-megamenu__title">{item.label}</span>
                     </Link>
                   </li>
@@ -268,16 +291,12 @@ export function Header() {
             </svg>
           </Link>
 
-          <a
-            href={WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ds-btn ds-btn--whatsapp ne-header__wa"
-            data-wa-cta="navbar"
+          <Link
+            href="/contact"
+            className="ds-btn ds-btn--primary ds-btn--compact ne-header__cta"
           >
-            <WhatsAppIcon size={16} />
-            <span>WhatsApp</span>
-          </a>
+            Get a Free Quote
+          </Link>
 
           <button
             ref={toggleBtnRef}
@@ -294,15 +313,31 @@ export function Header() {
         </div>
       </nav>
 
-      {menuOpen && (
-        <div
-          id="ne-mobile-drawer"
-          ref={overlayRef}
-          className="ne-mobile-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id="ne-mobile-drawer"
+              ref={overlayRef}
+              className="ne-mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ type: 'spring', visualDuration: 0.32, bounce: 0 }}
+              drag="y"
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0.35, bottom: 0.08 }}
+              onDragEnd={(_, info) => {
+                if (info.velocity.y < -350 || info.offset.y < -80) {
+                  setMenuOpen(false);
+                  toggleBtnRef.current?.focus();
+                }
+              }}
+            >
+              <div className="ne-mobile-drawer__handle" aria-hidden="true" />
           <ul className="ne-mobile-drawer__list" role="list">
             <li>
               <Link
@@ -321,7 +356,7 @@ export function Header() {
               >
                 <span>Services</span>
                 <span className="ds-mono" style={{ fontSize: '0.75rem' }}>
-                  01–06
+                  [01–06]
                 </span>
               </Link>
               <div className="ne-mobile-drawer__services">
@@ -332,8 +367,8 @@ export function Header() {
                     className={`ne-mobile-drawer__sublink${isActive(item.href) ? ' is-active' : ''}`}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span className="ds-mono" style={{ color: 'var(--blue-600)', fontSize: '0.75rem' }}>
-                      {item.idx}
+                    <span className="ds-mono" style={{ color: 'var(--steel-600)', fontSize: '0.75rem' }}>
+                      [{item.idx}]
                     </span>
                     <span>{item.label}</span>
                   </Link>
@@ -369,24 +404,30 @@ export function Header() {
             </li>
           </ul>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '8px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '12px' }}>
             <a
-              href={WA_URL}
+              href={SITE.whatsappDefaultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="ds-btn ds-btn--whatsapp"
+              className="ds-btn ds-btn--whatsapp ds-btn--compact"
               style={{ width: '100%' }}
               data-wa-cta="mobile-menu"
             >
               <WhatsAppIcon size={18} />
               <span>WhatsApp</span>
             </a>
-            <a href="tel:+919706817032" className="ds-btn ds-btn--secondary" style={{ width: '100%' }}>
-              Call +91 97068 17032
+            <a
+              href={`tel:${SITE.phone}`}
+              className="ds-btn ds-btn--secondary ds-btn--compact"
+              style={{ width: '100%' }}
+            >
+              Call {SITE.phoneDisplay}
             </a>
           </div>
-        </div>
-      )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </MotionConfig>
     </header>
   );
 }

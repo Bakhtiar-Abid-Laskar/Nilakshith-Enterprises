@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages.css';
 import { BusinessHoursBadge } from '@/components/BusinessHoursBadge';
 import { ConsentIframe } from '@/components/ConsentIframe';
 import { CopyAddressButton } from '@/components/CopyAddressButton';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { DashedFrame } from '@/components/ui/DashedFrame';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
@@ -102,9 +104,9 @@ export default function ContactPage() {
               <h2 id="contact-main-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '20px' }}>
                 Send an Enquiry
               </h2>
-              <div className="ds-card-featured">
+              <DashedFrame className="ne-form-frame" style={{ padding: 'clamp(20px, 3vw, 32px)' }}>
                 <EnquiryForm />
-              </div>
+              </DashedFrame>
             </div>
 
             <aside className="ne-contact-sidebar ds-card-spec spec-frame">

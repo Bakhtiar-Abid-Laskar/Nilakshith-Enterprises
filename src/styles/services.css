@@ -166,4 +166,15 @@
   justify-content: space-between;
   gap: 16px;
   text-align: left;
+  transition: transform 90ms var(--ease-out);
+}
+
+.faq-item__question:active {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__question:active {
+    transform: none !important;
+  }
 }

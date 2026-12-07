@@ -34,11 +34,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItemData[] }) {
                 +
               </span>
             </button>
-            <div
-              id={answerId}
-              className="faq-item__answer"
-              style={{ maxHeight: isOpen ? '600px' : '0px' }}
-            >
+            <div id={answerId} className="faq-item__answer">
               <div className="faq-item__answer-inner">
                 <p>{item.answer}</p>
               </div>

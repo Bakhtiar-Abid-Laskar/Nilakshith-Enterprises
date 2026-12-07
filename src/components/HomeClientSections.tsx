@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useCanRun3D } from '@/components/three/SceneCanvas';
@@ -159,7 +160,7 @@ export function HomeSpotlights() {
           </Link>
         </div>
         <div ref={cctvRef} style={{ height: '220px', position: 'relative' }}>
-          <img
+          <Image
             src="/assets/img/3d/icon-cctv-security.webp"
             alt="CCTV Surveillance 3D spotlight"
             width={220}
@@ -201,7 +202,7 @@ export function HomeSpotlights() {
           </Link>
         </div>
         <div ref={solarRef} style={{ height: '220px', position: 'relative' }}>
-          <img
+          <Image
             src="/assets/img/3d/icon-solar-energy.webp"
             alt="Solar Energy 3D spotlight"
             width={220}

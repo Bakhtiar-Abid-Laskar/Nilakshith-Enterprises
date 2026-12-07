@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages.css';
 import { ConsentIframe } from '@/components/ConsentIframe';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { JsonLd } from '@/lib/jsonld';
 
 export const metadata: Metadata = {
@@ -172,18 +174,17 @@ export default function AboutPage() {
             <div className="ds-card-spec spec-frame">
               <div
                 style={{
-                  background: '#FFFFFF',
+                  background: 'var(--surface-white)',
                   padding: '16px',
                   borderRadius: 'var(--r-sm)',
                   border: '1px solid var(--hairline)',
                   textAlign: 'center',
                 }}
               >
-                <img
+                <Image
                   src="/assets/img/LOGO.webp"
                   width={600}
                   height={400}
-                  loading="lazy"
                   alt="Nilakshith Enterprise - IT, CCTV, Website Design, and Solar Energy Solutions in Silchar, Assam"
                   style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--r-xs)' }}
                 />
@@ -374,33 +375,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="ds-section ds-surface-ink" style={{ textAlign: 'center' }}>
-        <div className="ds-container" style={{ maxWidth: '640px' }}>
-          <span className="ds-spec-caption">WORK WITH US</span>
-          <h2 className="ds-h2" style={{ color: 'var(--white)', marginTop: '8px' }}>
-            Ready to Get Started?
-          </h2>
-          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
-            Contact us today to discuss your network infrastructure, CCTV, website, IT support, or
-            solar needs. We&apos;ll get back to you the same day.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '24px' }}>
-            <Link href="/contact" className="ds-btn ds-btn--primary">
-              Contact Us
-            </Link>
-            <a
-              href="https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20Nilakshith%20Enterprise."
-              className="ds-btn ds-btn--whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-wa-cta="about-cta"
-            >
-              <WhatsAppIcon size={16} />
-              <span>WhatsApp Us</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <ConvergingCta
+        title="Ready to Get Started?"
+        subtitle="Contact us today to discuss your network infrastructure, CCTV, website, IT support, or solar needs. We'll get back to you the same day."
+      />
     </main>
   );
 }

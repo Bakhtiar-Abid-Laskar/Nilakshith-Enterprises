@@ -20,19 +20,19 @@ export default function NotFound() {
             aria-hidden="true"
             style={{ margin: '0 auto 18px', display: 'block' }}
           >
-            <line x1="8" y1="18" x2="148" y2="18" stroke="#0B1628" strokeWidth="2.5" />
+            <line x1="8" y1="18" x2="148" y2="18" stroke="var(--navy-950)" strokeWidth="2.5" />
             <line
               x1="158"
               y1="18"
               x2="202"
               y2="18"
-              stroke="#8CAAC5"
+              stroke="var(--dusty-400)"
               strokeWidth="2.5"
               strokeDasharray="6 6"
             />
-            <line x1="212" y1="18" x2="352" y2="18" stroke="#315D85" strokeWidth="2.5" />
-            <circle cx="148" cy="18" r="5" fill="#0B1628" />
-            <circle cx="212" cy="18" r="5" fill="#315D85" />
+            <line x1="212" y1="18" x2="352" y2="18" stroke="var(--steel-600)" strokeWidth="2.5" />
+            <circle cx="148" cy="18" r="5" fill="var(--navy-950)" />
+            <circle cx="212" cy="18" r="5" fill="var(--steel-600)" />
           </svg>
 
           <span className="ds-spec-caption">404 · SIGNAL INTERRUPTED</span>

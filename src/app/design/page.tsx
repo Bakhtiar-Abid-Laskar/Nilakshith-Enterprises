@@ -11,7 +11,7 @@ const SWATCHES = [
   { name: '--ink-900', hex: '#0F1830', fg: '#F7F5F0', ratio: '16.15:1 on paper' },
   { name: '--ink-700', hex: '#26324F', fg: '#F7F5F0', ratio: '11.67:1 on paper' },
   { name: '--blue-600', hex: '#1A4FBF', fg: '#FFFFFF', ratio: '7.21:1 white text' },
-  { name: '--blue-500', hex: '#2F6BEA', fg: '#0A1020', ratio: 'Accent hover' },
+  { name: '--blue-500', hex: '#2F6BEA', fg: '#FFFFFF', ratio: 'Accent hover' },
   { name: '--blue-100', hex: '#E6EEFD', fg: '#0A1020', ratio: 'Soft highlight' },
   { name: '--sun-500', hex: '#F5A524', fg: '#0A1020', ratio: '9.29:1 ink text' },
   { name: '--paper', hex: '#F7F5F0', fg: '#0A1020', ratio: 'Warm primary canvas' },

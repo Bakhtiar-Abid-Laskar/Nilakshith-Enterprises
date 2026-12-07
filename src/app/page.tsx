@@ -239,7 +239,7 @@ export default function HomePage() {
               {/* Client Strip (Dark-Band Variant) */}
               <div className="ne-clients-dark" aria-label="Clients we've served">
                 <p className="ne-clients-dark__label">Clients we&apos;ve served</p>
-                <div className="brands-track-wrapper" aria-hidden="true">
+                <div className="brands-track-wrapper">
                   <div className="brands-track">
                     <ul className="brands-list" role="list">
                       {PROTECTED_BRANDS.map((b) => (
@@ -248,8 +248,8 @@ export default function HomePage() {
                             src={b.src}
                             alt={b.alt}
                             className="brand-logo"
-                            width={80}
-                            height={36}
+                            width={160}
+                            height={160}
                           />
                         </li>
                       ))}
@@ -261,8 +261,8 @@ export default function HomePage() {
                             src={b.src}
                             alt={b.alt}
                             className="brand-logo"
-                            width={80}
-                            height={36}
+                            width={160}
+                            height={160}
                           />
                         </li>
                       ))}

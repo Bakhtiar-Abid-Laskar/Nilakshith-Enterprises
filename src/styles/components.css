@@ -295,13 +295,6 @@
     min-height: 56px !important;
   }
   
-  section,
-  .section {
-    padding-top: 48px !important;
-    padding-bottom: 48px !important;
-    padding-block: 48px !important;
-  }
-  
   .hero,
   section.hero {
     padding-top: 66px !important;
@@ -940,90 +933,6 @@
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 12px);
-}
-
-/* Services Dropdown (Desktop & Mobile) */
-.nav-menu__item--dropdown {
-  position: relative;
-}
-
-.nav-menu__dropdown-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: none;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-}
-
-.nav-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 280px;
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 8px;
-  list-style: none;
-  z-index: 1200;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
-}
-
-.nav-menu__item--dropdown:hover .nav-dropdown,
-.nav-menu__item--dropdown:focus-within .nav-dropdown,
-.nav-menu__item--dropdown.is-open .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.nav-dropdown__link {
-  display: block;
-  padding: 9px 12px;
-  border-radius: var(--radius-md);
-  color: var(--color-text-primary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.nav-dropdown__link:hover,
-.nav-dropdown__link.active {
-  background: var(--color-brand-light);
-  color: var(--color-brand);
-}
-
-.nav-dropdown__link--hub {
-  font-weight: 700;
-  border-bottom: 1px solid var(--color-border);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  margin-bottom: 4px;
-}
-
-.nav-drawer__group {
-  display: flex;
-  flex-direction: column;
-}
-
-.nav-drawer__sublink {
-  padding: 8px 12px 8px 24px;
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-  text-decoration: none;
-  border-radius: var(--radius-md);
-}
-
-.nav-drawer__sublink:hover,
-.nav-drawer__sublink.active {
-  color: var(--color-brand);
-  background: var(--color-brand-light);
 }
 
 /* Services Dropdown (Desktop & Mobile) */

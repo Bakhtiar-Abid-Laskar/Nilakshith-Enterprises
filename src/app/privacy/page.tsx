@@ -155,7 +155,12 @@ export default function PrivacyPage() {
                   control.
                 </p>
 
-                <div style={{ overflowX: 'auto' }}>
+                <div
+                  style={{ overflowX: 'auto' }}
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Cookies and local storage table"
+                >
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
                     <thead>
                       <tr style={{ background: 'var(--paper)', textAlign: 'left' }}>

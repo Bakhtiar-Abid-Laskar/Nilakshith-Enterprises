@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('Premium Navy redesign verification', () => {
@@ -42,7 +43,7 @@ test.describe('Premium Navy redesign verification', () => {
       .locator('.ds-dashed-frame--dark')
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(darkFrameBg).toBe('rgb(11, 22, 40)');
+    expect(darkFrameBg).toBe('rgb(5, 11, 20)');
 
     const firstDetails = page.locator('.ne-deepdive-mobile-details').first();
     await expect(firstDetails).toBeVisible();
@@ -56,4 +57,178 @@ test.describe('Premium Navy redesign verification', () => {
     await page.locator('#enquiry-form').scrollIntoViewIfNeeded();
     await expect(page.locator('#sticky-mobile-cta')).toHaveClass(/is-hidden/);
   });
+
+  test('UI/UX audit fixes: zero header gap, full-colour larger logos, #amc dark navy, and zero axe violations', async ({
+    page,
+  }) => {
+    // 1. Desktop: zero padding-top gap on #main-content & full-colour 50px logos
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    const mainPaddingTop = await page
+      .locator('#main-content')
+      .evaluate((el) => getComputedStyle(el).paddingTop);
+    expect(mainPaddingTop).toBe('0px');
+
+    const headerBottom = await page
+      .locator('.ne-header')
+      .evaluate((el) => el.getBoundingClientRect().bottom);
+    const mainTop = await page
+      .locator('#main-content')
+      .evaluate((el) => el.getBoundingClientRect().top);
+    expect(Math.abs(mainTop - headerBottom)).toBeLessThanOrEqual(1);
+
+    const logoMetrics = await page
+      .locator('.ne-clients-dark .brands-list:not(.brands-list--dupe) .brand-logo')
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const img = el as HTMLImageElement;
+          const cs = getComputedStyle(img);
+          const rect = img.getBoundingClientRect();
+          return {
+            alt: img.alt,
+            filter: cs.filter,
+            opacity: cs.opacity,
+            height: cs.height,
+            naturalWidth: img.naturalWidth,
+            naturalHeight: img.naturalHeight,
+            renderedWidth: rect.width,
+            renderedHeight: rect.height,
+          };
+        })
+      );
+    expect(logoMetrics.length).toBeGreaterThanOrEqual(7);
+    for (const m of logoMetrics) {
+      expect(m.filter).toBe('none');
+      expect(m.opacity).toBe('1');
+      expect(m.height).toBe('50px');
+      expect(m.naturalWidth).toBeGreaterThan(0);
+      const naturalRatio = m.naturalWidth / m.naturalHeight;
+      const renderedRatio = m.renderedWidth / m.renderedHeight;
+      expect(Math.abs(naturalRatio - renderedRatio)).toBeLessThan(0.05);
+    }
+
+    // 2. Mobile: 64px header, 40px logos, brand-sub ellipsis at 360px, zero overflow
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/');
+    const brandSubStyle = await page
+      .locator('.ne-header__brand-sub')
+      .evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          whiteSpace: cs.whiteSpace,
+          overflow: cs.overflow,
+          textOverflow: cs.textOverflow,
+        };
+      });
+    expect(brandSubStyle).toEqual({
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const mobileHeaderHeight = await page
+      .locator('.ne-header__inner')
+      .evaluate((el) => el.getBoundingClientRect().height);
+    expect(mobileHeaderHeight).toBe(64);
+
+    const mobileLogoHeight = await page
+      .locator('.ne-clients-dark .brand-logo')
+      .first()
+      .evaluate((el) => getComputedStyle(el).height);
+    expect(mobileLogoHeight).toBe('40px');
+
+    // 3. #amc dark navy card on /cctv-security
+    await page.goto('/cctv-security');
+    const amcBg = await page
+      .locator('#amc .ne-offer-featured.ds-dashed-frame--dark')
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(amcBg).toBe('rgb(5, 11, 20)');
+
+    // 4. Zero axe-core violations (any impact) on core audited routes
+    const auditRoutes = [
+      '/',
+      '/services',
+      '/cctv-security',
+      '/privacy',
+      '/terms',
+      '/blog/how-many-cctv-cameras-home-shop-silchar',
+      '/design',
+      '/contact',
+    ];
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const route of auditRoutes) {
+      await page.goto(route);
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations, `Axe violations on ${route}`).toEqual([]);
+    }
+  });
+});
+
+const ALL_AUDIT_ROUTES = [
+  '/',
+  '/services',
+  '/network-infrastructure',
+  '/cctv-security',
+  '/website-design',
+  '/mobile-app-development',
+  '/it-support',
+  '/solar-energy',
+  '/about',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/blog',
+  '/blog/how-many-cctv-cameras-home-shop-silchar',
+  '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+  '/blog/why-office-wifi-drops-vlan-access-points',
+  '/blog/what-to-check-before-signing-amc-barak-valley',
+  '/3d-lab',
+  '/search',
+  '/design',
+];
+
+test.describe('Full-site route audit (desktop & mobile)', () => {
+  for (const route of ALL_AUDIT_ROUTES) {
+    test(`Route ${route} passes desktop+mobile axe, overflow, header gap, and placeholder checks`, async ({
+      page,
+    }) => {
+      // Desktop 1280px
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(route);
+      const bodyText = await page.locator('body').innerText();
+      expect(bodyText, `Placeholder text on ${route}`).not.toContain('[PLACEHOLDER');
+
+      const mainPaddingTop = await page
+        .locator('#main-content')
+        .evaluate((el) => getComputedStyle(el).paddingTop);
+      expect(mainPaddingTop, `Non-zero #main-content padding-top on ${route}`).toBe('0px');
+
+      const desktopOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(desktopOverflow, `Desktop overflow on ${route}`).toBe(false);
+
+      const desktopAxe = await new AxeBuilder({ page }).analyze();
+      expect(desktopAxe.violations, `Desktop Axe violations on ${route}`).toEqual([]);
+
+      // Mobile 390px
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(route);
+      const mobileOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(mobileOverflow, `Mobile 390px overflow on ${route}`).toBe(false);
+
+      const mobileHeaderHeight = await page
+        .locator('.ne-header__inner')
+        .evaluate((el) => el.getBoundingClientRect().height);
+      expect(mobileHeaderHeight, `Mobile header height on ${route}`).toBe(64);
+
+      const mobileAxe = await new AxeBuilder({ page }).analyze();
+      expect(mobileAxe.violations, `Mobile Axe violations on ${route}`).toEqual([]);
+    });
+  }
 });

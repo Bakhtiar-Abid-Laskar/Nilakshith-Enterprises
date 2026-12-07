@@ -1,31 +1,31 @@
 :root {
-  /* Premium Navy Primary Palette */
-  --navy-950: #0B1628;
-  --navy-900: #17365C;
-  --navy-800: #244B70;
-  --steel-600: #315D85;
-  --dusty-400: #8CAAC5;
+  /* Blue-to-Black Architectural Palette */
+  --navy-950: #050B14;
+  --navy-900: #0D1E36;
+  --navy-800: #17365C;
+  --steel-600: #25568A;
+  --dusty-400: #8CBBE8;
 
-  /* Signature Stripe Sequence (top to bottom) */
-  --stripe-1: #8CAAC5;
-  --stripe-2: #315D85;
-  --stripe-3: #244B70;
-  --stripe-4: #17365C;
-  --stripe-5: #0B1628;
+  /* Signature Stripe Sequence (top to bottom: Light Blue -> Blue -> Deep Navy -> Near-Black) */
+  --stripe-1: #A5C8ED;
+  --stripe-2: #5B93CC;
+  --stripe-3: #25568A;
+  --stripe-4: #0F2747;
+  --stripe-5: #03070D;
 
   /* Backgrounds & Surfaces */
   --bg-page: #F8FAFC;
-  --bg-secondary: #DCE8F2;
+  --bg-secondary: #E4EDF7;
   --surface-white: #FFFFFF;
-  --bg-dark: #020617;
+  --bg-dark: #03070D;
 
   /* Supporting & Borders */
   --slate-500: #64748B;
-  --text-primary: #020617;
+  --text-primary: #050B14;
   --text-secondary: #475569;
   --text-muted: #94A3B8;
-  --border-grey: #D7E0EA;
-  --border-light: #E5EAF0;
+  --border-grey: #D5E0EC;
+  --border-light: #E4EDF7;
 
   /* Semantic Aliases */
   --ink-950: var(--navy-950);
@@ -52,7 +52,7 @@
   --hairline: var(--border-light);
   --hairline-strong: var(--border-grey);
   --hairline-inverse: rgba(248, 250, 252, 0.16);
-  --dashed-border: #94A3B8;
+  --dashed-border: #849EB8;
 
   /* Editorial Typography */
   --font-display: var(--font-dm-serif), Georgia, serif;
@@ -98,9 +98,9 @@
   --r-pill: 9999px;
 
   /* Minimal Architectural Shadows */
-  --elev-1: 0 1px 2px rgba(11, 22, 40, 0.04), 0 4px 12px rgba(11, 22, 40, 0.03);
-  --elev-2: 0 2px 6px rgba(11, 22, 40, 0.05), 0 12px 24px rgba(11, 22, 40, 0.05);
-  --elev-3: 0 4px 12px rgba(11, 22, 40, 0.07), 0 20px 36px rgba(11, 22, 40, 0.08);
+  --elev-1: 0 1px 2px rgba(5, 11, 20, 0.04), 0 4px 12px rgba(5, 11, 20, 0.03);
+  --elev-2: 0 2px 6px rgba(5, 11, 20, 0.05), 0 12px 24px rgba(5, 11, 20, 0.05);
+  --elev-3: 0 4px 12px rgba(5, 11, 20, 0.07), 0 20px 36px rgba(5, 11, 20, 0.08);
   --shadow-sm: var(--elev-1);
   --shadow-md: var(--elev-2);
   --shadow-lg: var(--elev-3);

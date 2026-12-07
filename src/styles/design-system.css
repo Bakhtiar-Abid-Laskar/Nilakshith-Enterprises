@@ -159,18 +159,18 @@
   pointer-events: none;
 }
 
-/* Signature 5-Band Navy Stripe Motif (#8CAAC5 -> #315D85 -> #244B70 -> #17365C -> #0B1628) */
+/* Signature 5-Band Stripe Motif (Blue -> Deep Navy -> Near-Black) */
 .navy-stripe-band {
   display: grid;
-  grid-template-rows: 4px 4px 5px 6px 8px;
+  grid-template-rows: 8px 10px 12px 15px 20px;
   width: 100%;
 }
 
-.navy-stripe-band > span:nth-child(1) { background-color: #8CAAC5; }
-.navy-stripe-band > span:nth-child(2) { background-color: #315D85; }
-.navy-stripe-band > span:nth-child(3) { background-color: #244B70; }
-.navy-stripe-band > span:nth-child(4) { background-color: #17365C; }
-.navy-stripe-band > span:nth-child(5) { background-color: #0B1628; }
+.navy-stripe-band > span:nth-child(1) { background-color: var(--stripe-1); }
+.navy-stripe-band > span:nth-child(2) { background-color: var(--stripe-2); }
+.navy-stripe-band > span:nth-child(3) { background-color: var(--stripe-3); }
+.navy-stripe-band > span:nth-child(4) { background-color: var(--stripe-4); }
+.navy-stripe-band > span:nth-child(5) { background-color: var(--stripe-5); }
 
 .spec-frame::before {
   top: -1px;
@@ -542,14 +542,14 @@
 
 .ds-dashed-frame--dark {
   background-color: var(--navy-950);
-  border-color: rgba(140, 170, 197, 0.35);
+  border-color: rgba(110, 161, 212, 0.35);
   color: var(--bg-page);
 }
 
 .ds-surface-ink .ds-dashed-frame,
 .ds-dashed-frame--dark .ds-dashed-frame--dark {
-  background-color: rgba(23, 54, 92, 0.24);
-  border-color: rgba(140, 170, 197, 0.35);
+  background-color: rgba(23, 54, 92, 0.28);
+  border-color: rgba(110, 161, 212, 0.35);
   color: var(--bg-page);
 }
 
@@ -654,11 +654,11 @@
   display: block;
 }
 
-.ds-stripe-horizon__bar--1 { height: 5px; background-color: var(--stripe-1); }
-.ds-stripe-horizon__bar--2 { height: 6px; background-color: var(--stripe-2); }
-.ds-stripe-horizon__bar--3 { height: 7px; background-color: var(--stripe-3); }
-.ds-stripe-horizon__bar--4 { height: 8px; background-color: var(--stripe-4); }
-.ds-stripe-horizon__bar--5 { height: 10px; background-color: var(--stripe-5); }
+.ds-stripe-horizon__bar--1 { height: 10px; background-color: var(--stripe-1); }
+.ds-stripe-horizon__bar--2 { height: 12px; background-color: var(--stripe-2); }
+.ds-stripe-horizon__bar--3 { height: 14px; background-color: var(--stripe-3); }
+.ds-stripe-horizon__bar--4 { height: 18px; background-color: var(--stripe-4); }
+.ds-stripe-horizon__bar--5 { height: 22px; background-color: var(--stripe-5); }
 
 /* Tiny Stripe-Edge Margin Notches */
 .ds-stripe-notches {

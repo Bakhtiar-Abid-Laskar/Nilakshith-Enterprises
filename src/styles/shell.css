@@ -12,15 +12,15 @@
   background: rgba(248, 250, 252, 0.78);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(11, 22, 40, 0.06);
+  border-bottom: 1px solid rgba(5, 11, 20, 0.08);
   transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out),
     box-shadow 180ms var(--ease-out);
 }
 
 .ne-header.is-scrolled {
   background: rgba(248, 250, 252, 0.88);
-  border-bottom-color: rgba(11, 22, 40, 0.12);
-  box-shadow: 0 1px 12px rgba(11, 22, 40, 0.06);
+  border-bottom-color: rgba(5, 11, 20, 0.14);
+  box-shadow: 0 1px 12px rgba(5, 11, 20, 0.06);
 }
 
 .ne-header__inner {
@@ -32,6 +32,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .ne-header__inner {
+    height: 64px;
+  }
 }
 
 .ne-header__logo {
@@ -91,6 +97,9 @@
   .ne-header__brand-sub {
     font-size: 0.6875rem;
     letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .ne-header__actions {
@@ -389,7 +398,7 @@
   width: 36px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(11, 22, 40, 0.2);
+  background: rgba(5, 11, 20, 0.22);
   margin: 0 auto 2px;
   flex-shrink: 0;
 }
@@ -768,10 +777,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background: rgba(11, 22, 40, 0.88);
+  background: rgba(5, 11, 20, 0.92);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(140, 170, 197, 0.22);
+  border-top: 1px solid rgba(110, 161, 212, 0.28);
   box-shadow: 0 -4px 16px rgba(2, 6, 23, 0.25);
   transform: translateY(0);
   opacity: 1;
@@ -792,7 +801,7 @@
 
 @media (max-width: 767px) {
   body {
-    padding-bottom: 68px;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
 
@@ -817,7 +826,7 @@
 .ne-sticky-mobile__btn--call {
   background: rgba(255, 255, 255, 0.1);
   color: var(--surface-white);
-  border: 1px solid rgba(140, 170, 197, 0.35);
+  border: 1px solid rgba(110, 161, 212, 0.35);
 }
 
 .ne-sticky-mobile__btn--wa {

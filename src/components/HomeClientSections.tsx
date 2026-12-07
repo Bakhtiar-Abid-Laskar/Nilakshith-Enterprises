@@ -71,15 +71,15 @@ export function SignalProcessPath() {
           y1="16"
           x2="834"
           y2="16"
-          stroke="#315D85"
+          stroke="#25568A"
           strokeWidth="2.5"
           strokeDasharray={dashLen}
           strokeDashoffset={dashOffset}
           style={{ transition: 'stroke-dashoffset 120ms linear' }}
         />
-        <circle cx="166" cy="16" r="6" fill="#0B1628" stroke="#FFFFFF" strokeWidth="2" />
-        <circle cx="500" cy="16" r="6" fill="#315D85" stroke="#FFFFFF" strokeWidth="2" />
-        <circle cx="834" cy="16" r="6" fill="#8CAAC5" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="166" cy="16" r="6" fill="#050B14" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="500" cy="16" r="6" fill="#17365C" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="834" cy="16" r="6" fill="#5A90C8" stroke="#FFFFFF" strokeWidth="2" />
       </svg>
 
       <div className="ne-process-grid">

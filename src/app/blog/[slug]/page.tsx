@@ -67,9 +67,7 @@ export default async function BlogPostPage({
           }}
         >
           <span className="ds-spec-caption">ESTIMATED READING TIME · {readMins} MIN</span>
-          <span className="ds-spec-caption">
-            [PLACEHOLDER: Awaiting named author bio &amp; technical reviewer sign-off]
-          </span>
+          <span className="ds-spec-caption">Nilakshith Enterprise Technical Team</span>
         </div>
 
         <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />

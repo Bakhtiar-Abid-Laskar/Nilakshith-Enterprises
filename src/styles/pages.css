@@ -149,6 +149,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 768px) {
+  .ne-reading-progress {
+    top: 64px;
+  }
+}
+
 .ne-reading-progress__fill {
   height: 100%;
   background: linear-gradient(90deg, var(--navy-950), var(--steel-600), var(--dusty-400));
@@ -217,6 +223,14 @@
 
 .ne-legal-toc__list a:hover {
   color: var(--blue-600);
+}
+
+.ne-blog-shell p a,
+.ne-blog-shell li a,
+.ne-legal-layout section p a,
+.ne-legal-layout section li a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Enquiry form conditional & success entry bridges */

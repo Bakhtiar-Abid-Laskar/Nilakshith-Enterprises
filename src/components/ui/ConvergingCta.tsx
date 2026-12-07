@@ -1,5 +1,4 @@
 import { SITE } from '@/content/site';
-import { ServiceKeycapIcon, type ServiceIllustrationKey } from '../illustrations/IsometricIllustrations';
 import { Button } from './Button';
 import { Eyebrow } from './Eyebrow';
 
@@ -10,18 +9,9 @@ interface ConvergingCtaProps {
   ctaLabel?: string;
 }
 
-const ORBIT_NODES: ReadonlyArray<{ key: ServiceIllustrationKey; label: string }> = [
-  { key: 'network-infrastructure', label: 'Network' },
-  { key: 'cctv-security', label: 'CCTV' },
-  { key: 'website-design', label: 'Web' },
-  { key: 'mobile-app-development', label: 'Apps' },
-  { key: 'it-support', label: 'IT AMC' },
-  { key: 'solar-energy', label: 'Solar' },
-];
-
 export function ConvergingCta({
-  title = 'One Local Team for Every System',
-  subtitle = 'Book a free site survey or consultation in Silchar.',
+  title = 'Ready to Start Your Project?',
+  subtitle = 'Request a free consultation or site survey from our Rangirkhari, Silchar team.',
   ctaHref = '/contact',
   ctaLabel = 'Get a Free Quote',
 }: ConvergingCtaProps) {
@@ -51,29 +41,15 @@ export function ConvergingCta({
           </h2>
           <p className="ds-body ne-converging-cta__sub">{subtitle}</p>
 
-          {/* Orbiting Service Nodes on Dashed Circle */}
-          <div className="ne-orbit-stage" aria-hidden="true">
-            <div className="ne-orbit-ring ne-orbit-ring--outer" />
-            <div className="ne-orbit-ring ne-orbit-ring--inner" />
-
-            {/* Top Silchar Map Pin Node */}
-            <div className="ne-orbit-pin">
-              <span className="ne-orbit-pin__dot" />
-              <span className="ne-orbit-pin__label">Silchar · 788005</span>
-            </div>
-
-            {/* 6 Service Keycap Nodes */}
-            <div className="ne-orbit-nodes">
-              {ORBIT_NODES.map((node, idx) => (
-                <div key={node.key} className={`ne-orbit-node ne-orbit-node--${idx + 1}`}>
-                  <ServiceKeycapIcon kind={node.key} size={36} />
-                  <span className="ne-orbit-node__label">{node.label}</span>
-                </div>
-              ))}
-            </div>
+          <div
+            className="ne-orbit-pin"
+            style={{ position: 'static', transform: 'none', margin: '18px auto 0' }}
+          >
+            <span className="ne-orbit-pin__dot" aria-hidden="true" />
+            <span className="ne-orbit-pin__label">Silchar · 788005</span>
           </div>
 
-          <div className="ne-converging-cta__actions">
+          <div className="ne-converging-cta__actions" style={{ marginTop: '22px' }}>
             <Button href={ctaHref} variant="primary" compact>
               {ctaLabel}
             </Button>

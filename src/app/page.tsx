@@ -84,51 +84,40 @@ const HOME_FAQS = [
 ] as const;
 
 const PROTECTED_BRANDS = [
-  { src: '/brands/airtel_160.webp', alt: 'Airtel' },
-  { src: '/brands/bharat-benz_160.webp', alt: 'Bharat Benz' },
-  { src: '/brands/honda_160.webp', alt: 'Honda' },
-  { src: '/brands/tata-motors_160.webp', alt: 'Tata Motors' },
-  { src: '/brands/tvs_160.webp', alt: 'TVS' },
-  { src: '/brands/uco-bank-1_160.webp', alt: 'UCO Bank' },
-  { src: '/brands/zudio_160.webp', alt: 'Zudio' },
+  { src: '/brands/airtel.webp', alt: 'Airtel', width: 1237, height: 1234 },
+  { src: '/brands/bharat benz.webp', alt: 'Bharat Benz', width: 679, height: 452 },
+  { src: '/brands/honda.webp', alt: 'Honda', width: 225, height: 225 },
+  { src: '/brands/tata motors.webp', alt: 'Tata Motors', width: 554, height: 554 },
+  { src: '/brands/tvs.webp', alt: 'TVS', width: 225, height: 225 },
+  { src: '/brands/uco bank (1).webp', alt: 'UCO Bank', width: 325, height: 325 },
+  { src: '/brands/zudio.webp', alt: 'Zudio', width: 225, height: 225 },
 ] as const;
 
 const WHY_BENTO = [
   {
     index: '01',
     title: 'Local Rangirkhari Team',
-    body: 'Based on Kathal Road, Silchar — our own engineers handle site surveys, cabling, and maintenance directly.',
+    body: 'Based on Kathal Road, Silchar — our own engineers handle surveys, installations, and repairs directly.',
     icon: 'local' as const,
-    span: 'ne-why-card--span4',
     hasStripeGraphic: true,
   },
   {
     index: '02',
-    title: '10+ Years Experience',
-    body: 'Over a decade installing networks, CCTV, and technical systems across Cachar and Barak Valley.',
+    title: '10+ Years & Same-Day Response',
+    body: 'Over a decade across Barak Valley with prompt on-site support Mon–Sat, 9 AM – 7 PM IST.',
     icon: 'clock' as const,
-    span: 'ne-why-card--span2',
   },
   {
     index: '03',
-    title: 'Same-Day Response',
-    body: 'Prompt on-site troubleshooting Mon–Sat, 9 AM – 7 PM IST across Silchar.',
-    icon: 'network-infrastructure' as const,
-    span: 'ne-why-card--span2',
+    title: '99.5% Uptime SLA & AMC',
+    body: 'Scheduled preventive visits and priority fault resolution under CCTV and IT AMC plans.',
+    icon: 'sla' as const,
   },
   {
     index: '04',
-    title: '99.5% Uptime SLA & AMC',
-    body: 'Scheduled preventive visits and priority fault resolution for CCTV and office IT.',
-    icon: 'sla' as const,
-    span: 'ne-why-card--span2',
-  },
-  {
-    index: '05',
     title: '500+ Active Customers',
-    body: 'Trusted by homes, retail showrooms, schools, clinics, and offices across Assam.',
+    body: 'Serving homes, showrooms, schools, clinics, and commercial offices across Cachar and Assam.',
     icon: 'shield' as const,
-    span: 'ne-why-card--span2',
   },
 ] as const;
 
@@ -244,8 +233,8 @@ export default function HomePage() {
                             src={b.src}
                             alt={b.alt}
                             className="brand-logo"
-                            width={160}
-                            height={160}
+                            width={b.width}
+                            height={b.height}
                             loading="eager"
                           />
                         </li>
@@ -258,8 +247,8 @@ export default function HomePage() {
                             src={b.src}
                             alt={b.alt}
                             className="brand-logo"
-                            width={160}
-                            height={160}
+                            width={b.width}
+                            height={b.height}
                             loading="eager"
                           />
                         </li>
@@ -308,8 +297,8 @@ export default function HomePage() {
                 One local team, end to end.
               </h2>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                Instead of managing separate contractors for cabling, cameras, web, IT, and solar,
-                our Rangirkhari team handles design, installation, and AMC support together.
+                One local Rangirkhari team handles planning, clean installation, and long-term AMC
+                support directly—no fragmented subcontractors.
               </p>
               <div style={{ marginTop: '20px' }}>
                 <Button href="/about" variant="secondary" compact>
@@ -452,7 +441,7 @@ export default function HomePage() {
               <DashedFrame
                 key={card.index}
                 as="article"
-                className={`ne-why-card ${card.span}`}
+                className="ne-why-card"
               >
                 <div className="ne-why-card__top">
                   <div>

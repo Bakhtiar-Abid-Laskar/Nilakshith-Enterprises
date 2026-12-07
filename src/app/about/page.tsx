@@ -24,38 +24,29 @@ export const metadata: Metadata = {
 };
 
 const CAPABILITIES = [
-  'LAN/WAN & Enterprise Network Architecture',
-  'Fiber Optic Splicing & Structured Cabling',
-  'VLAN, Firewall & Wireless Access Points',
-  'IP/HD CCTV Surveillance & Access Control',
-  'Responsive Websites & Mobile Applications',
-  'IT AMC & Rooftop Solar Systems',
+  'Network & Infrastructure (LAN/WAN, Fiber & Wi-Fi)',
+  'Security & Surveillance (IP/HD CCTV & Access Control)',
+  'Web & Mobile App Engineering',
+  'IT Support & Annual Maintenance Contracts (AMC)',
+  'On-Grid, Off-Grid & Hybrid Solar Energy',
 ] as const;
 
 const WHY_ITEMS = [
   {
     title: '10+ Years in Assam',
-    desc: 'Hands-on deployment across Barak Valley homes, schools, clinics, and commercial offices.',
+    desc: 'Field-proven deployments across Barak Valley homes, schools, clinics, and commercial offices.',
   },
   {
-    title: 'Same-Day Support',
-    desc: 'Prompt local response during business hours (Mon–Sat, 9 AM – 7 PM IST).',
+    title: 'Same-Day Local Response',
+    desc: 'Direct engineer dispatch from Rangirkhari, Silchar (Mon–Sat, 9 AM – 7 PM IST).',
   },
   {
-    title: 'Certified Hardware',
-    desc: 'Clean, warranty-backed installations built to spec using proven enterprise brands.',
-  },
-  {
-    title: 'Local Rangirkhari Team',
-    desc: 'On-site engineers based in Silchar — never an outsourced remote call centre.',
+    title: 'Certified & Clean Execution',
+    desc: 'Warranty-backed hardware and documented cabling installed to specification.',
   },
   {
     title: '500+ Active Customers',
-    desc: 'Trusted daily by residential, retail, educational, and institutional clients.',
-  },
-  {
-    title: 'All 6 Disciplines Combined',
-    desc: 'Networking, CCTV, web, apps, IT AMC, and solar coordinated by one team.',
+    desc: 'Accountable post-installation support relied upon daily across Cachar and Assam.',
   },
 ] as const;
 
@@ -207,14 +198,20 @@ export default function AboutPage() {
                 About Nilakshith Enterprise
               </h2>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                Backed by 10+ years of field experience, Nilakshith Enterprise builds and maintains
-                dependable IT, surveillance, digital, and solar systems for homes, schools, clinics,
-                and offices across Silchar and Barak Valley.
+                Founded in Silchar with over a decade of field engineering behind it, Nilakshith
+                Enterprise builds and maintains reliable technical systems with direct local AMC
+                accountability across Barak Valley.
               </p>
 
               <ul
-                className="ne-grid-2"
-                style={{ listStyle: 'none', padding: 0, margin: '18px 0', gap: '10px 18px' }}
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '18px 0',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                }}
               >
                 {CAPABILITIES.map((cap, idx) => (
                   <li
@@ -235,11 +232,7 @@ export default function AboutPage() {
                 ))}
               </ul>
 
-              <p className="ds-body">
-                Every minute of downtime impacts operations—so our Rangirkhari engineers prioritize
-                clean installations, fast troubleshooting, and long-term AMC accountability.
-              </p>
-              <p className="ds-body" style={{ marginTop: '10px', fontWeight: 700, color: 'var(--ink-950)' }}>
+              <p className="ds-body" style={{ marginTop: '8px', fontWeight: 700, color: 'var(--ink-950)' }}>
                 Strong Network. Strong Support. Strong Relationships.
               </p>
             </div>
@@ -257,10 +250,10 @@ export default function AboutPage() {
             Local accountability, rapid response, and proven field reliability.
           </p>
 
-          <div className="ne-grid-3">
+          <div className="ne-grid-2">
             {WHY_ITEMS.map((item, idx) => (
               <article key={item.title} className="ds-card-spec spec-frame">
-                <span className="ds-spec-caption">0{idx + 1} / 06</span>
+                <span className="ds-spec-caption">0{idx + 1} / 04</span>
                 <h3 className="ds-h3" style={{ marginTop: '6px' }}>
                   {item.title}
                 </h3>

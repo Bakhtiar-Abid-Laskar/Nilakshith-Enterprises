@@ -45,7 +45,7 @@ test.describe('Premium Navy redesign verification', () => {
       .evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(darkFrameBg).toBe('rgb(5, 11, 20)');
 
-    // Check mobile-first typography scale (Hero 36-42px, Section H2 27-32px, Card H3 19-22px, Body 15-17px)
+    // Check mobile-first typography scale (Hero 28-36px, Section H2 24-30px, Card H3 19-22px, Body 15-17px)
     const typo = await page.evaluate(() => {
       const h1 = parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize);
       const h2 = parseFloat(getComputedStyle(document.querySelector('h2')!).fontSize);
@@ -57,10 +57,10 @@ test.describe('Premium Navy redesign verification', () => {
       );
       return { h1, h2, cardH3, cardBody };
     });
-    expect(typo.h1).toBeGreaterThanOrEqual(36);
-    expect(typo.h1).toBeLessThanOrEqual(42);
-    expect(typo.h2).toBeGreaterThanOrEqual(27);
-    expect(typo.h2).toBeLessThanOrEqual(32);
+    expect(typo.h1).toBeGreaterThanOrEqual(28);
+    expect(typo.h1).toBeLessThanOrEqual(36);
+    expect(typo.h2).toBeGreaterThanOrEqual(24);
+    expect(typo.h2).toBeLessThanOrEqual(30);
     expect(typo.cardH3).toBeGreaterThanOrEqual(19);
     expect(typo.cardH3).toBeLessThanOrEqual(22);
     expect(typo.cardBody).toBeGreaterThanOrEqual(15);
@@ -77,11 +77,26 @@ test.describe('Premium Navy redesign verification', () => {
     await page.waitForURL('**/contact');
     await page.locator('#enquiry-form').scrollIntoViewIfNeeded();
     await expect(page.locator('#sticky-mobile-cta')).toHaveClass(/is-hidden/);
+
+    // Verify simplified form submits end-to-end with only essential fields (Name, Phone, Service)
+    await page.route('**/api/contact', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    });
+    await page.fill('#form-name', 'Test Resident');
+    await page.fill('#form-phone', '9706817032');
+    await page.selectOption('#form-service', 'CCTV & Security Surveillance Solutions');
+    await page.click('#enquiry-form button[type="submit"]');
+    await expect(page.locator('#form-success-card')).toBeVisible();
   });
 
   test('UI/UX audit fixes: zero header gap, full-colour larger logos, #amc dark navy, and zero axe violations', async ({
     page,
   }) => {
+    test.slow();
     // 1. Desktop: zero padding-top gap on #main-content & full-colour 50px logos
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');

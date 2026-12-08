@@ -30,9 +30,11 @@ export const SITE = {
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.8414559835714!2d92.78212787482476!3d24.802500577967827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x374e4a357ee63d7f%3A0x604c75bb388c383a!2sNILAKSHITH%20ENTERPRISE!5e0!3m2!1sen!2sin!4v1710778000000!5m2!1sen!2sin',
   },
   hours: {
-    display: 'Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed',
+    display: 'Office hours: Mon–Sat 9 AM–7 PM · Sun: Closed',
+    officeDisplay: 'Office hours: Mon–Sat 9 AM–7 PM',
+    emergencyDisplay: 'Emergency support: 24/7',
     opens: '09:00',
     closes: '19:00',
   },
-  serviceArea: 'Silchar (Barak Valley, Assam)',
+  serviceArea: 'Based in Silchar, expanding across Barak Valley',
 } as const;

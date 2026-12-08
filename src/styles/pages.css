@@ -234,3 +234,71 @@
     transform: scale(0.97) translateY(6px);
   }
 }
+
+/* ---------- /projects Filter Bar & Empty State ---------- */
+.ne-projects-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ne-projects-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--blue-200);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.ne-projects-filter-btn:hover {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+}
+
+.ne-projects-filter-btn.is-active {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--surface-white);
+}
+
+.ne-projects-filter-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.ne-projects-count {
+  margin: 16px 0 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.ne-projects-empty {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.ne-projects-empty__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 480px) {
+  .ne-projects-empty__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}

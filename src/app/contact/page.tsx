@@ -124,7 +124,7 @@ export default function ContactPage() {
                 Contact Information
               </h3>
               <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
-                Available Mon–Sat, 9 AM – 7 PM IST.
+                Same-day local response during office hours.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '18px' }}>
@@ -178,9 +178,15 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <span className="ds-spec-caption">BUSINESS HOURS (IST)</span>
+                  <span className="ds-spec-caption">OFFICE &amp; EMERGENCY HOURS (IST)</span>
                   <div style={{ fontSize: '0.9rem', color: 'var(--ink-700)' }}>
-                    Mon – Sat: 9:00 AM – 7:00 PM · Sun: Closed
+                    {SITE.hours.display}
+                  </div>
+                  <div style={{ fontSize: '0.9rem', color: 'var(--ink-950)', fontWeight: 600, marginTop: '4px' }}>
+                    {SITE.hours.emergencyDisplay}{' '}
+                    <a href={`tel:${SITE.phone}`} style={{ color: 'var(--blue-600)' }}>
+                      ({SITE.phoneDisplay})
+                    </a>
                   </div>
                   <BusinessHoursBadge />
                 </div>
@@ -220,7 +226,7 @@ export default function ContactPage() {
               >
                 <span className="ds-spec-caption">SERVICE AREAS</span>
                 <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--ink-700)' }}>
-                  Silchar · Cachar (Barak Valley, Assam)
+                  {SITE.serviceArea}
                 </p>
               </div>
             </aside>

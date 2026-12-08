@@ -87,34 +87,34 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono-spec);
 
-  /* Type Scale (Serif strictly H1/H2, Inter UI/body 16px, Mono card indices only) */
-  --text-h1: clamp(2rem, 1.5rem + 2.4vw, 4rem);
-  --text-h2: clamp(1.5625rem, 1.25rem + 1.4vw, 2.75rem);
-  --text-h3: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-  --text-body: 1rem;
-  --text-caption: 0.75rem;
-  --text-eyebrow: 0.75rem;
+  /* ===== Mobile-First Fluid Type Scale (clamp) ===== */
+  /* Main (h1) heading: 32-38px on mobile */
+  --text-h1: clamp(2rem, 1.75rem + 1.2vw, 2.375rem);
+  /* Section headings: 25-30px */
+  --text-h2: clamp(1.5625rem, 1.4rem + 0.8vw, 1.875rem);
+  /* Card headings: 18-20px */
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  /* Body text: 15-17px, comfortable line length and line height */
+  --text-body: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  /* Small labels: 12-13px */
+  --text-caption: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-eyebrow: var(--text-caption);
 
-  /* Space & Layout (4px base) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 88px;
-  --space-10: 112px;
-
-  --gutter: clamp(16px, 4vw, 40px);
+  /* ===== Mobile-First Fluid Spacing ===== */
+  /* Page side padding: 20-24px */
+  --gutter: clamp(20px, 4vw, 24px);
   --container-max-w: 1320px;
   --container-max: 1320px;
   --container-pad: var(--gutter);
-  --section-pad: clamp(36px, 5.5vw, 88px);
+  /* Section vertical spacing: 48-64px */
+  --section-pad: clamp(48px, 7vw, 64px);
   --page-top-space: 12px;
   --header-h-desktop: var(--header-h);
-  --header-h-mobile: 64px;
+  --header-h-mobile: 56px;
+
+  /* Card padding: 18-20px */
+  --card-pad: clamp(18px, 2vw, 20px);
+  --card-gap: clamp(12px, 1.5vw, 16px);
 
   /* Radii (controlled architectural geometry) */
   --r-xs: 4px;
@@ -123,6 +123,10 @@
   --r-lg: var(--radius-card);
   --r-xl: 24px;
   --r-pill: 9999px;
+
+  /* Buttons: 48-52px height, full-width where appropriate */
+  --btn-height: clamp(48px, 5vw, 52px);
+  --btn-height-compact: var(--btn-height);
 
   /* Minimal Architectural Shadows */
   --elev-1: var(--shadow-card);
@@ -140,6 +144,10 @@
   --dur-base: 260ms;
   --dur-slow: 420ms;
   --dur-signal: 800ms;
+
+  /* Safe area insets for sticky bottom bar */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mobile-bar-height: 64px;
 }
 
 @media (min-width: 640px) {

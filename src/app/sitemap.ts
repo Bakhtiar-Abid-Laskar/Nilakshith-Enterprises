@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/content/blog';
+import { hasProjects } from '@/content/projects';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
@@ -18,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
+    ...(hasProjects()
+      ? [{ path: '/projects', changeFrequency: 'weekly' as const, priority: 0.85 }]
+      : []),
     { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/blog', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },

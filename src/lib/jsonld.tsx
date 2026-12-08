@@ -14,8 +14,9 @@ export function buildLocalBusinessNode() {
     '@type': 'LocalBusiness',
     '@id': `${SITE.url}/#business`,
     name: SITE.name,
+    foundingDate: SITE.foundingYear,
     description:
-      'Network infrastructure, CCTV & security surveillance, website & mobile app development, IT support & AMC, and solar energy solutions in Silchar and Barak Valley, Assam. Serving 500+ customers.',
+      'Founded in 2022, backed by 10+ years of field engineering experience. Network infrastructure, CCTV & security surveillance, website & mobile app development, IT support & AMC, and solar energy solutions in Silchar & Barak Valley. Serving 500+ customers.',
     url: SITE.url,
     telephone: SITE.phone,
     email: SITE.email,

@@ -57,8 +57,8 @@ export const SEARCH_INDEX: readonly SearchIndexItem[] = [
   {
     title: 'About Nilakshith Enterprise',
     url: '/about',
-    desc: 'Serving Silchar and Cachar with local engineers, 10+ years of experience, and 500+ active customers.',
-    keywords: 'about company silchar rangirkhari team cachar',
+    desc: 'Founded in 2022, backed by 10+ years of field engineering experience and 500+ customers in Silchar.',
+    keywords: 'about company silchar rangirkhari team barak valley 2022',
   },
   {
     title: 'Contact & Free Quote',

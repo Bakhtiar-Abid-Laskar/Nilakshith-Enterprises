@@ -13,6 +13,7 @@ import { FaqBinder } from '@/components/FaqBinder';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
+import { MobileContactBar } from '@/components/MobileContactBar';
 
 const dmSerifDisplay = DM_Serif_Display({
   subsets: ['latin'],
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <PageTransition>{children}</PageTransition>
           <Footer />
+          <MobileContactBar />
         </SmoothScrollProvider>
       </body>
     </html>

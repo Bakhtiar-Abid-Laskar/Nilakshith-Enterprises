@@ -39,20 +39,20 @@ const CAPABILITIES = [
 
 const WHY_ITEMS = [
   {
-    title: '10+ Years in Assam',
-    desc: 'Field-proven deployments across Barak Valley homes, schools, clinics, and commercial offices.',
+    title: 'Founded 2022 · 10+ Years Experience',
+    desc: 'Founded in 2022, backed by 10+ years of field engineering experience across homes, schools, clinics, and commercial offices.',
   },
   {
     title: 'Same-Day Local Response',
-    desc: 'Direct engineer dispatch from Rangirkhari, Silchar (Mon–Sat, 9 AM – 7 PM IST).',
+    desc: 'Direct engineer dispatch from Rangirkhari, Silchar during business hours (Mon–Sat, 9 AM – 7 PM IST).',
   },
   {
     title: 'Certified & Clean Execution',
     desc: 'Warranty-backed hardware and documented cabling installed to specification.',
   },
   {
-    title: '500+ Active Customers',
-    desc: 'Accountable post-installation support relied upon daily across Cachar and Assam.',
+    title: '500+ Customers',
+    desc: 'Accountable post-installation support relied upon across Silchar and Barak Valley.',
   },
 ] as const;
 
@@ -65,8 +65,9 @@ export default function AboutPage() {
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
           name: 'Nilakshith Enterprise',
+          foundingDate: '2022',
           description:
-            'Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.',
+            'Founded in 2022, backed by 10+ years of field engineering experience. Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Silchar and Barak Valley.',
           url: 'https://www.nilakshithenterprise.com',
           telephone: '+919706817032',
           email: 'info@nilakshithenterprise.com',
@@ -82,7 +83,6 @@ export default function AboutPage() {
           areaServed: [
             { '@type': 'AdministrativeArea', name: 'Silchar' },
             { '@type': 'AdministrativeArea', name: 'Barak Valley' },
-            { '@type': 'AdministrativeArea', name: 'Assam' },
           ],
           serviceType: [
             'Network Infrastructure & IT Solutions',
@@ -117,8 +117,9 @@ export default function AboutPage() {
             </Reveal>
             <Reveal variant="up" immediate delay={0.06}>
               <p className="ds-body" style={{ marginTop: '10px' }}>
-                Your single Silchar engineering partner for networking, CCTV, websites, IT support, and
-                solar energy.
+                Founded in 2022, backed by 10+ years of field engineering experience. Your local
+                Silchar engineering partner for networking, CCTV, websites, IT support, and solar
+                energy.
               </p>
             </Reveal>
           </div>
@@ -143,13 +144,13 @@ export default function AboutPage() {
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
                 <Counter target={500} suffix="+" />
               </div>
-              <div className="ds-spec-caption">Active Customers</div>
+              <div className="ds-spec-caption">Customers</div>
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
                 <Counter target={10} suffix="+" />
               </div>
-              <div className="ds-spec-caption">Years Experience</div>
+              <div className="ds-spec-caption">Years Field Experience</div>
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
@@ -159,9 +160,9 @@ export default function AboutPage() {
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
-                24/7
+                Same-Day
               </div>
-              <div className="ds-spec-caption">Support Response</div>
+              <div className="ds-spec-caption">Local Response</div>
             </div>
           </div>
         </div>
@@ -213,9 +214,9 @@ export default function AboutPage() {
                 About Nilakshith Enterprise
               </h2>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                Founded in Silchar with over a decade of field engineering behind it, Nilakshith
-                Enterprise builds and maintains reliable technical systems with direct local AMC
-                accountability across Barak Valley.
+                Founded in 2022, backed by 10+ years of field engineering experience. Based in
+                Silchar and expanding across Barak Valley, Nilakshith Enterprise builds and
+                maintains reliable technical systems with direct local AMC accountability.
               </p>
 
               <ul

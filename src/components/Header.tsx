@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { hasProjects } from '@/content/projects';
 import { SITE } from '@/content/site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -141,6 +142,7 @@ export function Header() {
   };
 
   const isServicesActive = SERVICE_LINKS.some((s) => isActive(s.href));
+  const showProjectsLink = hasProjects();
   const hubLink = SERVICE_LINKS[0];
   const gridServices = SERVICE_LINKS.slice(1);
 
@@ -168,16 +170,6 @@ export function Header() {
         </Link>
 
         <ul className="ne-nav" role="list">
-          <li className="ne-nav__item">
-            <Link
-              href="/"
-              className={`ne-nav__link${isActive('/') ? ' is-active' : ''}`}
-              aria-current={isActive('/') ? 'page' : undefined}
-            >
-              Home
-            </Link>
-          </li>
-
           <li
             ref={dropdownRef}
             className={`ne-nav__item ne-nav__item--dropdown${dropdownOpen ? ' is-open' : ''}`}
@@ -243,15 +235,17 @@ export function Header() {
             </div>
           </li>
 
-          <li className="ne-nav__item">
-            <Link
-              href="/blog"
-              className={`ne-nav__link${isActive('/blog') ? ' is-active' : ''}`}
-              aria-current={isActive('/blog') ? 'page' : undefined}
-            >
-              Blog
-            </Link>
-          </li>
+          {showProjectsLink && (
+            <li className="ne-nav__item">
+              <Link
+                href="/projects"
+                className={`ne-nav__link${isActive('/projects') ? ' is-active' : ''}`}
+                aria-current={isActive('/projects') ? 'page' : undefined}
+              >
+                Projects
+              </Link>
+            </li>
+          )}
 
           <li className="ne-nav__item">
             <Link
@@ -302,7 +296,7 @@ export function Header() {
             href="/contact"
             className="ds-btn ds-btn--primary ds-btn--compact ne-header__cta"
           >
-            Get a Free Quote
+            Get Quote
           </Link>
 
           <button
@@ -348,15 +342,6 @@ export function Header() {
           <ul className="ne-mobile-drawer__list" role="list">
             <li>
               <Link
-                href="/"
-                className={`ne-mobile-drawer__link${isActive('/') ? ' is-active' : ''}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span>Home</span>
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/services"
                 className={`ne-mobile-drawer__link${isServicesActive ? ' is-active' : ''}`}
                 onClick={() => setMenuOpen(false)}
@@ -382,15 +367,17 @@ export function Header() {
                 ))}
               </div>
             </li>
-            <li>
-              <Link
-                href="/blog"
-                className={`ne-mobile-drawer__link${isActive('/blog') ? ' is-active' : ''}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span>Blog</span>
-              </Link>
-            </li>
+            {showProjectsLink && (
+              <li>
+                <Link
+                  href="/projects"
+                  className={`ne-mobile-drawer__link${isActive('/projects') ? ' is-active' : ''}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>Projects</span>
+                </Link>
+              </li>
+            )}
             <li>
               <Link
                 href="/about"
@@ -412,6 +399,14 @@ export function Header() {
           </ul>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '12px' }}>
+            <Link
+              href="/contact"
+              className="ds-btn ds-btn--primary ds-btn--compact"
+              style={{ width: '100%' }}
+              onClick={() => setMenuOpen(false)}
+            >
+              Get Quote
+            </Link>
             <a
               href={SITE.whatsappDefaultUrl}
               target="_blank"

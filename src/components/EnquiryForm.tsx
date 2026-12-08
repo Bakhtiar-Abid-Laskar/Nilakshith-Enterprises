@@ -44,64 +44,32 @@ interface EnquiryFormProps {
 interface FieldErrors {
   name?: string;
   phone?: string;
-  email?: string;
   service?: string;
-  networkRequirements?: string;
+  email?: string;
   cctvCameras?: string;
-  websiteType?: string;
-  websiteRequirements?: string;
-  appPlatform?: string;
-  appRequirements?: string;
-  itSupportType?: string;
-  itSupportRequirements?: string;
-  solarType?: string;
-  solarPremises?: string;
-  address?: string;
   pincode?: string;
 }
 
 export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
   const formLoadedAtRef = useRef<number>(0);
-  const [service, setService] = useState(defaultService);
+
+  // Primary visible fields
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
+  const [service, setService] = useState(defaultService);
   const [message, setMessage] = useState('');
 
-  // Network Infrastructure
-  const [networkRequirements, setNetworkRequirements] = useState('');
-
-  // CCTV & Security
+  // Optional secondary fields (collapsed under "More details (optional)")
+  const [email, setEmail] = useState('');
+  const [timeSlot, setTimeSlot] = useState('');
+  const [referral, setReferral] = useState('');
   const [cctvCameras, setCctvCameras] = useState('');
-  const [cctvRequirements, setCctvRequirements] = useState('');
-
-  // Website Design & Development
-  const [websiteType, setWebsiteType] = useState('');
-  const [hasExistingDomain, setHasExistingDomain] = useState('No');
-  const [websiteRequirements, setWebsiteRequirements] = useState('');
-
-  // Mobile App Development
-  const [appPlatform, setAppPlatform] = useState('');
-  const [appType, setAppType] = useState('Business App');
-  const [appRequirements, setAppRequirements] = useState('');
-
-  // IT Support & Technical Services
-  const [itSupportType, setItSupportType] = useState('');
-  const [itSupportRequirements, setItSupportRequirements] = useState('');
-
-  // Solar Energy Solutions
-  const [solarType, setSolarType] = useState('');
-  const [solarPremises, setSolarPremises] = useState('');
-  const [solarMonthlyBill, setSolarMonthlyBill] = useState('');
-
-  // Address (on-site services only) & optional preferences
   const [address, setAddress] = useState('');
   const [area, setArea] = useState('');
   const [pincode, setPincode] = useState('');
   const [district, setDistrict] = useState('Cachar (Silchar)');
-  const [timeSlot, setTimeSlot] = useState('');
-  const [referral, setReferral] = useState('');
-  const [newCustomer, setNewCustomer] = useState('');
+
+  // Honeypot spam protection
   const [websiteUrl, setWebsiteUrl] = useState('');
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -138,11 +106,11 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
     if (!(digits.length === 10 && /^[6-9]/.test(digits))) {
       next.phone = 'Please enter a valid 10-digit Indian mobile number';
     }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please enter a valid email address';
-    }
     if (!service) {
       next.service = 'Please select a service';
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      next.email = 'Please enter a valid email address';
     }
     if (service === 'CCTV & Security Surveillance Solutions' && cctvCameras.trim()) {
       const camCount = Number(cctvCameras);
@@ -154,53 +122,6 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
       next.pincode = 'Please enter a valid 6-digit Pincode';
     }
     return next;
-  };
-
-  const buildServiceDetails = (): string => {
-    const note = message.trim() ? `Message: ${message.trim()}` : '';
-    if (service === 'Network Infrastructure & IT Solutions') {
-      return [networkRequirements.trim(), note].filter(Boolean).join(' | ');
-    }
-    if (service === 'Website Design & Development') {
-      return [
-        websiteType ? `Website Type: ${websiteType}` : '',
-        websiteType || websiteRequirements.trim() ? `Existing Domain: ${hasExistingDomain}` : '',
-        websiteRequirements.trim() ? `Requirements: ${websiteRequirements.trim()}` : '',
-        note,
-      ]
-        .filter(Boolean)
-        .join(' | ');
-    }
-    if (service === 'Mobile App Development') {
-      return [
-        appPlatform ? `Platform: ${appPlatform}` : '',
-        appPlatform || appRequirements.trim() ? `App Type: ${appType}` : '',
-        appRequirements.trim() ? `Requirements: ${appRequirements.trim()}` : '',
-        note,
-      ]
-        .filter(Boolean)
-        .join(' | ');
-    }
-    if (service === 'IT Support & Technical Services') {
-      return [
-        itSupportType ? `Support Type: ${itSupportType}` : '',
-        itSupportRequirements.trim() ? `Requirements: ${itSupportRequirements.trim()}` : '',
-        note,
-      ]
-        .filter(Boolean)
-        .join(' | ');
-    }
-    if (service === 'Solar Energy Solutions') {
-      return [
-        solarType ? `Solar System: ${solarType}` : '',
-        solarPremises ? `Premises: ${solarPremises}` : '',
-        solarMonthlyBill.trim() ? `Monthly Bill: ${solarMonthlyBill.trim()}` : '',
-        note,
-      ]
-        .filter(Boolean)
-        .join(' | ');
-    }
-    return note;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -222,30 +143,26 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
     setSubmitting(true);
     setServerError('');
 
-    const cctvNote = [cctvRequirements.trim(), message.trim() ? `Message: ${message.trim()}` : '']
-      .filter(Boolean)
-      .join(' | ');
-
+    const trimmedMessage = message.trim();
     const payload: Record<string, string | number> = {
       website_url: websiteUrl,
       _form_ts: formLoadedAtRef.current || Date.now() - 2000,
       [CONTACT_FORM_FIELDS.name]: name.trim(),
       [CONTACT_FORM_FIELDS.phone]: phone.trim(),
-      [CONTACT_FORM_FIELDS.email]: email.trim(),
       [CONTACT_FORM_FIELDS.service]: service,
+      [CONTACT_FORM_FIELDS.serviceDetails]: trimmedMessage,
       [CONTACT_FORM_FIELDS.cctvCameras]:
-        service === 'CCTV & Security Surveillance Solutions' ? cctvCameras : '',
+        service === 'CCTV & Security Surveillance Solutions' ? cctvCameras.trim() : '',
       [CONTACT_FORM_FIELDS.cctvRequirements]:
-        service === 'CCTV & Security Surveillance Solutions' ? cctvNote : '',
-      [CONTACT_FORM_FIELDS.serviceDetails]: buildServiceDetails(),
+        service === 'CCTV & Security Surveillance Solutions' ? trimmedMessage : '',
+      [CONTACT_FORM_FIELDS.email]: email.trim(),
       [CONTACT_FORM_FIELDS.address]: isOnsiteService ? address.trim() : '',
       [CONTACT_FORM_FIELDS.area]: isOnsiteService ? area.trim() : '',
       [CONTACT_FORM_FIELDS.pincode]: isOnsiteService ? pincode.trim() : '',
-      [CONTACT_FORM_FIELDS.district]: isOnsiteService ? district : 'Cachar (Silchar)',
+      [CONTACT_FORM_FIELDS.district]: isOnsiteService && district ? district : 'Cachar (Silchar)',
       [CONTACT_FORM_FIELDS.state]: 'Assam',
       [CONTACT_FORM_FIELDS.timeSlot]: timeSlot,
       [CONTACT_FORM_FIELDS.referral]: referral,
-      [CONTACT_FORM_FIELDS.newCustomer]: newCustomer,
     };
 
     try {
@@ -300,6 +217,8 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
   return (
     <form id="enquiry-form" className="enquiry-form" noValidate onSubmit={handleSubmit}>
+      <h3 className="ne-form-heading">Let&apos;s discuss your project</h3>
+
       <input
         type="text"
         name="website_url"
@@ -311,12 +230,12 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
       />
 
-      {/* Core Fields */}
+      {/* Primary Essential Fields */}
       <div className="form-section">
         <div className="form-row-two">
           <div className={`form-group${errors.name ? ' has-error' : ''}`}>
             <label htmlFor="form-name" className="form-label">
-              Full Name <span className="required">*</span>
+              Full name <span className="required">*</span>
             </label>
             <input
               type="text"
@@ -340,7 +259,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
           <div className={`form-group${errors.phone ? ' has-error' : ''}`}>
             <label htmlFor="form-phone" className="form-label">
-              Phone Number <span className="required">*</span>
+              Phone <span className="required">*</span>
             </label>
             <input
               type="tel"
@@ -366,7 +285,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
         <div className={`form-group${errors.service ? ' has-error' : ''}`}>
           <label htmlFor="form-service" className="form-label">
-            Required Service <span className="required">*</span>
+            Service needed <span className="required">*</span>
           </label>
           <select
             id="form-service"
@@ -394,440 +313,29 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
           )}
         </div>
 
-        {/* Conditional Service Fields (Optional quick context) */}
-        {service === 'Network Infrastructure & IT Solutions' && (
-          <div id="form-cond-networking" className="form-conditional-group">
-            <div className={`form-group${errors.networkRequirements ? ' has-error' : ''}`}>
-              <label htmlFor="form-networking-reqs" className="form-label">
-                Network Infrastructure Requirements <span className="optional">(Optional)</span>
-              </label>
-              <textarea
-                id="form-networking-reqs"
-                name={CONTACT_FORM_FIELDS.serviceDetails}
-                className="form-textarea"
-                placeholder="Describe LAN/WAN, Cat6 cabling, fiber splicing, server rack, or Wi-Fi needs..."
-                value={networkRequirements}
-                onChange={(e) => setNetworkRequirements(e.target.value)}
-                aria-invalid={Boolean(errors.networkRequirements)}
-                aria-describedby={errors.networkRequirements ? 'err-networking-reqs' : undefined}
-              />
-              {errors.networkRequirements && (
-                <span id="err-networking-reqs" className="form-error-msg" role="alert">
-                  {errors.networkRequirements}
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {service === 'CCTV & Security Surveillance Solutions' && (
-          <div id="form-cond-cctv" className="form-conditional-group">
-            <div className={`form-group${errors.cctvCameras ? ' has-error' : ''}`}>
-              <label htmlFor="form-cctv-cameras" className="form-label">
-                Number of CCTV Cameras <span className="optional">(Optional)</span>
-              </label>
-              <input
-                type="number"
-                id="form-cctv-cameras"
-                name={CONTACT_FORM_FIELDS.cctvCameras}
-                className="form-input"
-                min={1}
-                max={100}
-                inputMode="numeric"
-                placeholder="e.g. 4"
-                value={cctvCameras}
-                onChange={(e) => setCctvCameras(e.target.value)}
-                aria-invalid={Boolean(errors.cctvCameras)}
-                aria-describedby={errors.cctvCameras ? 'err-cctv-cameras' : undefined}
-              />
-              {errors.cctvCameras && (
-                <span id="err-cctv-cameras" className="form-error-msg" role="alert">
-                  {errors.cctvCameras}
-                </span>
-              )}
-            </div>
-            <div className="form-group">
-              <label htmlFor="form-cctv-reqs" className="form-label">
-                CCTV Installation Notes <span className="optional">(Optional)</span>
-              </label>
-              <textarea
-                id="form-cctv-reqs"
-                name={CONTACT_FORM_FIELDS.cctvRequirements}
-                className="form-textarea"
-                placeholder="Camera placement, IP vs HD, storage duration, or access control..."
-                value={cctvRequirements}
-                onChange={(e) => setCctvRequirements(e.target.value)}
-              />
-            </div>
-          </div>
-        )}
-
-        {service === 'Website Design & Development' && (
-          <div id="form-cond-website" className="form-conditional-group">
-            <div className="form-row-two">
-              <div className={`form-group${errors.websiteType ? ' has-error' : ''}`}>
-                <label htmlFor="form-website-type" className="form-label">
-                  Website Type <span className="optional">(Optional)</span>
-                </label>
-                <select
-                  id="form-website-type"
-                  className="form-select"
-                  value={websiteType}
-                  onChange={(e) => setWebsiteType(e.target.value)}
-                  aria-invalid={Boolean(errors.websiteType)}
-                  aria-describedby={errors.websiteType ? 'err-website-type' : undefined}
-                >
-                  <option value="" disabled>
-                    Choose website type...
-                  </option>
-                  <option value="Business">Business</option>
-                  <option value="Corporate">Corporate</option>
-                  <option value="E-commerce">E-commerce</option>
-                  <option value="WordPress">WordPress</option>
-                  <option value="Redesign">Redesign</option>
-                  <option value="Other">Other</option>
-                </select>
-                {errors.websiteType && (
-                  <span id="err-website-type" className="form-error-msg" role="alert">
-                    {errors.websiteType}
-                  </span>
-                )}
-              </div>
-              <div className="form-group">
-                <label htmlFor="form-website-domain" className="form-label">
-                  Existing Domain?
-                </label>
-                <select
-                  id="form-website-domain"
-                  className="form-select"
-                  value={hasExistingDomain}
-                  onChange={(e) => setHasExistingDomain(e.target.value)}
-                >
-                  <option value="No">No — need assistance</option>
-                  <option value="Yes">Yes — I already have a domain</option>
-                </select>
-              </div>
-            </div>
-            <div className={`form-group${errors.websiteRequirements ? ' has-error' : ''}`}>
-              <label htmlFor="form-website-reqs" className="form-label">
-                Website Requirements <span className="optional">(Optional)</span>
-              </label>
-              <textarea
-                id="form-website-reqs"
-                className="form-textarea"
-                placeholder="Describe pages, features, design references, or timeline..."
-                value={websiteRequirements}
-                onChange={(e) => setWebsiteRequirements(e.target.value)}
-                aria-invalid={Boolean(errors.websiteRequirements)}
-                aria-describedby={errors.websiteRequirements ? 'err-website-reqs' : undefined}
-              />
-              {errors.websiteRequirements && (
-                <span id="err-website-reqs" className="form-error-msg" role="alert">
-                  {errors.websiteRequirements}
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {service === 'Mobile App Development' && (
-          <div id="form-cond-mobile-app" className="form-conditional-group">
-            <div className="form-row-two">
-              <div className={`form-group${errors.appPlatform ? ' has-error' : ''}`}>
-                <label htmlFor="form-app-platform" className="form-label">
-                  Target Platform <span className="optional">(Optional)</span>
-                </label>
-                <select
-                  id="form-app-platform"
-                  className="form-select"
-                  value={appPlatform}
-                  onChange={(e) => setAppPlatform(e.target.value)}
-                  aria-invalid={Boolean(errors.appPlatform)}
-                  aria-describedby={errors.appPlatform ? 'err-app-platform' : undefined}
-                >
-                  <option value="" disabled>
-                    Choose target platform...
-                  </option>
-                  <option value="Android">Android</option>
-                  <option value="iOS">iOS</option>
-                  <option value="Both (Cross-Platform)">Both (Android &amp; iOS)</option>
-                </select>
-                {errors.appPlatform && (
-                  <span id="err-app-platform" className="form-error-msg" role="alert">
-                    {errors.appPlatform}
-                  </span>
-                )}
-              </div>
-              <div className="form-group">
-                <label htmlFor="form-app-type" className="form-label">
-                  App Category
-                </label>
-                <select
-                  id="form-app-type"
-                  className="form-select"
-                  value={appType}
-                  onChange={(e) => setAppType(e.target.value)}
-                >
-                  <option value="Business App">Business App</option>
-                  <option value="E-commerce App">E-commerce App</option>
-                  <option value="Booking / Service App">Booking / Service App</option>
-                  <option value="Custom App">Custom App</option>
-                </select>
-              </div>
-            </div>
-            <div className={`form-group${errors.appRequirements ? ' has-error' : ''}`}>
-              <label htmlFor="form-app-reqs" className="form-label">
-                Mobile App Requirements <span className="optional">(Optional)</span>
-              </label>
-              <textarea
-                id="form-app-reqs"
-                className="form-textarea"
-                placeholder="Describe app features, user roles, integrations, or timeline..."
-                value={appRequirements}
-                onChange={(e) => setAppRequirements(e.target.value)}
-                aria-invalid={Boolean(errors.appRequirements)}
-                aria-describedby={errors.appRequirements ? 'err-app-reqs' : undefined}
-              />
-              {errors.appRequirements && (
-                <span id="err-app-reqs" className="form-error-msg" role="alert">
-                  {errors.appRequirements}
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {service === 'IT Support & Technical Services' && (
-          <div id="form-cond-it-support" className="form-conditional-group">
-            <div className={`form-group${errors.itSupportType ? ' has-error' : ''}`}>
-              <label htmlFor="form-it-support-type" className="form-label">
-                Support Type <span className="optional">(Optional)</span>
-              </label>
-              <select
-                id="form-it-support-type"
-                className="form-select"
-                value={itSupportType}
-                onChange={(e) => setItSupportType(e.target.value)}
-                aria-invalid={Boolean(errors.itSupportType)}
-                aria-describedby={errors.itSupportType ? 'err-it-support-type' : undefined}
-              >
-                <option value="" disabled>
-                  Choose IT support type...
-                </option>
-                <option value="Office setup">Office setup</option>
-                <option value="AMC">AMC (Annual Maintenance Contract)</option>
-                <option value="Hardware">Hardware installation &amp; troubleshooting</option>
-                <option value="Consultation">Technical consultation</option>
-                <option value="Institutional">Institutional IT infrastructure</option>
-              </select>
-              {errors.itSupportType && (
-                <span id="err-it-support-type" className="form-error-msg" role="alert">
-                  {errors.itSupportType}
-                </span>
-              )}
-            </div>
-            <div className={`form-group${errors.itSupportRequirements ? ' has-error' : ''}`}>
-              <label htmlFor="form-it-support-reqs" className="form-label">
-                IT Support Requirements <span className="optional">(Optional)</span>
-              </label>
-              <textarea
-                id="form-it-support-reqs"
-                className="form-textarea"
-                placeholder="Describe number of systems, hardware issues, or ongoing maintenance needs..."
-                value={itSupportRequirements}
-                onChange={(e) => setItSupportRequirements(e.target.value)}
-                aria-invalid={Boolean(errors.itSupportRequirements)}
-                aria-describedby={errors.itSupportRequirements ? 'err-it-support-reqs' : undefined}
-              />
-              {errors.itSupportRequirements && (
-                <span id="err-it-support-reqs" className="form-error-msg" role="alert">
-                  {errors.itSupportRequirements}
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {service === 'Solar Energy Solutions' && (
-          <div id="form-cond-solar" className="form-conditional-group">
-            <div className="form-row-two">
-              <div className={`form-group${errors.solarType ? ' has-error' : ''}`}>
-                <label htmlFor="form-solar-type" className="form-label">
-                  Solar System Type <span className="optional">(Optional)</span>
-                </label>
-                <select
-                  id="form-solar-type"
-                  className="form-select"
-                  value={solarType}
-                  onChange={(e) => setSolarType(e.target.value)}
-                  aria-invalid={Boolean(errors.solarType)}
-                  aria-describedby={errors.solarType ? 'err-solar-type' : undefined}
-                >
-                  <option value="" disabled>
-                    Choose solar solution...
-                  </option>
-                  <option value="On-grid">On-grid Solar Power System</option>
-                  <option value="Off-grid">Off-grid Solar Power System</option>
-                  <option value="Hybrid">Hybrid Solar Solution</option>
-                  <option value="Water pump">Solar Water Pump</option>
-                  <option value="Street light">Solar Street Lighting</option>
-                  <option value="Consultation">Solar Consultation</option>
-                </select>
-                {errors.solarType && (
-                  <span id="err-solar-type" className="form-error-msg" role="alert">
-                    {errors.solarType}
-                  </span>
-                )}
-              </div>
-              <div className={`form-group${errors.solarPremises ? ' has-error' : ''}`}>
-                <label htmlFor="form-solar-premises" className="form-label">
-                  Property Type <span className="optional">(Optional)</span>
-                </label>
-                <select
-                  id="form-solar-premises"
-                  className="form-select"
-                  value={solarPremises}
-                  onChange={(e) => setSolarPremises(e.target.value)}
-                  aria-invalid={Boolean(errors.solarPremises)}
-                  aria-describedby={errors.solarPremises ? 'err-solar-premises' : undefined}
-                >
-                  <option value="" disabled>
-                    Select residential or commercial...
-                  </option>
-                  <option value="Residential">Residential</option>
-                  <option value="Commercial">Commercial</option>
-                </select>
-                {errors.solarPremises && (
-                  <span id="err-solar-premises" className="form-error-msg" role="alert">
-                    {errors.solarPremises}
-                  </span>
-                )}
-              </div>
-            </div>
-            <div className="form-group">
-              <label htmlFor="form-solar-bill" className="form-label">
-                Approximate Monthly Electricity Bill <span className="optional">(Optional)</span>
-              </label>
-              <input
-                type="text"
-                id="form-solar-bill"
-                className="form-input"
-                placeholder="e.g. Rs. 3,500"
-                value={solarMonthlyBill}
-                onChange={(e) => setSolarMonthlyBill(e.target.value)}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Free-text Message (always available, optional) */}
-        <div className="form-group" style={{ marginTop: '12px' }}>
+        <div className="form-group">
           <label htmlFor="form-message" className="form-label">
             Message <span className="optional">(Optional)</span>
           </label>
           <textarea
             id="form-message"
+            name={CONTACT_FORM_FIELDS.serviceDetails}
             className="form-textarea"
-            rows={2}
-            placeholder="Any additional notes, site details, or questions..."
+            rows={3}
+            placeholder="Share your requirements, site location, or questions..."
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
         </div>
       </div>
 
-      {/* On-site Installation Address (shown only for on-site services, optional for quick enquiry) */}
-      {isOnsiteService && (
-        <div className="form-section" id="form-onsite-address">
-          <h3 className="form-section-title">Site / Installation Address (Optional)</h3>
-          <div className={`form-group${errors.address ? ' has-error' : ''}`}>
-            <label htmlFor="form-address" className="form-label">
-              Complete Address <span className="optional">(Optional)</span>
-            </label>
-            <textarea
-              id="form-address"
-              name={CONTACT_FORM_FIELDS.address}
-              className="form-textarea"
-              rows={2}
-              placeholder="Building, Street, Landmark, Town/City"
-              autoComplete="street-address"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              aria-invalid={Boolean(errors.address)}
-              aria-describedby={errors.address ? 'err-address' : undefined}
-            />
-            {errors.address && (
-              <span id="err-address" className="form-error-msg" role="alert">
-                {errors.address}
-              </span>
-            )}
-          </div>
-          <div className="form-row-two">
-            <div className="form-group">
-              <label htmlFor="form-area" className="form-label">
-                Area / Locality <span className="optional">(Optional)</span>
-              </label>
-              <input
-                type="text"
-                id="form-area"
-                name={CONTACT_FORM_FIELDS.area}
-                className="form-input"
-                placeholder="e.g. Rangirkhari"
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-              />
-            </div>
-            <div className={`form-group${errors.pincode ? ' has-error' : ''}`}>
-              <label htmlFor="form-pincode" className="form-label">
-                Pincode <span className="optional">(Optional)</span>
-              </label>
-              <input
-                type="text"
-                id="form-pincode"
-                name={CONTACT_FORM_FIELDS.pincode}
-                className="form-input"
-                placeholder="788005"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                maxLength={6}
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value)}
-                aria-invalid={Boolean(errors.pincode)}
-                aria-describedby={errors.pincode ? 'err-pincode' : undefined}
-              />
-              {errors.pincode && (
-                <span id="err-pincode" className="form-error-msg" role="alert">
-                  {errors.pincode}
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="form-group">
-            <label htmlFor="form-district" className="form-label">
-              District <span className="optional">(Optional)</span>
-            </label>
-            <select
-              id="form-district"
-              name={CONTACT_FORM_FIELDS.district}
-              className="form-select"
-              value={district}
-              onChange={(e) => setDistrict(e.target.value)}
-            >
-              <option value="Cachar (Silchar)">Cachar (Silchar)</option>
-              <option value="Hailakandi">Hailakandi</option>
-              <option value="Karimganj (Sribhumi)">Karimganj (Sribhumi)</option>
-            </select>
-          </div>
-        </div>
-      )}
-
       {/* Optional More Details Disclosure */}
-      <details className="ne-form-disclosure">
+      <details id="form-more-details" className="ne-form-disclosure">
         <summary className="ne-form-disclosure__summary">
-          More details (optional) — email, call time &amp; referral
+          More details (optional)
         </summary>
         <div className="ne-form-disclosure__body">
-          <div className={`form-group${errors.email ? ' has-error' : ''}`} style={{ marginBottom: '12px' }}>
+          <div className={`form-group${errors.email ? ' has-error' : ''}`}>
             <label htmlFor="form-email" className="form-label">
               Email <span className="optional">(Optional)</span>
             </label>
@@ -850,10 +358,11 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
               </span>
             )}
           </div>
+
           <div className="form-row-two">
             <div className="form-group">
               <label htmlFor="form-timeslot" className="form-label">
-                Preferred Time Slot
+                Preferred time slot <span className="optional">(Optional)</span>
               </label>
               <select
                 id="form-timeslot"
@@ -870,7 +379,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
             </div>
             <div className="form-group">
               <label htmlFor="form-referral" className="form-label">
-                How did you hear about us?
+                Referral source <span className="optional">(Optional)</span>
               </label>
               <select
                 id="form-referral"
@@ -889,28 +398,110 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
             </div>
           </div>
 
-          <div className="form-group" style={{ marginTop: '8px' }}>
-            <label className="form-label">Is this your first time using our services?</label>
-            <input type="hidden" name={CONTACT_FORM_FIELDS.newCustomer} value={newCustomer} />
-            <div className="ds-segmented" role="group" aria-label="Customer status">
-              <button
-                type="button"
-                className="ds-segmented__btn"
-                aria-pressed={newCustomer === 'Yes, I am a new customer'}
-                onClick={() => setNewCustomer('Yes, I am a new customer')}
-              >
-                New Customer
-              </button>
-              <button
-                type="button"
-                className="ds-segmented__btn"
-                aria-pressed={newCustomer === 'No, I am an existing customer'}
-                onClick={() => setNewCustomer('No, I am an existing customer')}
-              >
-                Existing Customer
-              </button>
+          {service === 'CCTV & Security Surveillance Solutions' && (
+            <div className={`form-group${errors.cctvCameras ? ' has-error' : ''}`}>
+              <label htmlFor="form-cctv-cameras" className="form-label">
+                Approximate CCTV cameras <span className="optional">(Optional)</span>
+              </label>
+              <input
+                type="number"
+                id="form-cctv-cameras"
+                name={CONTACT_FORM_FIELDS.cctvCameras}
+                className="form-input"
+                min={1}
+                max={100}
+                inputMode="numeric"
+                placeholder="e.g. 4"
+                value={cctvCameras}
+                onChange={(e) => setCctvCameras(e.target.value)}
+                aria-invalid={Boolean(errors.cctvCameras)}
+                aria-describedby={errors.cctvCameras ? 'err-cctv-cameras' : undefined}
+              />
+              {errors.cctvCameras && (
+                <span id="err-cctv-cameras" className="form-error-msg" role="alert">
+                  {errors.cctvCameras}
+                </span>
+              )}
             </div>
-          </div>
+          )}
+
+          {isOnsiteService && (
+            <div id="form-onsite-address" className="ne-form-disclosure__onsite">
+              <div className="form-group">
+                <label htmlFor="form-address" className="form-label">
+                  Site address <span className="optional">(Optional)</span>
+                </label>
+                <textarea
+                  id="form-address"
+                  name={CONTACT_FORM_FIELDS.address}
+                  className="form-textarea"
+                  rows={2}
+                  placeholder="Building, Street, Landmark, Town/City"
+                  autoComplete="street-address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                />
+              </div>
+
+              <div className="form-row-two">
+                <div className="form-group">
+                  <label htmlFor="form-area" className="form-label">
+                    Area / Locality <span className="optional">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="form-area"
+                    name={CONTACT_FORM_FIELDS.area}
+                    className="form-input"
+                    placeholder="e.g. Rangirkhari"
+                    value={area}
+                    onChange={(e) => setArea(e.target.value)}
+                  />
+                </div>
+                <div className={`form-group${errors.pincode ? ' has-error' : ''}`}>
+                  <label htmlFor="form-pincode" className="form-label">
+                    Pincode <span className="optional">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="form-pincode"
+                    name={CONTACT_FORM_FIELDS.pincode}
+                    className="form-input"
+                    placeholder="788005"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => setPincode(e.target.value)}
+                    aria-invalid={Boolean(errors.pincode)}
+                    aria-describedby={errors.pincode ? 'err-pincode' : undefined}
+                  />
+                  {errors.pincode && (
+                    <span id="err-pincode" className="form-error-msg" role="alert">
+                      {errors.pincode}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="form-district" className="form-label">
+                  District <span className="optional">(Optional)</span>
+                </label>
+                <select
+                  id="form-district"
+                  name={CONTACT_FORM_FIELDS.district}
+                  className="form-select"
+                  value={district}
+                  onChange={(e) => setDistrict(e.target.value)}
+                >
+                  <option value="Cachar (Silchar)">Cachar (Silchar)</option>
+                  <option value="Hailakandi">Hailakandi</option>
+                  <option value="Karimganj (Sribhumi)">Karimganj (Sribhumi)</option>
+                </select>
+              </div>
+            </div>
+          )}
         </div>
       </details>
 
@@ -918,7 +509,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         <div
           className="form-error-banner"
           role="alert"
-          style={{ marginBottom: '14px', color: 'var(--danger)', fontWeight: 600, fontSize: '0.9rem' }}
+          style={{ color: 'var(--danger)', fontWeight: 600, fontSize: '0.9375rem' }}
         >
           {serverError}
         </div>
@@ -931,7 +522,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         disabled={submitting}
         aria-busy={submitting || undefined}
       >
-        <span className="btn-text">{submitting ? 'Submitting…' : 'Send Enquiry'}</span>
+        <span className="btn-text">{submitting ? 'Submitting…' : 'Submit Enquiry'}</span>
       </button>
     </form>
   );

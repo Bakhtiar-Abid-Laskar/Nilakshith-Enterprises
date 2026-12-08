@@ -1,6 +1,7 @@
+import Image from 'next/image';
 import '@/styles/home.css';
 import '@/styles/services.css';
-import { FaqAccordion } from '@/components/FaqAccordion';
+import { FaqAccordion, type FaqItemData } from '@/components/FaqAccordion';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import {
   ServiceIllustration,
@@ -19,15 +20,33 @@ import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IndexLabel } from '@/components/ui/IndexLabel';
+import { ProjectCard } from '@/components/ui/ProjectCard';
 import { ServiceCard } from '@/components/ui/ServiceCard';
 import { StripeBand } from '@/components/ui/StripeBand';
+import { getProjectsByCategory, type ProjectCategory } from '@/content/projects';
 import { SERVICES_LIST, type ServiceDefinition } from '@/content/services';
 import { SITE } from '@/content/site';
 import { JsonLd, buildBreadcrumbNode, buildFaqNode, buildLocalBusinessNode } from '@/lib/jsonld';
 
 export function ServicePageTemplate({ service }: { service: ServiceDefinition }) {
   const relatedServices = SERVICES_LIST.filter((s) => s.slug !== service.slug);
+  const topOffers = service.offers.slice(0, 4);
+  const remainingOffers = service.offers.slice(4);
+  const relatedProjects = getProjectsByCategory(service.slug as ProjectCategory).slice(0, 3);
   const canonicalUrl = `${SITE.url}/${service.slug}`;
+
+  const specAccordionItems: FaqItemData[] = [
+    ...remainingOffers.map((offer, idx) => ({
+      question: `${String(idx + 5).padStart(2, '0')} · ${offer.title}`,
+      answer: offer.description,
+    })),
+    {
+      question: `Technical Specifications & Applications (${service.offers.length} covered items)`,
+      answer: `${service.overviewText} Full deployment coverage includes: ${service.offers
+        .map((o) => o.title)
+        .join(', ')}. Based in Silchar, Assam — site surveys, installation, and ongoing technical support are handled directly by our engineering team.`,
+    },
+  ];
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -57,7 +76,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
     <main id="main-content" className="ds-stripe-notches">
       <JsonLd data={schemaGraph} />
 
-      {/* Centralized Service Page Hero */}
+      {/* 1. Hero with service-specific image slot + service-specific CTA */}
       <ServiceHero
         breadcrumb={
           <Breadcrumb
@@ -75,7 +94,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
           <>
             <Magnetic>
               <Button href={`/contact?service=${service.querySlug}`} variant="primary">
-                Get a Free Quote
+                Get a Free {service.shortName} Quote
               </Button>
             </Magnetic>
             <Magnetic>
@@ -91,12 +110,27 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             </Magnetic>
           </>
         }
-        illustration={<ServiceIllustration slug={service.slug as ServiceIllustrationKey} />}
+        illustration={
+          service.photoSrc ? (
+            <div className="ne-svc-hero__photo-wrap">
+              <Image
+                src={service.photoSrc}
+                alt={service.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 899px) 100vw, 42vw"
+                className="ne-svc-hero__img"
+              />
+            </div>
+          ) : (
+            <ServiceIllustration slug={service.slug as ServiceIllustrationKey} />
+          )
+        }
       />
 
       <StripeBand variant="hero-base" />
 
-      {/* What We Offer */}
+      {/* 2. Compact Overview of Top Offerings + 3. Technical Details & Full Offerings Accordions */}
       <section
         className="ds-section ds-surface-white"
         data-strip-accent="2"
@@ -109,7 +143,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             </Reveal>
             <HeadingReveal align="left">
               <h2 id="what-we-offer-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                What We Offer
+                Core {service.shortName} Offerings
               </h2>
             </HeadingReveal>
             <Reveal variant="up" delay={0.08}>
@@ -120,16 +154,29 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
           </div>
 
           <Stagger alternating className="ne-offers-grid">
-            {service.offers.map((offer, i) => (
-              <div key={offer.title} data-stagger-item="">
+            {topOffers.map((offer, i) => (
+              <div key={offer.title} data-stagger-item="" className="ne-offers-grid__item">
                 <ServiceCard
                   index={i + 1}
+                  total={service.offers.length}
                   title={offer.title}
                   description={offer.description}
                 />
               </div>
             ))}
           </Stagger>
+
+          {/* 3. Technical Details, Specifications & Additional Offerings Accordions */}
+          <div className="ne-svc-specs" aria-labelledby="tech-specs-heading">
+            <HeadingReveal align="left">
+              <h3 id="tech-specs-heading" className="ds-h3" style={{ marginBottom: '16px' }}>
+                Technical Details, Specifications &amp; Full Scope ({service.offers.length} items)
+              </h3>
+            </HeadingReveal>
+            <Reveal variant="up" delay={0.06}>
+              <FaqAccordion items={specAccordionItems} />
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -170,7 +217,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         </section>
       )}
 
-      {/* Process Strip */}
+      {/* 4. Short Consult -> Install -> Support Process */}
       <section
         className={`ds-section${service.hasAmcAnchor ? ' ds-surface-white' : ' ds-surface-paper'}`}
         data-strip-accent="3"
@@ -182,7 +229,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
           </Reveal>
           <HeadingReveal align="left">
             <h2 id="how-it-works-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-              How It Works
+              Consult → Install → Support
             </h2>
           </HeadingReveal>
           <TimelineProcess>
@@ -220,7 +267,8 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                     Ongoing Support
                   </h3>
                   <p className="ds-body" style={{ marginTop: '8px' }}>
-                    Same-day response and optional Annual Maintenance Contracts (AMC).
+                    Prompt local support during business hours and optional Annual Maintenance
+                    Contracts (AMC).
                   </p>
                 </div>
               </article>
@@ -229,7 +277,34 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         </div>
       </section>
 
-      {/* FAQs */}
+      {/* 5a. Related Projects (hidden cleanly when none exist in src/content/projects.ts) */}
+      {relatedProjects.length > 0 && (
+        <section
+          className="ds-section ds-surface-white"
+          data-strip-accent="2"
+          aria-labelledby="service-projects-heading"
+        >
+          <div className="ds-container">
+            <Reveal variant="up" delay={0}>
+              <Eyebrow align="left">PORTFOLIO</Eyebrow>
+            </Reveal>
+            <HeadingReveal align="left">
+              <h2 id="service-projects-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                Related {service.shortName} Projects
+              </h2>
+            </HeadingReveal>
+            <Stagger alternating className="ne-projects-grid">
+              {relatedProjects.map((project) => (
+                <div key={project.slug} data-stagger-item="" className="ne-projects-grid__item">
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </Stagger>
+          </div>
+        </section>
+      )}
+
+      {/* 5b. Compact FAQs */}
       <section
         className={`ds-section${service.hasAmcAnchor ? ' ds-surface-paper' : ' ds-surface-white'}`}
         data-strip-accent="0"
@@ -250,7 +325,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         </div>
       </section>
 
-      {/* Related Services (Desktop horizontal scrubbed gallery, mobile swipeable/stack) */}
+      {/* Related Services (1/2-col vertical stack on mobile/tablet, horizontal scrubbed gallery on desktop) */}
       <section
         className="ds-section ds-surface-white"
         data-strip-accent="1"
@@ -271,20 +346,18 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
               <ServiceCard
                 key={rel.slug}
                 index={idx + 1}
+                total={relatedServices.length}
                 title={rel.shortName}
                 description={rel.cardSummary}
-                action={
-                  <Button href={`/${rel.slug}`} variant="text" compact>
-                    Explore {rel.shortName} →
-                  </Button>
-                }
+                href={`/${rel.slug}`}
+                actionLabel="Explore service"
               />
             ))}
           </HorizontalGallery>
         </div>
       </section>
 
-      {/* Shared Converging Final CTA */}
+      {/* 5c. Shared Converging Final CTA */}
       <ConvergingCta
         title={`Ready to Discuss ${service.shortName}?`}
         subtitle={`Request a free quote from our Silchar team and we will pre-select ${service.name} for you.`}

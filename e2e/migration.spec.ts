@@ -83,7 +83,7 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
     }
   });
 
-  test('Services dropdown and 5 conditional contact form fields work', async ({ page }) => {
+  test('Services dropdown, query prefill, and simplified enquiry form disclosure work', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     await page.locator('.nav-menu__dropdown-trigger').click();
@@ -91,22 +91,25 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
 
     await page.goto('/contact?service=solar-energy');
     await expect(page.locator('#form-service')).toHaveValue('Solar Energy Solutions');
-    await expect(page.locator('#form-cond-solar')).toBeVisible();
+
+    // Expand More details to verify conditional site address visibility across services
+    await page.locator('#form-more-details > summary').click();
+    await expect(page.locator('#form-onsite-address')).toBeVisible();
 
     await page.locator('#form-service').selectOption('Website Design & Development');
-    await expect(page.locator('#form-cond-website')).toBeVisible();
+    await expect(page.locator('#form-onsite-address')).toHaveCount(0);
 
     await page.locator('#form-service').selectOption('Mobile App Development');
-    await expect(page.locator('#form-cond-mobile-app')).toBeVisible();
+    await expect(page.locator('#form-onsite-address')).toHaveCount(0);
 
     await page.locator('#form-service').selectOption('IT Support & Technical Services');
-    await expect(page.locator('#form-cond-it-support')).toBeVisible();
+    await expect(page.locator('#form-onsite-address')).toBeVisible();
 
     await page.locator('#form-service').selectOption('CCTV & Security Surveillance Solutions');
-    await expect(page.locator('#form-cond-cctv')).toBeVisible();
+    await expect(page.locator('#form-onsite-address')).toBeVisible();
 
     await page.locator('#form-service').selectOption('Network Infrastructure & IT Solutions');
-    await expect(page.locator('#form-cond-networking')).toBeVisible();
+    await expect(page.locator('#form-onsite-address')).toBeVisible();
   });
 
   test('No horizontal overflow at 360px, 768px, and 1280px', async ({ page }) => {

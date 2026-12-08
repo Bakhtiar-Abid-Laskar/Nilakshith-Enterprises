@@ -11,12 +11,8 @@ import { ConsentIframe } from '@/components/ConsentIframe';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ProofSection } from '@/components/ProofSection';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import {
-  HeroConnectedBlockIllustration,
-  ModelTeamIllustration,
-  ServiceKeycapIcon,
-} from '@/components/illustrations/IsometricIllustrations';
+import { SelectedProjectsSection } from '@/components/sections/SelectedProjectsSection';
+import { ServiceKeycapIcon } from '@/components/illustrations/IsometricIllustrations';
 import { Counter } from '@/components/motion/Counter';
 import { HeadingReveal } from '@/components/motion/HeadingReveal';
 import { ImageReveal } from '@/components/motion/ImageReveal';
@@ -24,13 +20,12 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { Parallax } from '@/components/motion/Parallax';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger } from '@/components/motion/Stagger';
-import { StripWipe } from '@/components/motion/StripWipe';
 import { TimelineProcess } from '@/components/motion/TimelineProcess';
 import { VelocityMarquee } from '@/components/motion/VelocityMarquee';
 import { Button } from '@/components/ui/Button';
-import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { HeroImagePlaceholder } from '@/components/ui/HeroImagePlaceholder';
 import { IndexLabel } from '@/components/ui/IndexLabel';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ServiceCard } from '@/components/ui/ServiceCard';
@@ -71,27 +66,27 @@ const HOME_FAQS = [
   {
     question: 'What services does Nilakshith Enterprise provide in Silchar?',
     answer:
-      'Nilakshith Enterprise provides six core services across Silchar and Barak Valley: Network Infrastructure & IT Solutions, CCTV & Security Surveillance Solutions, Website Design & Development, Mobile App Development, IT Support & Technical Services, and Solar Energy Solutions.',
+      'Six core services: Network Infrastructure, CCTV & Security, Website Design, Mobile App Development, IT Support & AMC, and Solar Energy Solutions.',
   },
   {
-    question: 'How much does CCTV camera installation cost in Silchar?',
+    question: 'How much does CCTV installation cost in Silchar?',
     answer:
-      'CCTV installation costs depend on camera count, IP or HD camera type, NVR/DVR storage capacity, and cabling distance. Nilakshith Enterprise provides customized quotes after a site assessment for your home or business.',
+      'Cost depends on camera count, type (IP/HD), storage, and cabling. Custom quotes provided after free site assessment.',
   },
   {
     question: 'Do you offer CCTV and IT Annual Maintenance Contracts (AMC)?',
     answer:
-      'Yes. We offer both CCTV AMC and IT AMC plans with scheduled preventive maintenance visits and priority on-site fault resolution for homes, shops, offices, and institutions in Silchar and Barak Valley.',
+      'Yes. Both CCTV and IT AMC plans include scheduled preventive visits and priority on-site fault resolution.',
   },
   {
     question: 'Do you design business websites and e-commerce stores?',
     answer:
-      'Yes. We design responsive business websites, corporate portals, WordPress sites, and e-commerce stores, and assist with domain registration, web hosting setup, and website speed optimization.',
+      'Yes. Responsive business sites, corporate portals, WordPress, and e-commerce stores with domain/hosting setup.',
   },
   {
-    question: 'What solar energy systems do you install in Barak Valley?',
+    question: 'What solar systems do you install in Barak Valley?',
     answer:
-      'We provide on-grid, off-grid, and hybrid solar power systems for residential and commercial buildings, along with solar water pumps, solar street lighting, and solar consultation.',
+      'On-grid, off-grid, hybrid solar, plus water pumps and street lighting. Free consultation available.',
   },
 ] as const;
 
@@ -105,30 +100,29 @@ const PROTECTED_BRANDS = [
   { src: '/brands/zudio.webp', alt: 'Zudio', width: 225, height: 225 },
 ] as const;
 
-const WHY_BENTO = [
+const WHY_CHOOSE = [
   {
     index: '01',
     title: 'Local Rangirkhari Team',
     body: 'Based on Kathal Road, Silchar — our own engineers handle surveys, installations, and repairs directly.',
     icon: 'local' as const,
-    hasStripeGraphic: true,
   },
   {
     index: '02',
-    title: '10+ Years & Same-Day Response',
-    body: 'Over a decade across Barak Valley with prompt on-site support Mon–Sat, 9 AM – 7 PM IST.',
+    title: 'Fast Response During Business Hours',
+    body: 'Prompt on-site support Mon–Sat, 9 AM – 7 PM IST across Barak Valley.',
     icon: 'clock' as const,
   },
   {
     index: '03',
-    title: '99.5% Uptime SLA & AMC',
-    body: 'Scheduled preventive visits and priority fault resolution under CCTV and IT AMC plans.',
+    title: 'Reliable Support & AMC',
+    body: 'Installation, maintenance, and annual contracts with 99.5% uptime SLA.',
     icon: 'sla' as const,
   },
   {
     index: '04',
-    title: '500+ Active Customers',
-    body: 'Serving homes, showrooms, schools, clinics, and commercial offices across Cachar and Assam.',
+    title: '500+ Customers',
+    body: 'Trusted by homes, showrooms, schools, clinics, and offices based in Silchar and expanding across Barak Valley.',
     icon: 'shield' as const,
   },
 ] as const;
@@ -150,15 +144,12 @@ export default function HomePage() {
         about: { '@id': `${SITE.url}/#business` },
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.ne-hero-light__sub', '.ne-service-index-card__title'],
+          cssSelector: ['h1', '.ne-hero-light__sub', '.ne-service-card__title'],
         },
       },
       buildFaqNode(HOME_FAQS),
     ],
   };
-
-  const leftServices = SERVICES_LIST.slice(0, 3);
-  const rightServices = SERVICES_LIST.slice(3, 6);
 
   return (
     <main id="main-content" className="ds-stripe-notches">
@@ -171,46 +162,58 @@ export default function HomePage() {
             <div className="ne-hero-light__grid">
               <div className="ne-hero-light__inner">
                 <Reveal variant="up" immediate delay={0}>
-                  <Eyebrow align="left">SILCHAR · BARAK VALLEY, ASSAM</Eyebrow>
+                  <Eyebrow align="left">YOUR LOCAL TECHNOLOGY PARTNER · SILCHAR, ASSAM</Eyebrow>
                 </Reveal>
                 <Reveal variant="mask" immediate delay={0}>
                   <h1 className="ne-hero-light__h1">
-                    IT, Security, Web &amp; Solar Solutions for Silchar
+                    Technology Solutions. Built Around Your Business.
                   </h1>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.06}>
                   <p className="ne-hero-light__sub">
-                    One Silchar engineering team for networking, CCTV, websites, mobile apps, IT AMC,
-                    and solar systems.
+                    One trusted team for IT infrastructure, CCTV security, digital development and
+                    solar installations across Barak Valley.
                   </p>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.12}>
                   <div className="ne-hero-actions">
                     <Magnetic>
-                      <Button href="/contact" variant="primary">
-                        Get a Free Quote
+                      <Button href="#services" variant="primary">
+                        Explore Services
                       </Button>
                     </Magnetic>
                     <Magnetic>
                       <Button
-                        href={SITE.whatsappDefaultUrl}
-                        external
-                        variant="whatsapp"
-                        data-wa-cta="hero"
+                        href="/contact"
+                        variant="secondary"
                       >
-                        <WhatsAppIcon size={18} />
-                        <span>WhatsApp Us</span>
+                        Talk to Our Team
                       </Button>
                     </Magnetic>
-                    <Button href="/services" variant="text" compact>
-                      Explore Services →
-                    </Button>
+                  </div>
+                </Reveal>
+                <Reveal variant="up" immediate delay={0.18}>
+                  <div className="ne-hero-stats" aria-label="Key statistics">
+                    <div className="ne-hero-stat">
+                      <span className="ne-hero-stat__val">
+                        <Counter target={500} suffix="+" />
+                      </span>
+                      <span className="ne-hero-stat__lbl">Customers</span>
+                    </div>
+                    <div className="ne-hero-stat">
+                      <span className="ne-hero-stat__val">6</span>
+                      <span className="ne-hero-stat__lbl">Service areas</span>
+                    </div>
+                    <div className="ne-hero-stat">
+                      <span className="ne-hero-stat__val">Local</span>
+                      <span className="ne-hero-stat__lbl">On-site support</span>
+                    </div>
                   </div>
                 </Reveal>
               </div>
 
-              <Parallax speed={14} scaleFrom={1.03} className="ne-hero-visual-card">
-                <HeroConnectedBlockIllustration className="ne-hero-pedestal-svg" />
+              <Parallax speed={12} className="ne-hero-visual-wrapper">
+                <HeroImagePlaceholder />
               </Parallax>
             </div>
           </div>
@@ -218,36 +221,9 @@ export default function HomePage() {
 
         <StripeBand variant="hero-base" />
 
-        {/* Dark Lower Band */}
+        {/* Dark Lower Band: Client Strip Only */}
         <div className="ne-hero-dark" data-strip-accent="4">
           <div className="ds-container">
-            <div className="ne-hero-dark__top">
-              <div>
-                <p className="ne-hero-dark__hours">Mon–Sat 9–7 IST · Silchar</p>
-                <div className="ne-hero-dark__stats">
-                  <div>
-                    <div className="ne-hero-dark__stat-val">
-                      <Counter target={500} suffix="+" />
-                    </div>
-                    <div className="ne-hero-dark__stat-lbl">Active customers</div>
-                  </div>
-                  <div>
-                    <div className="ne-hero-dark__stat-val">
-                      <Counter target={10} suffix="+" />
-                    </div>
-                    <div className="ne-hero-dark__stat-lbl">Years experience</div>
-                  </div>
-                  <div>
-                    <div className="ne-hero-dark__stat-val">Same-Day</div>
-                    <div className="ne-hero-dark__stat-lbl">Local response</div>
-                  </div>
-                </div>
-              </div>
-              <p className="ne-hero-dark__descriptor">
-                Serving homes, shops, schools, clinics, and offices across Barak Valley.
-              </p>
-            </div>
-
             <div className="ne-hero-dark__bottom">
               {/* Client Strip (Dark-Band Variant) */}
               <div className="ne-clients-dark" aria-label="Clients we've served">
@@ -287,7 +263,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="#the-model"
+                href="#services"
                 className="ne-scroll-down"
                 aria-label="Scroll down to explore services"
               >
@@ -311,51 +287,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. "The Model" Split Section */}
-      <section
-        id="the-model"
-        className="ds-section ds-surface-white"
-        data-strip-accent="2"
-        aria-labelledby="model-heading"
-      >
-        <div className="ds-container">
-          <div className="ne-model-grid">
-            <ImageReveal>
-              <DashedFrame className="ne-model-frame">
-                <ModelTeamIllustration />
-              </DashedFrame>
-            </ImageReveal>
-
-            <div>
-              <Reveal variant="up" delay={0}>
-                <Eyebrow align="left">THE MODEL</Eyebrow>
-              </Reveal>
-              <HeadingReveal align="left">
-                <h2 id="model-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                  One local team, end to end.
-                </h2>
-              </HeadingReveal>
-              <Reveal variant="up" delay={0.1}>
-                <p className="ds-body" style={{ marginTop: '12px' }}>
-                  One local Rangirkhari team handles planning, clean installation, and long-term AMC
-                  support directly—no fragmented subcontractors.
-                </p>
-              </Reveal>
-              <Reveal variant="up" delay={0.16}>
-                <div style={{ marginTop: '20px' }}>
-                  <Magnetic>
-                    <Button href="/about" variant="secondary" compact>
-                      About Our Team →
-                    </Button>
-                  </Magnetic>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Services Overview: 3-1-3 Index Composition */}
+      {/* 4. Our Services: Responsive 1/2/3 Card Grid */}
       <section
         id="services"
         className="ds-section ds-surface-paper"
@@ -364,88 +296,82 @@ export default function HomePage() {
       >
         <div className="ds-container">
           <SectionHeading
-            eyebrow="SERVICES"
-            title="Core Services"
+            eyebrow="OUR SERVICES"
+            title="Our Services"
             subtitle="Six engineering and digital disciplines — tap any service for full specifications and pricing factors."
             id="services-heading"
           />
 
-          <div className="ne-services-313">
-            {/* Left Column [01]–[03] */}
-            <Stagger alternating className="ne-services-313__col">
-              {leftServices.map((service, i) => (
-                <div key={service.slug} data-stagger-item="">
-                  <ServiceCard
-                    index={i + 1}
-                    title={service.shortName}
-                    description={service.cardSummary}
-                    icon={
-                      <ServiceKeycapIcon
-                        kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']}
-                        size={34}
-                      />
-                    }
-                    action={
-                      <Button href={`/${service.slug}`} variant="text" compact>
-                        Explore {service.shortName} →
-                      </Button>
-                    }
-                  />
-                </div>
-              ))}
-            </Stagger>
-
-            {/* Central Dashed Illustration Frame */}
-            <div className="ne-services-313__center">
-              <Parallax speed={14} scaleFrom={1.04}>
-                <Reveal variant="scale" delay={0.1}>
-                  <DashedFrame className="ne-services-313__center-frame">
-                    <span className="ds-spec-caption">INTEGRATED STACK · 01–06</span>
-                    <HeroConnectedBlockIllustration />
-                  </DashedFrame>
-                </Reveal>
-              </Parallax>
-            </div>
-
-            {/* Right Column [04]–[06] */}
-            <Stagger alternating className="ne-services-313__col">
-              {rightServices.map((service, i) => (
-                <div key={service.slug} data-stagger-item="">
-                  <ServiceCard
-                    index={i + 4}
-                    title={service.shortName}
-                    description={service.cardSummary}
-                    icon={
-                      <ServiceKeycapIcon
-                        kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']}
-                        size={34}
-                      />
-                    }
-                    action={
-                      <Button href={`/${service.slug}`} variant="text" compact>
-                        Explore {service.shortName} →
-                      </Button>
-                    }
-                  />
-                </div>
-              ))}
-            </Stagger>
-          </div>
+          <Stagger alternating className="ne-services-grid">
+            {SERVICES_LIST.map((service, i) => (
+              <div key={service.slug} data-stagger-item="">
+                <ServiceCard
+                  index={i + 1}
+                  total={SERVICES_LIST.length}
+                  title={service.shortName}
+                  description={service.cardSummary}
+                  href={`/${service.slug}`}
+                  actionLabel="Explore service"
+                  icon={
+                    <ServiceKeycapIcon
+                      kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']}
+                      size={40}
+                    />
+                  }
+                />
+              </div>
+            ))}
+          </Stagger>
         </div>
       </section>
 
-      {/* 4. How It Works (Horizontal Stepped Stripe Timeline) */}
+      {/* 5. Featured Projects (renders only when real projects exist in src/content/projects.ts) */}
+      <SelectedProjectsSection />
+
+      {/* 6. Why Choose Nilakshith — Compact Feature Cards */}
       <section
+        id="why-choose"
         className="ds-section ds-surface-white"
-        data-strip-accent="3"
-        aria-labelledby="how-heading"
+        data-strip-accent="0"
+        aria-labelledby="why-choose-heading"
       >
         <div className="ds-container">
           <SectionHeading
-            eyebrow="PROCESS"
-            title="How It Works"
-            subtitle="Three simple steps from survey to ongoing AMC."
-            id="how-heading"
+            eyebrow="WHY CHOOSE NILAKSHITH"
+            title="Built for Reliability in Barak Valley"
+            subtitle="Local presence, transparent execution, and accountable post-installation support."
+            id="why-choose-heading"
+          />
+
+          <Stagger alternating className="ne-why-choose-grid">
+            {WHY_CHOOSE.map((card) => (
+              <div key={card.index} data-stagger-item="">
+                <article className="ne-why-choose-card">
+                  <div className="ne-why-choose-card__icon">
+                    <ServiceKeycapIcon kind={card.icon} size={36} />
+                  </div>
+                  <h3 className="ne-why-choose-card__title">{card.title}</h3>
+                  <p className="ne-why-choose-card__body">{card.body}</p>
+                </article>
+              </div>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* 7. Our Process (Consult -> Install -> Support) */}
+      <section
+        id="process"
+        className="ds-section ds-surface-paper"
+        data-strip-accent="3"
+        aria-labelledby="process-heading"
+      >
+        <div className="ds-container">
+          <SectionHeading
+            eyebrow="OUR PROCESS"
+            title="How We Deliver"
+            subtitle="Three clear steps from initial site survey to ongoing AMC support."
+            id="process-heading"
           />
 
           <TimelineProcess>
@@ -493,57 +419,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Proof Section (hidden behind SHOW_PROOF until real assets/quotes are supplied) */}
+      {/* 8. Testimonials (renders only when real reviews exist in src/content/reviews.ts) */}
       <ProofSection />
 
-      {/* 6. "Why Nilakshith" Asymmetric Bento Grid */}
+      {/* 9. FAQs + CCTV Cost-Factors Explainer */}
       <section
-        className="ds-section ds-surface-paper"
-        data-strip-accent="0"
-        aria-labelledby="why-heading"
-      >
-        <div className="ds-container">
-          <SectionHeading
-            eyebrow="WHY US"
-            title="Built for Reliability in Barak Valley"
-            subtitle="Local presence, transparent execution, and accountable post-installation support."
-            id="why-heading"
-          />
-
-          <Stagger alternating className="ne-why-bento">
-            {WHY_BENTO.map((card) => (
-              <div key={card.index} data-stagger-item="">
-                <DashedFrame
-                  as="article"
-                  className="ne-why-card"
-                >
-                  <div className="ne-why-card__top">
-                    <div>
-                      <IndexLabel index={card.index} />
-                      <h3 className="ne-why-card__title">{card.title}</h3>
-                    </div>
-                    <ServiceKeycapIcon kind={card.icon} size={42} />
-                  </div>
-
-                  {'hasStripeGraphic' in card && card.hasStripeGraphic && (
-                    <StripWipe stagger={0.09} className="ne-why-card__stepped-graphic">
-                      <span data-strip-bar="" aria-hidden="true" />
-                      <span data-strip-bar="" aria-hidden="true" />
-                      <span data-strip-bar="" aria-hidden="true" />
-                      <span data-strip-bar="" aria-hidden="true" />
-                    </StripWipe>
-                  )}
-
-                  <p className="ne-why-card__body">{card.body}</p>
-                </DashedFrame>
-              </div>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* 7. FAQ Accordion + CCTV Cost-Factors Explainer */}
-      <section
+        id="faqs"
         className="ds-section ds-surface-white"
         data-strip-accent="2"
         aria-labelledby="faq-heading"
@@ -616,8 +497,8 @@ export default function HomePage() {
               </HeadingReveal>
               <Reveal variant="up" delay={0.08}>
                 <p className="ds-body" style={{ marginTop: '10px' }}>
-                  Same-day responses during business hours. Send your project details or call our
-                  Silchar office directly.
+                  Same-day local response during business hours. Send your project details or call
+                  our Silchar office directly.
                 </p>
               </Reveal>
 
@@ -640,7 +521,12 @@ export default function HomePage() {
                 </div>
                 <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Hours</div>
-                  <div className="ne-contact-meta__val">{SITE.hours.display}</div>
+                  <div className="ne-contact-meta__val">
+                    <div>{SITE.hours.officeDisplay}</div>
+                    <div>
+                      {SITE.hours.emergencyDisplay} ({SITE.phoneDisplay})
+                    </div>
+                  </div>
                 </div>
               </Stagger>
 
@@ -664,8 +550,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. Final CTA ("Converging Stripes") */}
-      <ConvergingCta />
     </main>
   );
 }

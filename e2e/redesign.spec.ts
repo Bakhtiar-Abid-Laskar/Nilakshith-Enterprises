@@ -16,8 +16,25 @@ test.describe('Premium Navy redesign verification', () => {
     }
   });
 
-  test('On-site address fields are conditional on service selection', async ({ page }) => {
+  test('Simplified enquiry form keeps primary fields concise and nests optional address inside More details', async ({
+    page,
+  }) => {
     await page.goto('/contact');
+    await expect(page.getByRole('heading', { name: "Let's discuss your project" })).toBeVisible();
+    await expect(page.locator('#form-name')).toBeVisible();
+    await expect(page.locator('#form-phone')).toBeVisible();
+    await expect(page.locator('#form-service')).toBeVisible();
+    await expect(page.locator('#form-message')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Submit Enquiry' })).toBeVisible();
+
+    // New/Existing customer toggle removed from UI
+    await expect(page.getByText('New Customer')).toHaveCount(0);
+    await expect(page.getByText('Existing Customer')).toHaveCount(0);
+
+    // Optional More details is collapsed by default
+    await expect(page.locator('#form-more-details')).not.toHaveAttribute('open', '');
+    await page.locator('#form-more-details > summary').click();
+    await expect(page.locator('#form-more-details')).toHaveAttribute('open', '');
     await expect(page.locator('#form-onsite-address')).toHaveCount(0);
 
     await page.locator('#form-service').selectOption('Website Design & Development');
@@ -168,7 +185,7 @@ test.describe('Premium Navy redesign verification', () => {
     const mobileHeaderHeight = await page
       .locator('.ne-header__inner')
       .evaluate((el) => el.getBoundingClientRect().height);
-    expect(mobileHeaderHeight).toBe(72);
+    expect(mobileHeaderHeight).toBe(56);
 
     const mobileLogoHeight = await page
       .locator('.ne-clients-dark .brand-logo')
@@ -215,6 +232,7 @@ const ALL_AUDIT_ROUTES = [
   '/about',
   '/contact',
   '/privacy',
+  '/projects',
   '/terms',
   '/blog',
   '/blog/how-many-cctv-cameras-home-shop-silchar',
@@ -261,7 +279,7 @@ test.describe('Full-site route audit (desktop & mobile)', () => {
       const mobileHeaderHeight = await page
         .locator('.ne-header__inner')
         .evaluate((el) => el.getBoundingClientRect().height);
-      expect(mobileHeaderHeight, `Mobile header height on ${route}`).toBe(72);
+      expect(mobileHeaderHeight, `Mobile header height on ${route}`).toBe(56);
 
       const mobileAxe = await new AxeBuilder({ page }).analyze();
       expect(mobileAxe.violations, `Mobile Axe violations on ${route}`).toEqual([]);

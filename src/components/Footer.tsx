@@ -8,6 +8,8 @@ import { Stagger } from './motion/Stagger';
 import { ScrollToTop } from './ScrollToTop';
 import { StripeBand } from './ui/StripeBand';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { hasProjects } from '@/content/projects';
+import { SITE } from '@/content/site';
 
 // DO NOT MODIFY: Refrens banner is frozen
 const REFRENS_BANNER_PATH = path.join(
@@ -26,6 +28,7 @@ function getRefrensBannerHtml(): string {
 export function Footer() {
   // DO NOT MODIFY: Refrens banner is frozen
   const refrensBannerHtml = getRefrensBannerHtml();
+  const showProjectsLink = hasProjects();
 
   return (
     <>
@@ -103,6 +106,13 @@ export function Footer() {
                       About Us
                     </Link>
                   </li>
+                  {showProjectsLink && (
+                    <li data-stagger-item="">
+                      <Link href="/projects" className="ne-footer__link">
+                        Projects
+                      </Link>
+                    </li>
+                  )}
                   <li data-stagger-item="">
                     <Link href="/blog" className="ne-footer__link">
                       Blog
@@ -254,14 +264,17 @@ export function Footer() {
               </ul>
 
               <div className="ne-footer__meta-block">
-                <p className="ne-footer__meta-label">Opening Hours (IST)</p>
-                <p className="ne-footer__meta-text">Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed</p>
+                <p className="ne-footer__meta-label">Support &amp; Office Hours (IST)</p>
+                <p className="ne-footer__meta-text">{SITE.hours.display}</p>
+                <p className="ne-footer__meta-text">
+                  {SITE.hours.emergencyDisplay} ({SITE.phoneDisplay})
+                </p>
                 <BusinessHoursBadge />
               </div>
 
               <div className="ne-footer__meta-block">
                 <p className="ne-footer__meta-label">Service Areas</p>
-                <p className="ne-footer__meta-text">Silchar (Barak Valley, Assam)</p>
+                <p className="ne-footer__meta-text">{SITE.serviceArea}</p>
               </div>
             </div>
           </div>

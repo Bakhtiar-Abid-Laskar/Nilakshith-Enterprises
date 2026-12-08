@@ -2895,14 +2895,14 @@ header {
 }
 
 .form-label .required {
-  color: #ef4444;
+  color: var(--danger, #B91C1C);
   margin-left: 2px;
 }
 
 .form-label .optional {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--color-text-tertiary);
+  font-size: var(--text-caption, 0.75rem);
+  font-weight: 500;
+  color: var(--text-body);
   margin-left: 4px;
 }
 
@@ -2911,12 +2911,12 @@ header {
 .form-textarea {
   font-family: inherit;
   font-size: 1rem;
-  min-height: 44px;
+  min-height: var(--btn-height, 48px);
   color: var(--color-text-primary);
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
+  padding: 12px 14px;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
   width: 100%;
   box-sizing: border-box;
@@ -2943,9 +2943,10 @@ header {
 }
 
 .form-error-msg {
-  font-size: var(--text-xs);
-  color: #ef4444;
-  margin-top: 2px;
+  font-size: var(--text-caption, 0.8125rem);
+  font-weight: 500;
+  color: var(--danger, #B91C1C);
+  margin-top: 4px;
   display: none;
   text-align: left;
 }
@@ -2953,8 +2954,8 @@ header {
 .form-group.has-error .form-input,
 .form-group.has-error .form-select,
 .form-group.has-error .form-textarea {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  border-color: var(--danger, #B91C1C);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
 }
 
 .form-group.has-error .form-error-msg {

@@ -47,17 +47,24 @@
   max-width: var(--container-max);
   margin-inline: auto;
   padding: 0 var(--container-pad);
-  height: var(--header-h);
+  height: var(--header-h-mobile);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+}
+
+@media (min-width: 960px) {
+  .ne-header__inner {
+    height: var(--header-h-desktop);
+    gap: 16px;
+  }
 }
 
 .ne-header__logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--ink-950);
   flex-shrink: 0;
@@ -65,41 +72,61 @@
 }
 
 .ne-header__logo-img {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+@media (min-width: 960px) {
+  .ne-header__logo-img {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .ne-header__brand-name {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   line-height: 1.1;
   letter-spacing: -0.01em;
   font-optical-sizing: auto;
   color: var(--navy-950);
 }
 
+@media (min-width: 960px) {
+  .ne-header__brand-name {
+    font-size: 1.0625rem;
+  }
+}
+
 .ne-header__brand-sub {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-700);
-  margin-top: 2px;
+  margin-top: 1px;
+}
+
+@media (min-width: 960px) {
+  .ne-header__brand-sub {
+    font-size: 0.6875rem;
+    margin-top: 2px;
+  }
 }
 
 @media (max-width: 480px) {
   .ne-header__inner {
+    padding-inline: clamp(12px, 4vw, 20px);
     gap: 8px;
   }
 
   .ne-header__logo {
     gap: 8px;
     min-width: 0;
-    flex: 1 1 auto;
   }
 
   .ne-header__logo > div {
@@ -112,17 +139,14 @@
   }
 
   .ne-header__brand-name {
-    font-size: 0.9375rem;
+    font-size: clamp(0.875rem, 4.1vw, 0.9375rem);
     white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
   }
 
   .ne-header__brand-sub {
-    font-size: 11px;
+    font-size: clamp(9.5px, 2.75vw, 11px);
     font-weight: 500;
-    letter-spacing: 0.01em;
-    text-transform: none;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     overflow: visible;
     text-overflow: clip;
@@ -130,6 +154,7 @@
 
   .ne-header__actions {
     gap: 4px;
+    flex-shrink: 0;
   }
 }
 
@@ -137,7 +162,7 @@
 .ne-nav {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -146,6 +171,7 @@
 @media (min-width: 960px) {
   .ne-nav {
     display: flex;
+    gap: 6px;
   }
 }
 
@@ -158,10 +184,10 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   min-height: 44px;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-900);
   text-decoration: none;
@@ -170,6 +196,13 @@
   cursor: pointer;
   border-radius: var(--r-xs);
   transition: color 150ms var(--ease-out), transform 90ms var(--ease-out);
+}
+
+@media (min-width: 960px) {
+  .ne-nav__link {
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+  }
 }
 
 .ne-nav__link:active {
@@ -186,15 +219,23 @@
 .ne-nav__link::after {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 6px;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
   height: 2px;
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--sun-500) 100%);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms var(--ease-out);
   border-radius: 1px;
+}
+
+@media (min-width: 960px) {
+  .ne-nav__link::after {
+    left: 14px;
+    right: 14px;
+    bottom: 6px;
+  }
 }
 
 .ne-nav__link:hover::after,
@@ -402,18 +443,18 @@
 /* Mobile Drawer */
 .ne-mobile-drawer {
   position: fixed;
-  inset: var(--header-h) 0 0 0;
+  inset: var(--header-h-mobile) 0 0 0;
   z-index: 95;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--blue-100);
-  padding: 16px var(--container-pad) 32px;
+  padding: 12px var(--container-pad) calc(24px + var(--mobile-bar-height) + var(--safe-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   will-change: transform, opacity;
 }
 
@@ -438,17 +479,17 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .ne-mobile-drawer__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 4px;
+  padding: 10px 4px;
   min-height: 48px;
   font-family: var(--font-body);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--navy-950);
   text-decoration: none;
@@ -467,8 +508,8 @@
 .ne-mobile-drawer__services {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 0 12px 12px;
+  gap: 4px;
+  padding: 8px 0 10px 12px;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -476,9 +517,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 4px;
+  padding: 6px 4px;
   min-height: 40px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-700);
   text-decoration: none;
@@ -728,6 +769,64 @@
   color: var(--white);
 }
 
+/* ---------- Mobile Sticky Bottom Contact Bar ---------- */
+.ne-mobile-contact-bar {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  background: var(--surface-white);
+  border-top: 1px solid var(--blue-200);
+  box-shadow: 0 -4px 16px rgba(7, 27, 77, 0.1);
+  padding: 8px var(--gutter) calc(8px + var(--safe-bottom));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .ne-mobile-contact-bar {
+    display: none;
+  }
+}
+
+.ne-mobile-contact-bar__btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--btn-height);
+  padding: 0 16px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background-color var(--dur-fast) var(--ease-signal), border-color var(--dur-fast) var(--ease-signal);
+}
+
+.ne-mobile-contact-bar__btn--whatsapp {
+  background: var(--wa-green);
+  color: var(--ink-950);
+  box-shadow: var(--shadow-md);
+}
+
+.ne-mobile-contact-bar__btn--whatsapp:hover {
+  background: var(--wa-green-hover);
+}
+
+.ne-mobile-contact-bar__btn--quote {
+  background: linear-gradient(135deg, #1E6BFF, #0B4FE0);
+  color: var(--surface-white);
+  box-shadow: var(--shadow-glow);
+}
+
+.ne-mobile-contact-bar__btn--quote:hover {
+  background: linear-gradient(135deg, #0B4FE0, #0A3AB0);
+}
+
 /* ---------- Floating UI: Desktop-only FAB ---------- */
 .ne-wa-float-wrap {
   display: none;
@@ -789,6 +888,13 @@
   .ne-scroll-top {
     right: 24px;
     bottom: 84px;
+  }
+}
+
+/* Reserve bottom space beneath Footer on mobile so the sticky bottom bar never covers footer links or Refrens banner */
+@media (max-width: 767px) {
+  .ne-footer {
+    padding-bottom: calc(var(--mobile-bar-height) + var(--safe-bottom) + 40px);
   }
 }
 

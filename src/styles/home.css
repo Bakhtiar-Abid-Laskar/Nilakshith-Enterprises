@@ -10,7 +10,7 @@
 
 .ne-hero-light {
   background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 70%);
-  padding: 24px 0 32px;
+  padding: clamp(24px, 4vw, 32px) 0 clamp(28px, 4vw, 40px);
 }
 
 .ne-hero-light__inner {
@@ -18,6 +18,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.ne-hero-light__inner > * {
+  width: 100%;
 }
 
 .ne-hero-light__h1 {
@@ -29,37 +33,85 @@
   color: var(--navy-950);
   margin: 10px 0 14px;
   text-wrap: balance;
+  /* Prevent mid-word hyphenation on narrow viewports */
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 .ne-hero-light__sub {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-body);
   max-width: 54ch;
-  margin: 0 0 22px;
+  margin: 0;
 }
 
-.ne-hero-light__actions {
+.ne-hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 20px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-top: clamp(20px, 3vw, 28px);
 }
 
-.ne-hero-light__wa {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--steel-600);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.ne-hero-actions > .ds-btn,
+.ne-hero-actions .ne-magnetic,
+.ne-hero-actions .ne-magnetic > .ds-btn {
+  width: 100%;
 }
 
-.ne-hero-light__wa:hover {
+@media (min-width: 480px) {
+  .ne-hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+  }
+
+  .ne-hero-actions > .ds-btn,
+  .ne-hero-actions .ne-magnetic,
+  .ne-hero-actions .ne-magnetic > .ds-btn {
+    width: auto;
+  }
+}
+
+.ne-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 24px);
+  width: 100%;
+  margin-top: clamp(22px, 3vw, 30px);
+  padding-top: clamp(16px, 2.5vw, 22px);
+  border-top: 1px solid var(--blue-100);
+}
+
+.ne-hero-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ne-hero-stat__val {
+  font-family: var(--font-body);
+  font-size: clamp(1.1875rem, 1rem + 0.9vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--navy-950);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Hero Light Grid + Unclipped Illustration Card */
+.ne-hero-stat__lbl {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-body);
+}
+
+/* Hero Light Grid + Fixed Aspect Visual */
 .ne-hero-light__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -69,126 +121,68 @@
 
 @media (min-width: 960px) {
   .ne-hero-light__grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.12fr 0.88fr;
     gap: 44px;
   }
 }
 
-.ne-hero-visual-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  border: 1px solid var(--blue-100);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 24px 16px 32px;
-  min-height: 220px;
-  overflow: visible;
-}
-
-.ne-hero-pedestal-svg {
-  max-height: 220px;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-  position: relative;
-  z-index: 2;
-  display: block;
-  animation: ne-hero-float 6s ease-in-out infinite;
-}
-
-@keyframes ne-hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ne-hero-pedestal-svg {
-    animation: none;
-  }
-}
-
-/* Dark Lower Hero Band */
-.ne-hero-dark {
-  background-color: var(--navy-950);
-  color: var(--bg-page);
-  padding: clamp(24px, 4vw, 48px) 0 clamp(26px, 3.5vw, 42px);
-}
-
-.ne-hero-dark__top {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--hairline-inverse);
-}
-
-@media (min-width: 900px) {
-  .ne-hero-dark__top {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-}
-
-.ne-hero-dark__hours {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dusty-400);
-  margin: 0 0 16px;
-}
-
-.ne-hero-dark__stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 2.5vw, 40px);
-}
-
-.ne-hero-dark__stats > * {
+.ne-hero-visual-wrapper {
+  width: 100%;
   min-width: 0;
 }
 
-.ne-hero-dark__stat-val {
-  font-family: var(--font-body);
-  font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.875rem);
-  font-weight: 600;
-  color: var(--surface-white);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: break-word;
+.ne-hero-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--blue-200);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background: var(--blue-900);
 }
 
-.ne-hero-dark__stat-lbl {
-  font-size: 0.8125rem;
-  color: var(--dusty-400);
-  margin-top: 4px;
+.ne-hero-visual__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.ne-hero-dark__descriptor {
-  font-size: 0.9rem;
-  color: rgba(248, 250, 252, 0.78);
-  max-width: 44ch;
-  margin: 0;
+.ne-hero-visual__img {
+  object-fit: cover;
+}
+
+/* Dark Lower Hero Band (Client Strip Only) */
+.ne-hero-dark {
+  background-color: var(--navy-950);
+  color: var(--bg-page);
+  padding: clamp(20px, 3vw, 28px) 0;
 }
 
 .ne-hero-dark__bottom {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 24px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+@media (min-width: 640px) {
+  .ne-hero-dark__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ne-scroll-down {
+    align-self: center;
+  }
 }
 
 .ne-scroll-down {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: flex-end;
   width: 44px;
   height: 44px;
   border-radius: var(--r-pill);
@@ -307,105 +301,33 @@
   height: auto;
 }
 
-/* ---------- 3. Services 3-1-3 Index Composition ---------- */
-.ne-services-313 {
+/* ---------- 3. Services Even Grid (1 Mobile / 2 Tablet / 3 Desktop) ---------- */
+.ne-services-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: clamp(24px, 4vw, 36px);
-  align-items: center;
+  gap: var(--card-gap);
+  margin-top: clamp(28px, 4vw, 40px);
+  align-items: stretch;
 }
 
-@media (min-width: 768px) {
-  .ne-services-313 {
+@media (min-width: 640px) {
+  .ne-services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 28px;
-  }
-  .ne-services-313__center {
-    grid-column: 1 / -1;
-    order: -1;
+    grid-auto-rows: 1fr;
   }
 }
 
-@media (min-width: 1120px) {
-  .ne-services-313 {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px) minmax(0, 1fr);
-    gap: 24px 32px;
-  }
-  .ne-services-313__center {
-    grid-column: 2;
-    grid-row: 1;
-    order: 0;
+@media (min-width: 1024px) {
+  .ne-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.ne-services-313__col {
+.ne-services-grid > * {
+  min-width: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.ne-service-index-card {
-  padding: clamp(16px, 2.5vw, 22px);
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--r-md);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transition: border-color var(--dur-fast) var(--ease-signal), transform var(--dur-fast) var(--ease-signal);
-}
-
-.ne-service-index-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.ne-service-index-card:hover {
-  border-color: var(--steel-600);
-  transform: translateY(-2px);
-}
-
-.ne-service-index-card__title {
-  font-family: var(--font-body);
-  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--navy-950);
-  margin: 0;
-}
-
-.ne-service-index-card__desc {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-body);
-  margin: 0;
-}
-
-.ne-services-313__center-frame {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.ne-services-313__center-frame svg {
-  max-height: 220px;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-}
-
-@media (max-width: 767px) {
-  .ne-service-index-card .ds-btn {
-    width: 100%;
-  }
 }
 
 /* ---------- 4. Service Deep-Dive Rows (All 6 Services) ---------- */
@@ -648,79 +570,73 @@
   background: var(--bg-page);
 }
 
-/* ---------- 7. "Why Nilakshith" Balanced 2x2 Bento Grid ---------- */
-.ne-why-bento {
+/* ---------- 7. Why Choose Nilakshith — Compact Feature Cards ---------- */
+.ne-why-choose-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: clamp(24px, 4vw, 36px);
+  gap: var(--card-gap);
+  margin-top: clamp(32px, 5vw, 48px);
 }
 
-@media (min-width: 768px) {
-  .ne-why-bento {
+@media (min-width: 640px) {
+  .ne-why-choose-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.ne-why-card {
-  height: 100%;
-  padding: clamp(18px, 2.5vw, 24px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .ne-why-card {
-    min-height: 184px;
-    gap: 16px;
+@media (min-width: 1024px) {
+  .ne-why-choose-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.ne-why-card__top {
+.ne-why-choose-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: var(--card-pad);
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--card-gap);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
 
-.ne-why-card__title {
+.ne-why-choose-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-400);
+  box-shadow: var(--elev-2);
+}
+
+.ne-why-choose-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--blue-50);
+  border-radius: var(--radius-card);
+  color: var(--blue-600);
+}
+
+.ne-why-choose-card__title {
   font-family: var(--font-body);
-  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+  font-size: var(--text-h3);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--navy-950);
-  margin: 8px 0 0;
-}
-
-.ne-why-card__body {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-body);
   margin: 0;
 }
 
-/* Stepped stripe graphic inside wide bento card */
-.ne-why-card__stepped-graphic {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
+.ne-why-choose-card__body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-body);
+  margin: 0;
+  max-width: 100%;
 }
-
-.ne-why-card__stepped-graphic span {
-  display: block;
-  height: 5px;
-  border-radius: 2px;
-}
-
-.ne-why-card__stepped-graphic span:nth-child(1) { width: 45%; background: var(--stripe-1); }
-.ne-why-card__stepped-graphic span:nth-child(2) { width: 65%; background: var(--stripe-2); }
-.ne-why-card__stepped-graphic span:nth-child(3) { width: 82%; background: var(--stripe-4); }
-.ne-why-card__stepped-graphic span:nth-child(4) { width: 100%; background: var(--stripe-5); }
 
 /* ---------- 8. FAQ & CCTV Cost Explainer ---------- */
 .ne-faq-grid {
@@ -822,9 +738,18 @@
   padding: clamp(20px, 3.5vw, 34px);
 }
 
-/* Form Optional Disclosure */
+/* Form Heading & Optional Disclosure */
+.ne-form-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy-950);
+  margin: 0;
+}
+
 .ne-form-disclosure {
-  margin: 14px 0 18px;
+  margin: 4px 0;
   border: 1px solid var(--border-light);
   border-radius: var(--r-sm);
   background: var(--bg-page);
@@ -833,17 +758,34 @@
 .ne-form-disclosure__summary {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--btn-height);
   cursor: pointer;
   padding: 10px 14px;
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   font-weight: 600;
   color: var(--navy-950);
 }
 
+.ne-form-disclosure__summary:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
 .ne-form-disclosure__body {
-  padding: 6px 14px 14px;
+  padding: 14px;
   border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ne-form-disclosure__onsite {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--blue-200);
 }
 
 /* ---------- 10. Converging Stripes Final CTA ---------- */
@@ -1002,10 +944,9 @@
   50% { transform: translateY(-4px); }
 }
 
-.ne-model-grid > *,
-.ne-services-313 > *,
+.ne-services-grid > *,
 .ne-deepdive-row__grid > *,
-.ne-why-bento > *,
+.ne-why-choose-grid > *,
 .ne-faq-grid > *,
 .ne-contact-grid > * {
   min-width: 0;

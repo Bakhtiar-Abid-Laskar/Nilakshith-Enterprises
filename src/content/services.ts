@@ -20,6 +20,12 @@ export interface ServiceDefinition {
   overviewText: string;
   imageSrc: string;
   imageAlt: string;
+  /**
+   * Optional real field photograph for this service's hero slot.
+   * Drop landscape .webp photos into `public/assets/img/services/` (e.g. `photo-cctv.webp`)
+   * and set `photoSrc: '/assets/img/services/photo-cctv.webp'` when available.
+   */
+  photoSrc?: string;
   offers: readonly ServiceOfferItem[];
   faqs: readonly ServiceFaqItem[];
   hasAmcAnchor?: boolean;
@@ -108,7 +114,7 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
       {
         question: 'How quickly can your team inspect a site in Silchar?',
         answer:
-          'We offer same-day response during business hours (Mon–Sat, 9 AM – 7 PM) for site surveys and network troubleshooting across Silchar.',
+          'We offer same-day local response during business hours (Mon–Sat, 9 AM – 7 PM IST) for site surveys and network troubleshooting in Silchar, plus a 24/7 emergency support line.',
       },
     ],
   },

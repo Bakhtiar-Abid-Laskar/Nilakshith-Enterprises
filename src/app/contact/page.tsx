@@ -6,6 +6,11 @@ import { BusinessHoursBadge } from '@/components/BusinessHoursBadge';
 import { ConsentIframe } from '@/components/ConsentIframe';
 import { CopyAddressButton } from '@/components/CopyAddressButton';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { HeadingReveal } from '@/components/motion/HeadingReveal';
+import { ImageReveal } from '@/components/motion/ImageReveal';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Stagger';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { SERVICES_LIST } from '@/content/services';
@@ -75,36 +80,42 @@ export default function ContactPage() {
         }}
       />
 
-      <section className="ne-page-hero">
+      <section className="ne-page-hero" data-strip-accent="1">
         <div className="ds-container">
           <div className="ne-page-hero__inner">
-            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Contact</span>
-            </nav>
-            <span className="ds-spec-caption">CONTACT US · SILCHAR &amp; BARAK VALLEY</span>
-            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-              Get IT, Security, Web &amp; Solar Support in Barak Valley
-            </h1>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              Request a site survey or free quote in Silchar and Barak Valley.
-            </p>
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+            <Reveal variant="up" immediate delay={0}>
+              <span className="ds-spec-caption">CONTACT US · SILCHAR &amp; BARAK VALLEY</span>
+            </Reveal>
+            <Reveal variant="mask" immediate delay={0}>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                Get IT, Security, Web &amp; Solar Support in Barak Valley
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={0.06}>
+              <p className="ds-body" style={{ marginTop: '10px' }}>
+                Request a site survey or free quote in Silchar and Barak Valley.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="ds-section ds-surface-white" aria-labelledby="contact-main-heading">
+      <section className="ds-section ds-surface-white" data-strip-accent="2" aria-labelledby="contact-main-heading">
         <div className="ds-container">
           <div className="ne-contact-layout">
             <div>
               <span className="ds-spec-caption">DIRECT ENQUIRY</span>
-              <h2 id="contact-main-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '20px' }}>
-                Send an Enquiry
-              </h2>
-              <DashedFrame className="ne-form-frame" style={{ padding: 'clamp(16px, 3vw, 28px)' }}>
-                <EnquiryForm />
-              </DashedFrame>
+              <HeadingReveal align="left">
+                <h2 id="contact-main-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '20px' }}>
+                  Send an Enquiry
+                </h2>
+              </HeadingReveal>
+              <Reveal variant="up" delay={0.08}>
+                <DashedFrame className="ne-form-frame" style={{ padding: 'clamp(16px, 3vw, 28px)' }}>
+                  <EnquiryForm />
+                </DashedFrame>
+              </Reveal>
             </div>
 
             <aside className="ne-contact-sidebar ds-card-spec spec-frame">
@@ -217,40 +228,46 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="ds-section ds-surface-paper" aria-label="Map location">
+      <section className="ds-section ds-surface-paper" data-strip-accent="3" aria-label="Map location">
         <div className="ds-container">
-          <ConsentIframe
-            src={SITE.address.mapsEmbedUrl}
-            title="Nilakshith Enterprise Office Location Map"
-            facadeImage="/assets/img/map_placeholder.webp"
-            facadeAlt="Nilakshith Enterprise location map"
-            height="360px"
-          />
+          <ImageReveal curtain={false} zoomSettle={false} parallaxDistance={10}>
+            <ConsentIframe
+              src={SITE.address.mapsEmbedUrl}
+              title="Nilakshith Enterprise Office Location Map"
+              facadeImage="/assets/img/map_placeholder.webp"
+              facadeAlt="Nilakshith Enterprise location map"
+              height="360px"
+            />
+          </ImageReveal>
         </div>
       </section>
 
-      <section className="ds-section ds-surface-white" aria-labelledby="quick-links-heading">
+      <section className="ds-section ds-surface-white" data-strip-accent="1" aria-labelledby="quick-links-heading">
         <div className="ds-container">
           <span className="ds-spec-caption">EXPLORE OUR SERVICES</span>
-          <h2 id="quick-links-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '24px' }}>
-            What Can We Help You With?
-          </h2>
-          <div className="ne-grid-3">
+          <HeadingReveal align="left">
+            <h2 id="quick-links-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '24px' }}>
+              What Can We Help You With?
+            </h2>
+          </HeadingReveal>
+          <Stagger alternating className="ne-grid-3">
             {SERVICES_LIST.map((svc, idx) => (
-              <article key={svc.slug} className="ds-card-spec">
-                <span className="ds-spec-caption">0{idx + 1} / 06</span>
-                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
-                  {svc.name}
-                </h3>
-                <p className="ds-body" style={{ fontSize: '0.9rem', marginTop: '6px' }}>
-                  {svc.metaDescription}
-                </p>
-                <Link href={`/${svc.slug}`} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
-                  Learn More →
-                </Link>
-              </article>
+              <div key={svc.slug} data-stagger-item="">
+                <article className="ds-card-spec" style={{ height: '100%' }}>
+                  <span className="ds-spec-caption">0{idx + 1} / 06</span>
+                  <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                    {svc.name}
+                  </h3>
+                  <p className="ds-body" style={{ fontSize: '0.9rem', marginTop: '6px' }}>
+                    {svc.metaDescription}
+                  </p>
+                  <Link href={`/${svc.slug}`} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
+                    Learn More →
+                  </Link>
+                </article>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
     </main>

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import '@/styles/home.css';
 import '@/styles/services.css';
 import { FaqAccordion } from '@/components/FaqAccordion';
@@ -7,11 +6,20 @@ import {
   ServiceIllustration,
   type ServiceIllustrationKey,
 } from '@/components/illustrations/IsometricIllustrations';
+import { ServiceHero } from '@/components/sections/ServiceHero';
+import { HeadingReveal } from '@/components/motion/HeadingReveal';
+import { HorizontalGallery } from '@/components/motion/HorizontalGallery';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Stagger';
+import { TimelineProcess } from '@/components/motion/TimelineProcess';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IndexLabel } from '@/components/ui/IndexLabel';
+import { ServiceCard } from '@/components/ui/ServiceCard';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST, type ServiceDefinition } from '@/content/services';
 import { SITE } from '@/content/site';
@@ -45,128 +53,119 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
     ],
   };
 
-  const hasFeaturedOffer = service.offers.length % 2 === 1;
-  const featuredOffer = hasFeaturedOffer ? service.offers[0] : null;
-  const gridOffers = hasFeaturedOffer ? service.offers.slice(1) : service.offers;
-
   return (
     <main id="main-content" className="ds-stripe-notches">
       <JsonLd data={schemaGraph} />
 
-      {/* Page Hero */}
-      <section className="ne-svc-hero">
-        <div className="ds-container">
-          <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/services">Services</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{service.shortName}</span>
-          </nav>
+      {/* Centralized Service Page Hero */}
+      <ServiceHero
+        breadcrumb={
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/services' },
+              { label: service.shortName },
+            ]}
+          />
+        }
+        eyebrow="SILCHAR & BARAK VALLEY"
+        title={service.name}
+        description={service.heroIntro}
+        actions={
+          <>
+            <Magnetic>
+              <Button href={`/contact?service=${service.querySlug}`} variant="primary">
+                Get a Free Quote
+              </Button>
+            </Magnetic>
+            <Magnetic>
+              <Button
+                href={SITE.whatsappDefaultUrl}
+                external
+                variant="whatsapp"
+                data-wa-cta={`service-${service.slug}`}
+              >
+                <WhatsAppIcon size={18} />
+                <span>WhatsApp Us</span>
+              </Button>
+            </Magnetic>
+          </>
+        }
+        illustration={<ServiceIllustration slug={service.slug as ServiceIllustrationKey} />}
+      />
 
-          <div className="ne-svc-hero__grid">
-            <div>
-              <Eyebrow align="left">SILCHAR &amp; BARAK VALLEY</Eyebrow>
-              <h1 className="ds-h1" style={{ marginTop: '10px' }}>
-                {service.name}
-              </h1>
-              <p className="ds-body" style={{ marginTop: '14px' }}>
-                {service.heroIntro}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '24px', alignItems: 'center' }}>
-                <Button href={`/contact?service=${service.querySlug}`} variant="primary" compact>
-                  Get a Free Quote
-                </Button>
-                <a
-                  href={SITE.whatsappDefaultUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ds-btn ds-btn--text ds-btn--compact"
-                  data-wa-cta={`service-${service.slug}`}
-                >
-                  <WhatsAppIcon size={15} />
-                  <span>WhatsApp Us</span>
-                </a>
-              </div>
-            </div>
-
-            <DashedFrame className="ne-deepdive-row__visual">
-              <ServiceIllustration slug={service.slug as ServiceIllustrationKey} />
-              <div className="ne-deepdive-row__stripe-base">
-                <StripeBand />
-              </div>
-            </DashedFrame>
-          </div>
-        </div>
-      </section>
-
-      <StripeBand variant="horizon" />
+      <StripeBand variant="hero-base" />
 
       {/* What We Offer */}
-      <section className="ds-section ds-surface-white" aria-labelledby="what-we-offer-heading">
+      <section
+        className="ds-section ds-surface-white"
+        data-strip-accent="2"
+        aria-labelledby="what-we-offer-heading"
+      >
         <div className="ds-container">
           <div style={{ maxWidth: '640px' }}>
-            <Eyebrow align="left">WHAT&apos;S INCLUDED</Eyebrow>
-            <h2 id="what-we-offer-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-              What We Offer
-            </h2>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              {service.overviewText}
-            </p>
+            <Reveal variant="up" immediate delay={0}>
+              <Eyebrow align="left">WHAT&apos;S INCLUDED</Eyebrow>
+            </Reveal>
+            <HeadingReveal align="left">
+              <h2 id="what-we-offer-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                What We Offer
+              </h2>
+            </HeadingReveal>
+            <Reveal variant="up" delay={0.08}>
+              <p className="ds-body" style={{ marginTop: '10px' }}>
+                {service.overviewText}
+              </p>
+            </Reveal>
           </div>
 
-          <div className="ne-offers-grid">
-            {featuredOffer && (
-              <DashedFrame as="article" className="ne-offer-featured">
-                <IndexLabel index={1} />
-                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
-                  {featuredOffer.title}
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  {featuredOffer.description}
-                </p>
-              </DashedFrame>
-            )}
-
-            {gridOffers.map((offer, i) => (
-              <article key={offer.title} className="ds-card-spec">
-                <IndexLabel index={i + (hasFeaturedOffer ? 2 : 1)} />
-                <h3 className="ds-h3" style={{ marginTop: '4px' }}>
-                  {offer.title}
-                </h3>
-                <p className="ds-body" style={{ fontSize: '0.9375rem' }}>
-                  {offer.description}
-                </p>
-              </article>
+          <Stagger alternating className="ne-offers-grid">
+            {service.offers.map((offer, i) => (
+              <div key={offer.title} data-stagger-item="">
+                <ServiceCard
+                  index={i + 1}
+                  title={offer.title}
+                  description={offer.description}
+                />
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* CCTV AMC Anchor Section (preserved for /cctv#amc and /cctv-security#amc) */}
       {service.hasAmcAnchor && (
-        <section id="amc" className="ds-section ds-surface-paper" aria-labelledby="amc-heading">
+        <section
+          id="amc"
+          className="ds-section ds-surface-paper"
+          data-strip-accent="4"
+          aria-labelledby="amc-heading"
+        >
           <div className="ds-container">
-            <DashedFrame className="ne-offer-featured" variant="dark">
-              <Eyebrow align="left">ANNUAL MAINTENANCE</Eyebrow>
-              <h2
-                id="amc-heading"
-                className="ds-h2"
-                style={{ marginTop: '8px', color: 'var(--surface-white)' }}
-              >
-                CCTV AMC (Annual Maintenance Contracts)
-              </h2>
-              <p className="ds-body" style={{ marginTop: '10px', color: 'rgba(248, 250, 252, 0.85)' }}>
-                Keep your cameras, NVR/DVR storage, power supplies, and cabling operating reliably
-                year-round with scheduled preventive visits and priority fault response in Silchar
-                and Barak Valley.
-              </p>
-              <div style={{ marginTop: '18px' }}>
-                <Button href="/contact?service=cctv-security" variant="inverse" compact>
-                  Enquire About CCTV AMC
-                </Button>
-              </div>
-            </DashedFrame>
+            <Reveal variant="scale">
+              <DashedFrame className="ne-offer-featured" variant="dark">
+                <Eyebrow align="left">ANNUAL MAINTENANCE</Eyebrow>
+                <h2
+                  id="amc-heading"
+                  className="ds-h2"
+                  style={{ marginTop: '8px', color: 'var(--surface-white)' }}
+                >
+                  CCTV AMC (Annual Maintenance Contracts)
+                </h2>
+                <p className="ds-body" style={{ marginTop: '10px', color: 'rgba(248, 250, 252, 0.85)' }}>
+                  Keep your cameras, NVR/DVR storage, power supplies, and cabling operating reliably
+                  year-round with scheduled preventive visits and priority fault response in Silchar
+                  and Barak Valley.
+                </p>
+                <div style={{ marginTop: '18px' }}>
+                  <Magnetic>
+                    <Button href="/contact?service=cctv-security" variant="inverse" compact>
+                      Enquire About CCTV AMC
+                    </Button>
+                  </Magnetic>
+                </div>
+              </DashedFrame>
+            </Reveal>
           </div>
         </section>
       )}
@@ -174,93 +173,114 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       {/* Process Strip */}
       <section
         className={`ds-section${service.hasAmcAnchor ? ' ds-surface-white' : ' ds-surface-paper'}`}
+        data-strip-accent="3"
         aria-labelledby="how-it-works-heading"
       >
         <div className="ds-container">
-          <Eyebrow align="left">PROCESS</Eyebrow>
-          <h2 id="how-it-works-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-            How It Works
-          </h2>
-          <div className="ne-stepped-process">
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={1} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Consult &amp; Survey
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Share your requirements and schedule a local site inspection in Silchar or Barak
-                  Valley.
-                </p>
-              </div>
-            </article>
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={2} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Install &amp; Deliver
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Clean installation, configuration, testing, and full handover by our local team.
-                </p>
-              </div>
-            </article>
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={3} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Ongoing Support
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Same-day response and optional Annual Maintenance Contracts (AMC).
-                </p>
-              </div>
-            </article>
-          </div>
+          <Reveal variant="up" delay={0}>
+            <Eyebrow align="left">PROCESS</Eyebrow>
+          </Reveal>
+          <HeadingReveal align="left">
+            <h2 id="how-it-works-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+              How It Works
+            </h2>
+          </HeadingReveal>
+          <TimelineProcess>
+            <div className="ne-stepped-process">
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={1} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Consult &amp; Survey
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Share your requirements and schedule a local site inspection in Silchar or Barak
+                    Valley.
+                  </p>
+                </div>
+              </article>
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={2} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Install &amp; Deliver
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Clean installation, configuration, testing, and full handover by our local team.
+                  </p>
+                </div>
+              </article>
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={3} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Ongoing Support
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Same-day response and optional Annual Maintenance Contracts (AMC).
+                  </p>
+                </div>
+              </article>
+            </div>
+          </TimelineProcess>
         </div>
       </section>
 
       {/* FAQs */}
       <section
         className={`ds-section${service.hasAmcAnchor ? ' ds-surface-paper' : ' ds-surface-white'}`}
+        data-strip-accent="0"
         aria-labelledby="service-faq-heading"
       >
         <div className="ds-container" style={{ maxWidth: '840px' }}>
-          <Eyebrow align="left">FAQS</Eyebrow>
-          <h2 id="service-faq-heading" className="ds-h2" style={{ marginTop: '10px', marginBottom: '24px' }}>
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion items={service.faqs} />
+          <Reveal variant="up" delay={0}>
+            <Eyebrow align="left">FAQS</Eyebrow>
+          </Reveal>
+          <HeadingReveal align="left">
+            <h2 id="service-faq-heading" className="ds-h2" style={{ marginTop: '10px', marginBottom: '24px' }}>
+              Frequently Asked Questions
+            </h2>
+          </HeadingReveal>
+          <Reveal variant="up" delay={0.08}>
+            <FaqAccordion items={service.faqs} />
+          </Reveal>
         </div>
       </section>
 
-      {/* Related Services */}
-      <section className="ds-section ds-surface-white" aria-labelledby="related-services-heading">
+      {/* Related Services (Desktop horizontal scrubbed gallery, mobile swipeable/stack) */}
+      <section
+        className="ds-section ds-surface-white"
+        data-strip-accent="1"
+        aria-labelledby="related-services-heading"
+      >
         <div className="ds-container">
-          <Eyebrow align="left">EXPLORE MORE</Eyebrow>
-          <h2 id="related-services-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-            Related Services
-          </h2>
+          <Reveal variant="up" delay={0}>
+            <Eyebrow align="left">EXPLORE MORE</Eyebrow>
+          </Reveal>
+          <HeadingReveal align="left">
+            <h2 id="related-services-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+              Related Services
+            </h2>
+          </HeadingReveal>
 
-          <div className="ne-related-scroller">
+          <HorizontalGallery>
             {relatedServices.map((rel, idx) => (
-              <article key={rel.slug} className="ds-card-spec">
-                <IndexLabel index={idx + 1} />
-                <h3 className="ds-h3">{rel.shortName}</h3>
-                <p className="ds-body" style={{ marginTop: '4px' }}>
-                  {rel.cardSummary}
-                </p>
-                <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+              <ServiceCard
+                key={rel.slug}
+                index={idx + 1}
+                title={rel.shortName}
+                description={rel.cardSummary}
+                action={
                   <Button href={`/${rel.slug}`} variant="text" compact>
                     Explore {rel.shortName} →
                   </Button>
-                </div>
-              </article>
+                }
+              />
             ))}
-          </div>
+          </HorizontalGallery>
         </div>
       </section>
 

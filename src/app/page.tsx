@@ -11,17 +11,29 @@ import { ConsentIframe } from '@/components/ConsentIframe';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ProofSection } from '@/components/ProofSection';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import {
   HeroConnectedBlockIllustration,
   ModelTeamIllustration,
   ServiceKeycapIcon,
 } from '@/components/illustrations/IsometricIllustrations';
+import { Counter } from '@/components/motion/Counter';
+import { HeadingReveal } from '@/components/motion/HeadingReveal';
+import { ImageReveal } from '@/components/motion/ImageReveal';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Parallax } from '@/components/motion/Parallax';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Stagger';
+import { StripWipe } from '@/components/motion/StripWipe';
+import { TimelineProcess } from '@/components/motion/TimelineProcess';
+import { VelocityMarquee } from '@/components/motion/VelocityMarquee';
 import { Button } from '@/components/ui/Button';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IndexLabel } from '@/components/ui/IndexLabel';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ServiceCard } from '@/components/ui/ServiceCard';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
@@ -153,60 +165,76 @@ export default function HomePage() {
       <JsonLd data={schemaGraph} />
 
       {/* 1. Hero: Light/Dark Split with Horizon Stripe */}
-      <section className="ne-hero-split" aria-label="Introduction">
+      <section className="ne-hero-split" data-strip-accent="1" aria-label="Introduction">
         <div className="ne-hero-light">
           <div className="ds-container">
-            <div className="ne-hero-light__inner">
-              <Eyebrow align="left">SILCHAR · BARAK VALLEY, ASSAM</Eyebrow>
-              <h1 className="ne-hero-light__h1">
-                IT, Security, Web &amp; Solar Solutions for Silchar
-              </h1>
-              <p className="ne-hero-light__sub">
-                One Silchar engineering team for networking, CCTV, websites, mobile apps, IT AMC,
-                and solar systems.
-              </p>
-              <div className="ne-hero-light__actions">
-                <Button href="/contact" variant="primary" compact>
-                  Get a Free Quote
-                </Button>
-                <Button href="/services" variant="text" compact>
-                  Explore Services →
-                </Button>
-                <a
-                  href={SITE.whatsappDefaultUrl}
-                  className="ne-hero-light__wa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-wa-cta="hero"
-                >
-                  WhatsApp Us
-                </a>
+            <div className="ne-hero-light__grid">
+              <div className="ne-hero-light__inner">
+                <Reveal variant="up" immediate delay={0}>
+                  <Eyebrow align="left">SILCHAR · BARAK VALLEY, ASSAM</Eyebrow>
+                </Reveal>
+                <Reveal variant="mask" immediate delay={0}>
+                  <h1 className="ne-hero-light__h1">
+                    IT, Security, Web &amp; Solar Solutions for Silchar
+                  </h1>
+                </Reveal>
+                <Reveal variant="up" immediate delay={0.06}>
+                  <p className="ne-hero-light__sub">
+                    One Silchar engineering team for networking, CCTV, websites, mobile apps, IT AMC,
+                    and solar systems.
+                  </p>
+                </Reveal>
+                <Reveal variant="up" immediate delay={0.12}>
+                  <div className="ne-hero-actions">
+                    <Magnetic>
+                      <Button href="/contact" variant="primary">
+                        Get a Free Quote
+                      </Button>
+                    </Magnetic>
+                    <Magnetic>
+                      <Button
+                        href={SITE.whatsappDefaultUrl}
+                        external
+                        variant="whatsapp"
+                        data-wa-cta="hero"
+                      >
+                        <WhatsAppIcon size={18} />
+                        <span>WhatsApp Us</span>
+                      </Button>
+                    </Magnetic>
+                    <Button href="/services" variant="text" compact>
+                      Explore Services →
+                    </Button>
+                  </div>
+                </Reveal>
               </div>
+
+              <Parallax speed={14} scaleFrom={1.03} className="ne-hero-visual-card">
+                <HeroConnectedBlockIllustration className="ne-hero-pedestal-svg" />
+              </Parallax>
             </div>
           </div>
         </div>
 
-        {/* Horizon Stripe + Isometric Connected Block on Pedestal */}
-        <div className="ne-hero-horizon-wrap">
-          <StripeBand variant="horizon" />
-          <div className="ne-hero-pedestal-slot">
-            <HeroConnectedBlockIllustration className="ne-hero-pedestal-svg" />
-          </div>
-        </div>
+        <StripeBand variant="hero-base" />
 
         {/* Dark Lower Band */}
-        <div className="ne-hero-dark">
+        <div className="ne-hero-dark" data-strip-accent="4">
           <div className="ds-container">
             <div className="ne-hero-dark__top">
               <div>
                 <p className="ne-hero-dark__hours">Mon–Sat 9–7 IST · Silchar</p>
                 <div className="ne-hero-dark__stats">
                   <div>
-                    <div className="ne-hero-dark__stat-val">500+</div>
+                    <div className="ne-hero-dark__stat-val">
+                      <Counter target={500} suffix="+" />
+                    </div>
                     <div className="ne-hero-dark__stat-lbl">Active customers</div>
                   </div>
                   <div>
-                    <div className="ne-hero-dark__stat-val">10+</div>
+                    <div className="ne-hero-dark__stat-val">
+                      <Counter target={10} suffix="+" />
+                    </div>
                     <div className="ne-hero-dark__stat-lbl">Years experience</div>
                   </div>
                   <div>
@@ -224,7 +252,7 @@ export default function HomePage() {
               {/* Client Strip (Dark-Band Variant) */}
               <div className="ne-clients-dark" aria-label="Clients we've served">
                 <p className="ne-clients-dark__label">Clients we&apos;ve served</p>
-                <div className="brands-track-wrapper">
+                <VelocityMarquee>
                   <div className="brands-track">
                     <ul className="brands-list" role="list">
                       {PROTECTED_BRANDS.map((b) => (
@@ -255,7 +283,7 @@ export default function HomePage() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </VelocityMarquee>
               </div>
 
               <a
@@ -284,34 +312,56 @@ export default function HomePage() {
       </section>
 
       {/* 2. "The Model" Split Section */}
-      <section id="the-model" className="ds-section ds-surface-white" aria-labelledby="model-heading">
+      <section
+        id="the-model"
+        className="ds-section ds-surface-white"
+        data-strip-accent="2"
+        aria-labelledby="model-heading"
+      >
         <div className="ds-container">
           <div className="ne-model-grid">
-            <DashedFrame className="ne-model-frame">
-              <ModelTeamIllustration />
-            </DashedFrame>
+            <ImageReveal>
+              <DashedFrame className="ne-model-frame">
+                <ModelTeamIllustration />
+              </DashedFrame>
+            </ImageReveal>
 
             <div>
-              <Eyebrow align="left">THE MODEL</Eyebrow>
-              <h2 id="model-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                One local team, end to end.
-              </h2>
-              <p className="ds-body" style={{ marginTop: '12px' }}>
-                One local Rangirkhari team handles planning, clean installation, and long-term AMC
-                support directly—no fragmented subcontractors.
-              </p>
-              <div style={{ marginTop: '20px' }}>
-                <Button href="/about" variant="secondary" compact>
-                  About Our Team →
-                </Button>
-              </div>
+              <Reveal variant="up" delay={0}>
+                <Eyebrow align="left">THE MODEL</Eyebrow>
+              </Reveal>
+              <HeadingReveal align="left">
+                <h2 id="model-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                  One local team, end to end.
+                </h2>
+              </HeadingReveal>
+              <Reveal variant="up" delay={0.1}>
+                <p className="ds-body" style={{ marginTop: '12px' }}>
+                  One local Rangirkhari team handles planning, clean installation, and long-term AMC
+                  support directly—no fragmented subcontractors.
+                </p>
+              </Reveal>
+              <Reveal variant="up" delay={0.16}>
+                <div style={{ marginTop: '20px' }}>
+                  <Magnetic>
+                    <Button href="/about" variant="secondary" compact>
+                      About Our Team →
+                    </Button>
+                  </Magnetic>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. Services Overview: 3-1-3 Index Composition */}
-      <section id="services" className="ds-section ds-surface-paper" aria-labelledby="services-heading">
+      <section
+        id="services"
+        className="ds-section ds-surface-paper"
+        data-strip-accent="1"
+        aria-labelledby="services-heading"
+      >
         <div className="ds-container">
           <SectionHeading
             eyebrow="SERVICES"
@@ -322,56 +372,74 @@ export default function HomePage() {
 
           <div className="ne-services-313">
             {/* Left Column [01]–[03] */}
-            <div className="ne-services-313__col">
+            <Stagger alternating className="ne-services-313__col">
               {leftServices.map((service, i) => (
-                <article key={service.slug} className="ne-service-index-card">
-                  <div className="ne-service-index-card__head">
-                    <IndexLabel index={i + 1} />
-                    <ServiceKeycapIcon kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']} size={34} />
-                  </div>
-                  <h3 className="ne-service-index-card__title">{service.shortName}</h3>
-                  <p className="ne-service-index-card__desc">{service.cardSummary}</p>
-                  <div style={{ marginTop: '4px' }}>
-                    <Button href={`/${service.slug}`} variant="text" compact>
-                      Explore {service.shortName} →
-                    </Button>
-                  </div>
-                </article>
+                <div key={service.slug} data-stagger-item="">
+                  <ServiceCard
+                    index={i + 1}
+                    title={service.shortName}
+                    description={service.cardSummary}
+                    icon={
+                      <ServiceKeycapIcon
+                        kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']}
+                        size={34}
+                      />
+                    }
+                    action={
+                      <Button href={`/${service.slug}`} variant="text" compact>
+                        Explore {service.shortName} →
+                      </Button>
+                    }
+                  />
+                </div>
               ))}
-            </div>
+            </Stagger>
 
             {/* Central Dashed Illustration Frame */}
             <div className="ne-services-313__center">
-              <DashedFrame className="ne-services-313__center-frame">
-                <span className="ds-spec-caption">INTEGRATED STACK · 01–06</span>
-                <HeroConnectedBlockIllustration />
-              </DashedFrame>
+              <Parallax speed={14} scaleFrom={1.04}>
+                <Reveal variant="scale" delay={0.1}>
+                  <DashedFrame className="ne-services-313__center-frame">
+                    <span className="ds-spec-caption">INTEGRATED STACK · 01–06</span>
+                    <HeroConnectedBlockIllustration />
+                  </DashedFrame>
+                </Reveal>
+              </Parallax>
             </div>
 
             {/* Right Column [04]–[06] */}
-            <div className="ne-services-313__col">
+            <Stagger alternating className="ne-services-313__col">
               {rightServices.map((service, i) => (
-                <article key={service.slug} className="ne-service-index-card">
-                  <div className="ne-service-index-card__head">
-                    <IndexLabel index={i + 4} />
-                    <ServiceKeycapIcon kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']} size={34} />
-                  </div>
-                  <h3 className="ne-service-index-card__title">{service.shortName}</h3>
-                  <p className="ne-service-index-card__desc">{service.cardSummary}</p>
-                  <div style={{ marginTop: '4px' }}>
-                    <Button href={`/${service.slug}`} variant="text" compact>
-                      Explore {service.shortName} →
-                    </Button>
-                  </div>
-                </article>
+                <div key={service.slug} data-stagger-item="">
+                  <ServiceCard
+                    index={i + 4}
+                    title={service.shortName}
+                    description={service.cardSummary}
+                    icon={
+                      <ServiceKeycapIcon
+                        kind={service.slug as Parameters<typeof ServiceKeycapIcon>[0]['kind']}
+                        size={34}
+                      />
+                    }
+                    action={
+                      <Button href={`/${service.slug}`} variant="text" compact>
+                        Explore {service.shortName} →
+                      </Button>
+                    }
+                  />
+                </div>
               ))}
-            </div>
+            </Stagger>
           </div>
         </div>
       </section>
 
-      {/* 4. How It Works (Horizontal Stepped Stripe) */}
-      <section className="ds-section ds-surface-white" aria-labelledby="how-heading">
+      {/* 4. How It Works (Horizontal Stepped Stripe Timeline) */}
+      <section
+        className="ds-section ds-surface-white"
+        data-strip-accent="3"
+        aria-labelledby="how-heading"
+      >
         <div className="ds-container">
           <SectionHeading
             eyebrow="PROCESS"
@@ -380,46 +448,48 @@ export default function HomePage() {
             id="how-heading"
           />
 
-          <div className="ne-stepped-process">
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={1} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Consult &amp; Survey
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Share requirements via form or WhatsApp and schedule an on-site Silchar survey.
-                </p>
-              </div>
-            </article>
+          <TimelineProcess>
+            <div className="ne-stepped-process">
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={1} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Consult &amp; Survey
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Share requirements via form or WhatsApp and schedule an on-site Silchar survey.
+                  </p>
+                </div>
+              </article>
 
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={2} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Install &amp; Deliver
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Clean cabling, hardware or software deployment, and verified handover testing.
-                </p>
-              </div>
-            </article>
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={2} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Install &amp; Deliver
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Clean cabling, hardware or software deployment, and verified handover testing.
+                  </p>
+                </div>
+              </article>
 
-            <article className="ne-stepped-process__item">
-              <div className="ne-stepped-process__bar" aria-hidden="true" />
-              <div className="ne-stepped-process__body">
-                <IndexLabel index={3} />
-                <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                  Ongoing Support
-                </h3>
-                <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Fast troubleshooting and scheduled AMC visits from our Rangirkhari office.
-                </p>
-              </div>
-            </article>
-          </div>
+              <article className="ne-stepped-process__item">
+                <div className="ne-stepped-process__bar" aria-hidden="true" />
+                <div className="ne-stepped-process__body">
+                  <IndexLabel index={3} />
+                  <h3 className="ds-h3" style={{ marginTop: '8px' }}>
+                    Ongoing Support
+                  </h3>
+                  <p className="ds-body" style={{ marginTop: '8px' }}>
+                    Fast troubleshooting and scheduled AMC visits from our Rangirkhari office.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </TimelineProcess>
         </div>
       </section>
 
@@ -427,7 +497,11 @@ export default function HomePage() {
       <ProofSection />
 
       {/* 6. "Why Nilakshith" Asymmetric Bento Grid */}
-      <section className="ds-section ds-surface-paper" aria-labelledby="why-heading">
+      <section
+        className="ds-section ds-surface-paper"
+        data-strip-accent="0"
+        aria-labelledby="why-heading"
+      >
         <div className="ds-container">
           <SectionHeading
             eyebrow="WHY US"
@@ -436,64 +510,77 @@ export default function HomePage() {
             id="why-heading"
           />
 
-          <div className="ne-why-bento">
+          <Stagger alternating className="ne-why-bento">
             {WHY_BENTO.map((card) => (
-              <DashedFrame
-                key={card.index}
-                as="article"
-                className="ne-why-card"
-              >
-                <div className="ne-why-card__top">
-                  <div>
-                    <IndexLabel index={card.index} />
-                    <h3 className="ne-why-card__title">{card.title}</h3>
+              <div key={card.index} data-stagger-item="">
+                <DashedFrame
+                  as="article"
+                  className="ne-why-card"
+                >
+                  <div className="ne-why-card__top">
+                    <div>
+                      <IndexLabel index={card.index} />
+                      <h3 className="ne-why-card__title">{card.title}</h3>
+                    </div>
+                    <ServiceKeycapIcon kind={card.icon} size={42} />
                   </div>
-                  <ServiceKeycapIcon kind={card.icon} size={42} />
-                </div>
 
-                {'hasStripeGraphic' in card && card.hasStripeGraphic && (
-                  <div className="ne-why-card__stepped-graphic" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                )}
+                  {'hasStripeGraphic' in card && card.hasStripeGraphic && (
+                    <StripWipe stagger={0.09} className="ne-why-card__stepped-graphic">
+                      <span data-strip-bar="" aria-hidden="true" />
+                      <span data-strip-bar="" aria-hidden="true" />
+                      <span data-strip-bar="" aria-hidden="true" />
+                      <span data-strip-bar="" aria-hidden="true" />
+                    </StripWipe>
+                  )}
 
-                <p className="ne-why-card__body">{card.body}</p>
-              </DashedFrame>
+                  <p className="ne-why-card__body">{card.body}</p>
+                </DashedFrame>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* 7. FAQ Accordion + CCTV Cost-Factors Explainer */}
-      <section className="ds-section ds-surface-white" aria-labelledby="faq-heading">
+      <section
+        className="ds-section ds-surface-white"
+        data-strip-accent="2"
+        aria-labelledby="faq-heading"
+      >
         <div className="ds-container">
           <div className="ne-faq-grid">
             <div className="ne-faq-sticky">
-              <Eyebrow align="left">FAQS</Eyebrow>
-              <h2 id="faq-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                Common Questions
-              </h2>
-              <p className="ds-body" style={{ marginTop: '10px' }}>
-                Quick answers on installation, AMC plans, and project timelines in Silchar.
-              </p>
-
-              <DashedFrame variant="dark" className="ne-cost-explainer">
-                <IndexLabel index="COST GUIDE" />
-                <h3 className="ds-h3" style={{ marginTop: '6px', color: 'var(--surface-white)' }}>
-                  What affects CCTV cost?
-                </h3>
-                <ul className="ne-cost-explainer__list">
-                  <li>Camera count (indoor dome vs. outdoor bullet)</li>
-                  <li>Camera type (PoE IP vs. HD analog)</li>
-                  <li>NVR/DVR storage days &amp; cabling layout</li>
-                </ul>
-                <p className="ds-spec-caption" style={{ marginTop: '12px' }}>
-                  Custom quote provided after site assessment
+              <Reveal variant="up" delay={0}>
+                <Eyebrow align="left">FAQS</Eyebrow>
+              </Reveal>
+              <HeadingReveal align="left">
+                <h2 id="faq-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                  Common Questions
+                </h2>
+              </HeadingReveal>
+              <Reveal variant="up" delay={0.08}>
+                <p className="ds-body" style={{ marginTop: '10px' }}>
+                  Quick answers on installation, AMC plans, and project timelines in Silchar.
                 </p>
-              </DashedFrame>
+              </Reveal>
+
+              <Reveal variant="scale" delay={0.12}>
+                <DashedFrame variant="dark" className="ne-cost-explainer">
+                  <IndexLabel index="COST GUIDE" />
+                  <h3 className="ds-h3" style={{ marginTop: '6px', color: 'var(--surface-white)' }}>
+                    What affects CCTV cost?
+                  </h3>
+                  <ul className="ne-cost-explainer__list">
+                    <li>Camera count (indoor dome vs. outdoor bullet)</li>
+                    <li>Camera type (PoE IP vs. HD analog)</li>
+                    <li>NVR/DVR storage days &amp; cabling layout</li>
+                  </ul>
+                  <p className="ds-spec-caption" style={{ marginTop: '12px' }}>
+                    Custom quote provided after site assessment
+                  </p>
+                </DashedFrame>
+              </Reveal>
 
               <div style={{ marginTop: '20px' }}>
                 <Button href="/contact" variant="text" compact>
@@ -502,62 +589,77 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div>
+            <Reveal variant="up" delay={0.08}>
               <FaqAccordion items={HOME_FAQS} />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* 8. Contact & Map Split */}
-      <section id="contact" className="ds-section ds-surface-paper" aria-labelledby="contact-heading">
+      <section
+        id="contact"
+        className="ds-section ds-surface-paper"
+        data-strip-accent="3"
+        aria-labelledby="contact-heading"
+      >
         <div className="ds-container">
           <div className="ne-contact-grid">
             <div>
-              <Eyebrow align="left">GET IN TOUCH</Eyebrow>
-              <h2 id="contact-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                Request a Free Quote
-              </h2>
-              <p className="ds-body" style={{ marginTop: '10px' }}>
-                Same-day responses during business hours. Send your project details or call our
-                Silchar office directly.
-              </p>
+              <Reveal variant="up" delay={0}>
+                <Eyebrow align="left">GET IN TOUCH</Eyebrow>
+              </Reveal>
+              <HeadingReveal align="left">
+                <h2 id="contact-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                  Request a Free Quote
+                </h2>
+              </HeadingReveal>
+              <Reveal variant="up" delay={0.08}>
+                <p className="ds-body" style={{ marginTop: '10px' }}>
+                  Same-day responses during business hours. Send your project details or call our
+                  Silchar office directly.
+                </p>
+              </Reveal>
 
-              <div className="ne-contact-meta">
-                <div>
+              <Stagger stagger={0.08} className="ne-contact-meta">
+                <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Phone</div>
                   <div className="ne-contact-meta__val">
                     <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
                   </div>
                 </div>
-                <div>
+                <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Email</div>
                   <div className="ne-contact-meta__val">
                     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   </div>
                 </div>
-                <div>
+                <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Office</div>
                   <div className="ne-contact-meta__val">{SITE.address.shortStreet}</div>
                 </div>
-                <div>
+                <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Hours</div>
                   <div className="ne-contact-meta__val">{SITE.hours.display}</div>
                 </div>
-              </div>
+              </Stagger>
 
-              <ConsentIframe
-                src={SITE.address.mapsEmbedUrl}
-                title="Nilakshith Enterprise Service Area Map"
-                facadeImage="/assets/img/map_placeholder.webp"
-                facadeAlt="Nilakshith Enterprise service area map in Silchar"
-                height="240px"
-              />
+              <ImageReveal curtain={false} zoomSettle={false} parallaxDistance={10}>
+                <ConsentIframe
+                  src={SITE.address.mapsEmbedUrl}
+                  title="Nilakshith Enterprise Service Area Map"
+                  facadeImage="/assets/img/map_placeholder.webp"
+                  facadeAlt="Nilakshith Enterprise service area map in Silchar"
+                  height="240px"
+                />
+              </ImageReveal>
             </div>
 
-            <DashedFrame className="ne-form-frame">
-              <EnquiryForm />
-            </DashedFrame>
+            <Reveal variant="up" delay={0.1}>
+              <DashedFrame className="ne-form-frame">
+                <EnquiryForm />
+              </DashedFrame>
+            </Reveal>
           </div>
         </div>
       </section>

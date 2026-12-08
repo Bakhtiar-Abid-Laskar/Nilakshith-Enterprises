@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import '@/styles/home.css';
 import '@/styles/services.css';
 import {
   ServiceIllustration,
   type ServiceIllustrationKey,
 } from '@/components/illustrations/IsometricIllustrations';
+import { ImageReveal } from '@/components/motion/ImageReveal';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Stagger } from '@/components/motion/Stagger';
+import { ServiceHero } from '@/components/sections/ServiceHero';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { DashedFrame } from '@/components/ui/DashedFrame';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IndexLabel } from '@/components/ui/IndexLabel';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
@@ -58,64 +61,65 @@ export default function ServicesHubPage() {
     <main id="main-content" className="ds-stripe-notches">
       <JsonLd data={schemaGraph} />
 
-      <section className="ne-svc-hero">
-        <div className="ds-container">
-          <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Services</span>
-          </nav>
-          <Eyebrow align="left">ALL SOLUTIONS · 01–06</Eyebrow>
-          <h1 className="ds-h1" style={{ marginTop: '10px', maxWidth: '22ch' }}>
-            IT, Security, Web &amp; Solar Solutions in Silchar
-          </h1>
-          <p className="ds-body" style={{ marginTop: '12px' }}>
-            Six specialized engineering and digital disciplines for homes, offices, and institutions
-            across Barak Valley.
-          </p>
-        </div>
-      </section>
+      <ServiceHero
+        breadcrumb={
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services' },
+            ]}
+          />
+        }
+        eyebrow="ALL SOLUTIONS · 01–06"
+        title="IT, Security, Web & Solar Solutions in Silchar"
+        description="Six specialized engineering and digital disciplines for homes, offices, and institutions across Barak Valley."
+      />
 
-      <StripeBand variant="horizon" />
+      <StripeBand variant="hero-base" />
 
-      <section className="ds-section ds-surface-white" aria-labelledby="services-hub-grid">
+      <section className="ds-section ds-surface-white" data-strip-accent="2" aria-labelledby="services-hub-grid">
         <div className="ds-container">
           <h2 id="services-hub-grid" className="sr-only">
             Our Core Services
           </h2>
-          <div className="ne-hub-list">
+          <Stagger alternating className="ne-hub-list">
             {SERVICES_LIST.map((service, idx) => (
-              <DashedFrame
-                key={service.slug}
-                as="article"
-                className={`ne-hub-row${idx % 2 === 1 ? ' ne-hub-row--reverse' : ''}`}
-              >
-                <div className="ne-hub-row__media">
-                  <ServiceIllustration
-                    slug={service.slug as ServiceIllustrationKey}
-                    style={{ maxWidth: '220px', width: '100%', height: 'auto' }}
-                  />
-                </div>
-                <div>
-                  <IndexLabel index={idx + 1} />
-                  <h3 className="ds-h2" style={{ marginTop: '6px' }}>
-                    {service.name}
-                  </h3>
-                  <p className="ds-body" style={{ marginTop: '10px' }}>
-                    {service.cardSummary}
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
-                    <Button href={`/${service.slug}`} variant="primary" compact>
-                      Explore {service.shortName} →
-                    </Button>
-                    <Button href={`/contact?service=${service.querySlug}`} variant="secondary" compact>
-                      Request Quote
-                    </Button>
+              <div key={service.slug} data-stagger-item="">
+                <DashedFrame
+                  as="article"
+                  className={`ne-hub-row${idx % 2 === 1 ? ' ne-hub-row--reverse' : ''}`}
+                >
+                  <ImageReveal className="ne-hub-row__media">
+                    <ServiceIllustration
+                      slug={service.slug as ServiceIllustrationKey}
+                      style={{ maxWidth: '220px', width: '100%', height: 'auto' }}
+                    />
+                  </ImageReveal>
+                  <div>
+                    <IndexLabel index={idx + 1} />
+                    <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                      {service.name}
+                    </h3>
+                    <p className="ds-body" style={{ marginTop: '10px' }}>
+                      {service.cardSummary}
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
+                      <Magnetic>
+                        <Button href={`/${service.slug}`} variant="primary" compact>
+                          Explore {service.shortName} →
+                        </Button>
+                      </Magnetic>
+                      <Magnetic>
+                        <Button href={`/contact?service=${service.querySlug}`} variant="secondary" compact>
+                          Request Quote
+                        </Button>
+                      </Magnetic>
+                    </div>
                   </div>
-                </div>
-              </DashedFrame>
+                </DashedFrame>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 

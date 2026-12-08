@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/pages.css';
+import { Reveal } from '@/components/motion/Reveal';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 
 export const metadata: Metadata = {
   title: 'Privacy & Cookies Policy — Nilakshith Enterprise',
@@ -23,19 +25,21 @@ export default function PrivacyPage() {
       <section className="ne-page-hero">
         <div className="ds-container">
           <div className="ne-page-hero__inner">
-            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Privacy Policy</span>
-            </nav>
-            <span className="ds-spec-caption">LEGAL POLICY — DRAFT FOR LEGAL REVIEW</span>
-            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-              Privacy &amp; Cookies Policy
-            </h1>
-            <p className="ds-body" style={{ marginTop: '12px' }}>
-              Last updated: December 6, 2026. <strong>Draft for legal review</strong> aligned with
-              India&apos;s Digital Personal Data Protection (DPDP) Act, 2023 and DPDP Rules.
-            </p>
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+            <Reveal variant="up" immediate delay={0}>
+              <span className="ds-spec-caption">LEGAL POLICY — DRAFT FOR LEGAL REVIEW</span>
+            </Reveal>
+            <Reveal variant="mask" immediate delay={0}>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                Privacy &amp; Cookies Policy
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={0.06}>
+              <p className="ds-body" style={{ marginTop: '12px' }}>
+                Last updated: December 6, 2026. <strong>Draft for legal review</strong> aligned with
+                India&apos;s Digital Personal Data Protection (DPDP) Act, 2023 and DPDP Rules.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>

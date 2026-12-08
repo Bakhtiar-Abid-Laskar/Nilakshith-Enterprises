@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/pages.css';
+import { Reveal } from '@/components/motion/Reveal';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 
 export const metadata: Metadata = {
   title: 'Terms of Service — Nilakshith Enterprise',
@@ -23,20 +25,22 @@ export default function TermsPage() {
       <section className="ne-page-hero">
         <div className="ds-container">
           <div className="ne-page-hero__inner">
-            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Terms of Service</span>
-            </nav>
-            <span className="ds-spec-caption">LEGAL — DRAFT FOR LEGAL REVIEW</span>
-            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-              Terms of Service
-            </h1>
-            <p className="ds-body" style={{ marginTop: '12px' }}>
-              Last updated: December 6, 2026. <strong>Draft for legal review</strong> governing use
-              of <code>nilakshithenterprise.com</code> and service enquiries with Nilakshith
-              Enterprise.
-            </p>
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Terms of Service' }]} />
+            <Reveal variant="up" immediate delay={0}>
+              <span className="ds-spec-caption">LEGAL — DRAFT FOR LEGAL REVIEW</span>
+            </Reveal>
+            <Reveal variant="mask" immediate delay={0}>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                Terms of Service
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={0.06}>
+              <p className="ds-body" style={{ marginTop: '12px' }}>
+                Last updated: December 6, 2026. <strong>Draft for legal review</strong> governing use
+                of <code>nilakshithenterprise.com</code> and service enquiries with Nilakshith
+                Enterprise.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>

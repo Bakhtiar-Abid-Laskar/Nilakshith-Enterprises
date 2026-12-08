@@ -1,3 +1,7 @@
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Reveal } from '@/components/motion/Reveal';
+import { StripWipe } from '@/components/motion/StripWipe';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { SITE } from '@/content/site';
 import { Button } from './Button';
 import { Eyebrow } from './Eyebrow';
@@ -16,53 +20,74 @@ export function ConvergingCta({
   ctaLabel = 'Get a Free Quote',
 }: ConvergingCtaProps) {
   return (
-    <section className="ne-converging-cta ds-surface-paper" aria-labelledby="converging-cta-heading">
+    <section
+      className="ne-converging-cta"
+      data-strip-accent="2"
+      aria-labelledby="converging-cta-heading"
+    >
       {/* Converging Navy Stripe Bands (desktop) */}
-      <div className="ne-converging-cta__stripes ne-converging-cta__stripes--left" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="ne-converging-cta__stripes ne-converging-cta__stripes--right" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
+      <StripWipe
+        direction="left"
+        stagger={0.08}
+        className="ne-converging-cta__stripes ne-converging-cta__stripes--left"
+      >
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+      </StripWipe>
+      <StripWipe
+        direction="right"
+        stagger={0.08}
+        className="ne-converging-cta__stripes ne-converging-cta__stripes--right"
+      >
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+        <span data-strip-bar="" aria-hidden="true" />
+      </StripWipe>
 
       <div className="ds-container">
         <div className="ne-converging-cta__inner">
-          <Eyebrow>START HERE</Eyebrow>
-          <h2 id="converging-cta-heading" className="ds-h2 ne-converging-cta__title">
-            {title}
-          </h2>
-          <p className="ds-body ne-converging-cta__sub">{subtitle}</p>
+          <Reveal variant="up" delay={0}>
+            <Eyebrow>START HERE</Eyebrow>
+          </Reveal>
+          <Reveal variant="mask" delay={0.06}>
+            <h2 id="converging-cta-heading" className="ds-h2 ne-converging-cta__title">
+              {title}
+            </h2>
+          </Reveal>
+          <Reveal variant="up" delay={0.1}>
+            <p className="ds-body ne-converging-cta__sub">{subtitle}</p>
+          </Reveal>
 
-          <div
-            className="ne-orbit-pin"
-            style={{ position: 'static', transform: 'none', margin: '18px auto 0' }}
-          >
+          <div className="ne-orbit-pin" style={{ marginTop: '18px' }}>
             <span className="ne-orbit-pin__dot" aria-hidden="true" />
             <span className="ne-orbit-pin__label">Silchar · 788005</span>
           </div>
 
-          <div className="ne-converging-cta__actions" style={{ marginTop: '22px' }}>
-            <Button href={ctaHref} variant="primary" compact>
-              {ctaLabel}
-            </Button>
-            <Button
-              href={SITE.whatsappDefaultUrl}
-              external
-              variant="text"
-              compact
-              data-wa-cta="converging-cta"
-            >
-              Chat on WhatsApp →
-            </Button>
-          </div>
+          <Reveal variant="up" delay={0.14}>
+            <div className="ne-converging-cta__actions" style={{ marginTop: '22px' }}>
+              <Magnetic>
+                <Button href={ctaHref} variant="primary">
+                  {ctaLabel}
+                </Button>
+              </Magnetic>
+              <Magnetic>
+                <Button
+                  href={SITE.whatsappDefaultUrl}
+                  external
+                  variant="whatsapp"
+                  data-wa-cta="converging-cta"
+                >
+                  <WhatsAppIcon size={18} />
+                  <span>Chat on WhatsApp →</span>
+                </Button>
+              </Magnetic>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

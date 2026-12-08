@@ -85,14 +85,14 @@ export function SiteSearch() {
           type="search"
           id="site-search-input"
           name="q"
-          className="form-input"
+          className="ds-input"
           placeholder="Search e.g. CCTV, Solar, Website, IT AMC, VLAN..."
           autoComplete="off"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          style={{ flex: '1 1 260px' }}
+          style={{ flex: '1 1 260px', minHeight: '48px' }}
         />
-        <button type="submit" className="btn btn--primary">
+        <button type="submit" className="ds-btn ds-btn--primary">
           Search
         </button>
       </form>
@@ -137,7 +137,12 @@ export function SiteSearch() {
             }}
           >
             <h2 style={{ fontSize: '1.15rem', marginBottom: '6px' }}>
-              <Link href={item.url}>{item.title}</Link>
+              <Link
+                href={item.url}
+                style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}
+              >
+                {item.title}
+              </Link>
             </h2>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: '6px' }}>
               {item.desc}

@@ -1,47 +1,73 @@
 :root {
-  /* Blue-to-Black Architectural Palette */
-  --navy-950: #050B14;
-  --navy-900: #0D1E36;
-  --navy-800: #17365C;
-  --steel-600: #25568A;
-  --dusty-400: #8CBBE8;
+  /* Vibrant Blue System + Cyan Accent (Single Source of Truth) */
+  --blue-50: #EAF3FF;
+  --blue-100: #CFE3FF;
+  --blue-200: #A8CCFF;
+  --blue-300: #6AA9FF;
+  --blue-400: #4DA3FF;
+  --blue-500: #1E6BFF;
+  --blue-600: #0B4FE0;
+  --blue-700: #0A3AB0;
+  --blue-900: #071B4D;
+  --cyan-accent: #00C2FF;
 
-  /* Signature Stripe Sequence (top to bottom: Light Blue -> Blue -> Deep Navy -> Near-Black) */
-  --stripe-1: #A5C8ED;
-  --stripe-2: #5B93CC;
-  --stripe-3: #25568A;
-  --stripe-4: #0F2747;
-  --stripe-5: #03070D;
+  --text-strong: #0A1633;
+  --text-body: #3B4660;
+  --surface: #FFFFFF;
+  --surface-tint: #F4F8FF;
+
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --shadow-card: 0 6px 20px rgba(30, 107, 255, .10);
+  --shadow-glow: 0 8px 24px rgba(30, 107, 255, .35);
+  --header-h: 72px;
+  --stripe-h: 96px;
+
+  /* Mapped Palette Aliases (blue family only) */
+  --navy-950: var(--blue-900);
+  --navy-900: var(--blue-900);
+  --navy-800: var(--blue-700);
+  --steel-600: var(--blue-600);
+  --dusty-400: var(--blue-300);
+
+  /* Signature Stripe Sequence (top to bottom: vibrant blue -> deep navy) */
+  --stripe-color-1: var(--blue-400);
+  --stripe-color-2: var(--blue-500);
+  --stripe-color-3: var(--blue-600);
+  --stripe-color-4: var(--blue-700);
+  --stripe-color-5: var(--blue-900);
+  --stripe-1: var(--stripe-color-1);
+  --stripe-2: var(--stripe-color-2);
+  --stripe-3: var(--stripe-color-3);
+  --stripe-4: var(--stripe-color-4);
+  --stripe-5: var(--stripe-color-5);
 
   /* Backgrounds & Surfaces */
-  --bg-page: #F8FAFC;
-  --bg-secondary: #E4EDF7;
-  --surface-white: #FFFFFF;
-  --bg-dark: #03070D;
+  --bg-page: var(--surface);
+  --bg-secondary: var(--surface-tint);
+  --surface-white: var(--surface);
+  --bg-dark: var(--blue-900);
 
   /* Supporting & Borders */
-  --slate-500: #64748B;
-  --text-primary: #050B14;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
-  --border-grey: #D5E0EC;
-  --border-light: #E4EDF7;
+  --slate-500: var(--text-body);
+  --text-primary: var(--text-strong);
+  --text-secondary: var(--text-body);
+  --text-muted: var(--text-body);
+  --border-grey: var(--blue-200);
+  --border-light: var(--blue-100);
 
   /* Semantic Aliases */
-  --ink-950: var(--navy-950);
-  --ink-900: var(--navy-900);
-  --ink-700: var(--text-secondary);
-  --ink-500: var(--slate-500);
-  --blue-600: var(--steel-600);
-  --blue-500: var(--navy-800);
-  --blue-100: var(--bg-secondary);
-  --sun-500: var(--dusty-400);
-  --sun-300: var(--dusty-400);
-  --paper: var(--bg-page);
-  --paper-2: var(--bg-secondary);
-  --white: var(--surface-white);
+  --ink-950: var(--text-strong);
+  --ink-900: var(--blue-900);
+  --ink-700: var(--text-body);
+  --ink-500: var(--text-body);
+  --sun-500: var(--cyan-accent);
+  --sun-300: var(--blue-300);
+  --paper: var(--surface);
+  --paper-2: var(--surface-tint);
+  --white: var(--surface);
 
-  /* WhatsApp Action Only (#0B1628 text = 9.4:1 WCAG AAA) */
+  /* WhatsApp Action Only (WCAG AA/AAA) */
   --wa-green: #25D366;
   --wa-green-hover: #1EBE57;
 
@@ -51,8 +77,8 @@
   --danger: #B91C1C;
   --hairline: var(--border-light);
   --hairline-strong: var(--border-grey);
-  --hairline-inverse: rgba(248, 250, 252, 0.16);
-  --dashed-border: #849EB8;
+  --hairline-inverse: rgba(207, 227, 255, 0.22);
+  --dashed-border: var(--blue-300);
 
   /* Editorial Typography */
   --font-display: var(--font-dm-serif), Georgia, serif;
@@ -61,11 +87,11 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono-spec);
 
-  /* Fluid Type Scale (mobile-first: H1 28-36px, H2 24-30px, H3 19-22px, Body 15-17px) */
+  /* Type Scale (Serif strictly H1/H2, Inter UI/body 16px, Mono card indices only) */
   --text-h1: clamp(2rem, 1.5rem + 2.4vw, 4rem);
   --text-h2: clamp(1.5625rem, 1.25rem + 1.4vw, 2.75rem);
-  --text-h3: clamp(1.1875rem, 1.05rem + 0.45vw, 1.45rem);
-  --text-body: clamp(0.9375rem, 0.91rem + 0.16vw, 1.0625rem);
+  --text-h3: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+  --text-body: 1rem;
   --text-caption: 0.75rem;
   --text-eyebrow: 0.75rem;
 
@@ -87,28 +113,28 @@
   --container-pad: var(--gutter);
   --section-pad: clamp(36px, 5.5vw, 88px);
   --page-top-space: 12px;
-  --header-h-desktop: 72px;
+  --header-h-desktop: var(--header-h);
   --header-h-mobile: 64px;
 
   /* Radii (controlled architectural geometry) */
   --r-xs: 4px;
   --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
+  --r-md: var(--radius-btn);
+  --r-lg: var(--radius-card);
   --r-xl: 24px;
   --r-pill: 9999px;
 
   /* Minimal Architectural Shadows */
-  --elev-1: 0 1px 2px rgba(5, 11, 20, 0.04), 0 4px 12px rgba(5, 11, 20, 0.03);
-  --elev-2: 0 2px 6px rgba(5, 11, 20, 0.05), 0 12px 24px rgba(5, 11, 20, 0.05);
-  --elev-3: 0 4px 12px rgba(5, 11, 20, 0.07), 0 20px 36px rgba(5, 11, 20, 0.08);
+  --elev-1: var(--shadow-card);
+  --elev-2: 0 8px 24px rgba(30, 107, 255, .14);
+  --elev-3: 0 12px 32px rgba(7, 27, 77, .16);
   --shadow-sm: var(--elev-1);
   --shadow-md: var(--elev-2);
   --shadow-lg: var(--elev-3);
 
   /* Motion */
-  --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: var(--ease-signal);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-signal: var(--ease-out);
   --dur-press: 100ms;
   --dur-fast: 160ms;
   --dur-base: 260ms;
@@ -129,23 +155,13 @@
 }
 
 html {
-  scroll-padding-top: var(--header-h-desktop);
+  scroll-padding-top: calc(var(--header-h) + 8px);
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
 
 [id] {
-  scroll-margin-top: calc(var(--header-h-desktop) + 16px);
-}
-
-@media (max-width: 768px) {
-  html {
-    scroll-padding-top: var(--header-h-mobile);
-  }
-
-  [id] {
-    scroll-margin-top: calc(var(--header-h-mobile) + 16px);
-  }
+  scroll-margin-top: calc(var(--header-h) + 8px);
 }
 
 @media (prefers-reduced-motion: reduce) {

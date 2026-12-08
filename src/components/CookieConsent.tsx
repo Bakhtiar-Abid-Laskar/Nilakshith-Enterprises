@@ -217,7 +217,15 @@ export function CookieConsent() {
                     Stores your consent decision and keeps forms secure. Always active.
                   </p>
                 </div>
-                <span className="ds-mono" style={{ fontSize: '0.75rem', color: 'var(--blue-600)' }}>
+                <span
+                  style={{
+                    fontSize: '0.75rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    color: 'var(--blue-600)',
+                  }}
+                >
                   Always On
                 </span>
               </div>

@@ -20,7 +20,7 @@ export function CopyAddressButton({ text }: { text: string }) {
       type="button"
       onClick={handleCopy}
       className="ds-btn ds-btn--secondary"
-      style={{ minHeight: '36px', padding: '6px 12px', fontSize: '0.8rem', marginTop: '8px' }}
+      style={{ minHeight: '44px', padding: '8px 14px', fontSize: '0.875rem', marginTop: '8px' }}
     >
       {copied ? 'Address Copied ✓' : 'Copy Address'}
     </button>

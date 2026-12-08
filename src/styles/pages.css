@@ -4,33 +4,13 @@
    ========================================================================== */
 
 .ne-page-hero {
-  background: var(--paper);
-  padding: var(--page-top-space) 0 clamp(24px, 3.5vw, 44px);
-  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 70%);
+  padding: 12px 0 32px;
+  border-bottom: 1px solid var(--blue-100);
 }
 
 .ne-page-hero__inner {
   max-width: 780px;
-}
-
-.ne-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-700);
-  margin-bottom: 14px;
-}
-
-.ne-breadcrumb a {
-  color: var(--blue-600);
-  text-decoration: none;
-}
-
-.ne-breadcrumb a:hover {
-  text-decoration: underline;
 }
 
 /* ---------- Contact 2-Col + Sticky Sidebar ---------- */
@@ -51,6 +31,12 @@
     position: sticky;
     top: 92px;
   }
+}
+
+.ne-contact-sidebar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .ne-form-progress {
@@ -80,11 +66,12 @@
 }
 
 .ne-form-progress__label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-700);
+  color: var(--text-body);
 }
 
 .ne-form-progress__step.is-done .ne-form-progress__label {
@@ -140,7 +127,7 @@
 /* ---------- Blog Progress & Editorial Article ---------- */
 .ne-reading-progress {
   position: fixed;
-  top: 72px;
+  top: var(--header-h);
   left: 0;
   right: 0;
   height: 3px;
@@ -149,15 +136,9 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .ne-reading-progress {
-    top: 64px;
-  }
-}
-
 .ne-reading-progress__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--navy-950), var(--steel-600), var(--dusty-400));
+  background: linear-gradient(90deg, var(--stripe-1), var(--stripe-3), var(--cyan-accent));
   width: 100%;
   transform: scaleX(0);
   transform-origin: left center;

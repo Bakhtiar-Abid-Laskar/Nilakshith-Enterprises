@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '@/styles/pages.css';
 import { BlogProgressBar } from '@/components/BlogProgressBar';
+import { Reveal } from '@/components/motion/Reveal';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/content/blog';
 import { JsonLd } from '@/lib/jsonld';
 
@@ -70,7 +71,9 @@ export default async function BlogPostPage({
           <span className="ds-spec-caption">Nilakshith Enterprise Technical Team</span>
         </div>
 
-        <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />
+        <Reveal variant="up" immediate delay={0}>
+          <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />
+        </Reveal>
       </div>
     </main>
   );

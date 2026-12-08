@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { SITE } from '@/content/site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -20,12 +22,20 @@ const SERVICE_LINKS = [
 
 export function Header() {
   const pathname = usePathname() || '/';
-  const [scrolled, setScrolled] = useState(false);
+  const { isScrolled: scrolled, direction, scrollY } = useScrollProgress(24);
+  const reducedMotion = useReducedMotion();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [dropdownHover, setDropdownHover] = useState(false);
   const [dropdownPinned, setDropdownPinned] = useState(false);
   const dropdownOpen = dropdownHover || dropdownPinned;
   const menuOpen = openForPath === pathname;
+  const hiddenOnScroll =
+    scrolled &&
+    direction === 'down' &&
+    scrollY > 140 &&
+    !menuOpen &&
+    !dropdownOpen &&
+    !reducedMotion;
 
   const setMenuOpen = (next: boolean | ((prev: boolean) => boolean)) => {
     setOpenForPath((prevPath) => {
@@ -39,13 +49,6 @@ export function Header() {
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Close desktop mega-menu on Escape, outside click, or arrow-key navigation
   useEffect(() => {
@@ -142,7 +145,11 @@ export function Header() {
   const gridServices = SERVICE_LINKS.slice(1);
 
   return (
-    <header className={`ne-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header
+      className={`ne-header${scrolled ? ' is-scrolled' : ''}${
+        hiddenOnScroll ? ' is-hidden' : ''
+      }`}
+    >
       <nav className="ne-header__inner" aria-label="Main navigation">
         <Link href="/" className="ne-header__logo">
           <Image
@@ -151,11 +158,11 @@ export function Header() {
             className="ne-header__logo-img"
             width={44}
             height={44}
-            priority
+            loading="eager"
           />
           <div>
             <div className="ne-header__brand-name">Nilakshith Enterprise</div>
-            <div className="ne-header__brand-sub">IT | Security | Web | Solar</div>
+            <div className="ne-header__brand-sub">IT • Security • Web • Solar</div>
           </div>
           <span className="sr-only"> — Home</span>
         </Link>
@@ -212,7 +219,7 @@ export function Header() {
                 }}
               >
                 <span>{hubLink.label}</span>
-                <span className="ds-mono" style={{ fontSize: '0.75rem' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.06em' }}>
                   ALL 06 →
                 </span>
               </Link>

@@ -1,28 +1,36 @@
-interface StripeBandProps {
-  variant?: 'straight' | 'horizon';
+'use client';
+
+import type { CSSProperties } from 'react';
+import { StripWipe } from '@/components/motion/StripWipe';
+
+export type StripeBandVariant = 'divider' | 'hero-base';
+
+export interface StripeBandProps {
+  variant?: StripeBandVariant;
+  disabled?: boolean;
   className?: string;
 }
 
-export function StripeBand({ variant = 'straight', className = '' }: StripeBandProps) {
-  if (variant === 'horizon') {
-    return (
-      <div className={`ds-stripe-horizon${className ? ` ${className}` : ''}`} aria-hidden="true">
-        <span className="ds-stripe-horizon__bar ds-stripe-horizon__bar--1" />
-        <span className="ds-stripe-horizon__bar ds-stripe-horizon__bar--2" />
-        <span className="ds-stripe-horizon__bar ds-stripe-horizon__bar--3" />
-        <span className="ds-stripe-horizon__bar ds-stripe-horizon__bar--4" />
-        <span className="ds-stripe-horizon__bar ds-stripe-horizon__bar--5" />
-      </div>
-    );
-  }
+export function StripeBand({
+  variant = 'divider',
+  disabled = false,
+  className = '',
+}: StripeBandProps) {
+  const bandClass = ['stripe-band', 'is-visible', className].filter(Boolean).join(' ');
 
   return (
-    <div className={`navy-stripe-band${className ? ` ${className}` : ''}`} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <span />
-      <span />
-    </div>
+    <StripWipe parallax={variant === 'divider'} disabled={disabled}>
+      <div
+        className={bandClass}
+        aria-hidden="true"
+        role="presentation"
+        data-stripes=""
+        data-variant={variant}
+      >
+        {Array.from({ length: 5 }).map((_, i) => (
+          <span key={i} className="stripe" style={{ '--i': i } as CSSProperties} />
+        ))}
+      </div>
+    </StripWipe>
   );
 }

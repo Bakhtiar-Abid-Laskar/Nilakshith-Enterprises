@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/home.css';
 import '@/styles/pages.css';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Stagger';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { SITE } from '@/content/site';
 import { JsonLd } from '@/lib/jsonld';
@@ -66,51 +69,55 @@ export default function BlogIndexPage() {
         }}
       />
 
-      <section className="ne-page-hero">
+      <section className="ne-page-hero" data-strip-accent="1">
         <div className="ds-container">
           <div className="ne-page-hero__inner">
-            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Blog</span>
-            </nav>
-            <span className="ds-spec-caption">GUIDES &amp; LOCAL TIPS</span>
-            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-              CCTV, Network &amp; IT Guides for Silchar
-            </h1>
-            <p className="ds-body" style={{ marginTop: '12px' }}>
-              Practical, field-tested advice for homes, shops, schools, and offices in Silchar and
-              Barak Valley.
-            </p>
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+            <Reveal variant="up" immediate delay={0}>
+              <span className="ds-spec-caption">GUIDES &amp; LOCAL TIPS</span>
+            </Reveal>
+            <Reveal variant="mask" immediate delay={0}>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                CCTV, Network &amp; IT Guides for Silchar
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={0.06}>
+              <p className="ds-body" style={{ marginTop: '12px' }}>
+                Practical, field-tested advice for homes, shops, schools, and offices in Silchar and
+                Barak Valley.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="ds-section ds-surface-white">
+      <section className="ds-section ds-surface-white" data-strip-accent="2">
         <div className="ds-container">
-          <div className="ne-grid-2">
+          <Stagger alternating className="ne-grid-2">
             {BLOG_INDEX_CARDS.map((post, idx) => (
-              <article key={post.href} className="ds-card-spec spec-frame">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
-                    0{idx + 1} · {post.tag}
-                  </span>
-                  <span className="ds-spec-caption">{post.readTime}</span>
-                </div>
-                <h2 className="ds-h3" style={{ marginTop: '8px' }}>
-                  <Link href={post.href} style={{ color: 'var(--ink-950)', textDecoration: 'none' }}>
-                    {post.title}
+              <div key={post.href} data-stagger-item="">
+                <article className="ds-card-spec spec-frame" style={{ height: '100%' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1} · {post.tag}
+                    </span>
+                    <span className="ds-spec-caption">{post.readTime}</span>
+                  </div>
+                  <h2 className="ds-h3" style={{ marginTop: '8px' }}>
+                    <Link href={post.href} style={{ color: 'var(--ink-950)', textDecoration: 'none' }}>
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
+                    {post.desc}
+                  </p>
+                  <Link href={post.href} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
+                    Read guide →
                   </Link>
-                </h2>
-                <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
-                  {post.desc}
-                </p>
-                <Link href={post.href} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
-                  Read guide →
-                </Link>
-              </article>
+                </article>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 

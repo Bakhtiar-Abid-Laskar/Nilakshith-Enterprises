@@ -118,11 +118,12 @@ export function ConsentIframe({
             <div>
               <div
                 style={{
-                  fontFamily: 'var(--font-mono-spec)',
+                  fontFamily: 'var(--font-body)',
                   fontSize: '0.75rem',
+                  fontWeight: 600,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: 'var(--steel-600)',
+                  letterSpacing: '0.08em',
+                  color: 'var(--blue-600)',
                 }}
               >
                 Silchar Office · 24.80°N, 92.78°E

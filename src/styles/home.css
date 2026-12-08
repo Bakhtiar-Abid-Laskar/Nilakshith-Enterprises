@@ -9,8 +9,8 @@
 }
 
 .ne-hero-light {
-  background-color: var(--bg-page);
-  padding: var(--page-top-space) 0 clamp(28px, 4.5vw, 68px);
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 70%);
+  padding: 24px 0 32px;
 }
 
 .ne-hero-light__inner {
@@ -24,17 +24,18 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--text-h1);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--navy-950);
   margin: 10px 0 14px;
   text-wrap: balance;
 }
 
 .ne-hero-light__sub {
-  font-size: clamp(0.9375rem, 0.91rem + 0.25vw, 1.0625rem);
-  line-height: 1.55;
-  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-body);
   max-width: 54ch;
   margin: 0 0 22px;
 }
@@ -58,49 +59,43 @@
   color: var(--navy-950);
 }
 
-/* Horizon Band + Straddling Pedestal Illustration */
-.ne-hero-horizon-wrap {
-  position: relative;
-  background: linear-gradient(to bottom, var(--bg-page) 50%, var(--navy-950) 50%);
-  padding-block: 8px;
+/* Hero Light Grid + Unclipped Illustration Card */
+.ne-hero-light__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
 }
 
-.ne-hero-horizon-wrap .ds-stripe-horizon {
-  position: relative;
-  z-index: 1;
-}
-
-.ne-hero-pedestal-slot {
-  position: relative;
-  z-index: 2;
-  max-width: 240px;
-  margin-inline: auto;
-  margin-top: -18px;
-  margin-bottom: -14px;
-  padding-inline: var(--gutter);
-}
-
-@media (min-width: 640px) {
-  .ne-hero-pedestal-slot {
-    max-width: 320px;
-    margin-top: -24px;
-    margin-bottom: -20px;
+@media (min-width: 960px) {
+  .ne-hero-light__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
   }
 }
 
-@media (min-width: 1024px) {
-  .ne-hero-pedestal-slot {
-    max-width: 420px;
-    margin-top: -104px;
-    margin-bottom: -44px;
-    margin-left: auto;
-    margin-right: max(var(--gutter), calc((100vw - var(--container-max-w)) / 2 + var(--gutter)));
-  }
+.ne-hero-visual-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 16px 32px;
+  min-height: 220px;
+  overflow: visible;
 }
 
 .ne-hero-pedestal-svg {
-  width: 100%;
+  max-height: 220px;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
   display: block;
   animation: ne-hero-float 6s ease-in-out infinite;
 }
@@ -140,8 +135,9 @@
 }
 
 .ne-hero-dark__hours {
-  font-family: var(--font-mono-spec);
+  font-family: var(--font-body);
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dusty-400);
@@ -159,9 +155,9 @@
 }
 
 .ne-hero-dark__stat-val {
-  font-family: var(--font-mono-spec);
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.875rem);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--surface-white);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -216,9 +212,10 @@
 }
 
 .ne-clients-dark__label {
-  font-family: var(--font-mono-spec);
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dusty-400);
   margin: 0 0 12px;
@@ -372,18 +369,19 @@
 }
 
 .ne-service-index-card__title {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
-  font-weight: 400;
-  line-height: 1.22;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--navy-950);
   margin: 0;
 }
 
 .ne-service-index-card__desc {
+  font-family: var(--font-body);
   font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
+  line-height: 1.55;
+  color: var(--text-body);
   margin: 0;
 }
 
@@ -397,9 +395,11 @@
 }
 
 .ne-services-313__center-frame svg {
-  width: 100%;
-  max-width: 300px;
+  max-height: 220px;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
 @media (max-width: 767px) {
@@ -437,25 +437,24 @@
 }
 
 .ne-deepdive-row__visual {
-  padding: 20px;
+  padding: 24px 16px 32px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .ne-deepdive-row__visual svg {
-  width: 100%;
-  max-width: 280px;
+  max-height: 220px;
+  width: auto;
+  max-width: 100%;
   height: auto;
-}
-
-.ne-deepdive-row__stripe-base {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
 }
 
 .ne-deepdive-list {
@@ -570,6 +569,7 @@
 }
 
 .ne-stepped-process__item {
+  height: 100%;
   background-color: var(--surface-white);
   border: 1px solid var(--border-light);
   border-radius: var(--r-md);
@@ -621,7 +621,8 @@
 }
 
 .ne-proof-stat {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 2.5rem;
   color: var(--navy-950);
   line-height: 1;
@@ -629,9 +630,10 @@
 
 .ne-proof-quote {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.35;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.45;
   color: var(--navy-950);
 }
 
@@ -640,9 +642,9 @@
   border-radius: var(--r-md);
   padding: 40px 20px;
   text-align: center;
-  font-family: var(--font-mono-spec);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-body);
   background: var(--bg-page);
 }
 
@@ -661,6 +663,7 @@
 }
 
 .ne-why-card {
+  height: 100%;
   padding: clamp(18px, 2.5vw, 24px);
   display: flex;
   flex-direction: column;
@@ -684,18 +687,19 @@
 }
 
 .ne-why-card__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.45rem);
-  font-weight: 400;
-  line-height: 1.22;
+  font-family: var(--font-body);
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--navy-950);
   margin: 8px 0 0;
 }
 
 .ne-why-card__body {
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: var(--text-secondary);
+  color: var(--text-body);
   margin: 0;
 }
 
@@ -787,11 +791,12 @@
 }
 
 .ne-contact-meta__lbl {
-  font-family: var(--font-mono-spec);
+  font-family: var(--font-body);
   font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--steel-600);
+  letter-spacing: 0.08em;
+  color: var(--blue-600);
 }
 
 .ne-contact-meta__val {
@@ -802,6 +807,9 @@
 }
 
 .ne-contact-meta__val a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--navy-950);
   text-decoration: none;
 }
@@ -823,6 +831,9 @@
 }
 
 .ne-form-disclosure__summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   cursor: pointer;
   padding: 10px 14px;
   font-size: 0.8125rem;
@@ -838,9 +849,10 @@
 /* ---------- 10. Converging Stripes Final CTA ---------- */
 .ne-converging-cta {
   position: relative;
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 100%);
   padding: clamp(48px, 6.5vw, 88px) 0;
   overflow: hidden;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--blue-100);
 }
 
 .ne-converging-cta__stripes {
@@ -924,27 +936,28 @@
 }
 
 .ne-orbit-pin {
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  transform: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  background: var(--navy-950);
-  color: var(--surface-white);
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  border: 1px solid var(--blue-200);
   border-radius: var(--r-pill);
-  font-family: var(--font-mono-spec);
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  z-index: 3;
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .ne-orbit-pin__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--dusty-400);
+  background: var(--blue-500);
+  flex-shrink: 0;
 }
 
 .ne-orbit-nodes {
@@ -969,8 +982,9 @@
 }
 
 .ne-orbit-node__label {
-  font-family: var(--font-mono-spec);
-  font-size: 0.6875rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--navy-950);
 }
 
@@ -999,8 +1013,15 @@
 
 .ne-converging-cta__actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px 20px;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  gap: 12px;
+}
+
+.ne-converging-cta__actions .ne-magnetic,
+.ne-converging-cta__actions .ds-btn {
+  width: 100%;
 }

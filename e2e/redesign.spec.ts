@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Premium Navy redesign verification', () => {
   test('No horizontal overflow across all required widths (320 to 1920)', async ({ page }) => {
-    const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
+    const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 });
       for (const route of ['/', '/services', '/cctv-security', '/contact']) {
@@ -43,17 +43,17 @@ test.describe('Premium Navy redesign verification', () => {
       .locator('.ds-dashed-frame--dark')
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(darkFrameBg).toBe('rgb(5, 11, 20)');
+    expect(darkFrameBg).toBe('rgb(7, 27, 77)');
 
     // Check mobile-first typography scale (Hero 28-36px, Section H2 24-30px, Card H3 19-22px, Body 15-17px)
     const typo = await page.evaluate(() => {
       const h1 = parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize);
       const h2 = parseFloat(getComputedStyle(document.querySelector('h2')!).fontSize);
       const cardH3 = parseFloat(
-        getComputedStyle(document.querySelector('.ne-service-index-card__title')!).fontSize
+        getComputedStyle(document.querySelector('.ne-service-card__title')!).fontSize
       );
       const cardBody = parseFloat(
-        getComputedStyle(document.querySelector('.ne-service-index-card__desc')!).fontSize
+        getComputedStyle(document.querySelector('.ne-service-card__desc')!).fontSize
       );
       return { h1, h2, cardH3, cardBody };
     });
@@ -73,10 +73,9 @@ test.describe('Premium Navy redesign verification', () => {
     await expect(firstFaqBtn).toHaveAttribute('aria-expanded', 'true');
 
     await page.goto('/services');
-    await page.locator('#sticky-mobile-cta a[href="/contact"]').click();
-    await page.waitForURL('**/contact');
+    await page.locator('main a[href^="/contact"]').first().click();
+    await page.waitForURL('**/contact**');
     await page.locator('#enquiry-form').scrollIntoViewIfNeeded();
-    await expect(page.locator('#sticky-mobile-cta')).toHaveClass(/is-hidden/);
 
     // Verify simplified form submits end-to-end with only essential fields (Name, Phone, Service)
     await page.route('**/api/contact', async (route) => {
@@ -144,7 +143,7 @@ test.describe('Premium Navy redesign verification', () => {
       expect(Math.abs(naturalRatio - renderedRatio)).toBeLessThan(0.05);
     }
 
-    // 2. Mobile: 64px header, 40px logos, brand-sub ellipsis at 360px, zero overflow
+    // 2. Mobile: 72px fixed header (--header-h), 40px logos, no brand-sub truncation at 360px
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/');
     const brandSubStyle = await page
@@ -155,20 +154,21 @@ test.describe('Premium Navy redesign verification', () => {
           whiteSpace: cs.whiteSpace,
           overflow: cs.overflow,
           textOverflow: cs.textOverflow,
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
         };
       });
-    expect(brandSubStyle).toEqual({
-      whiteSpace: 'nowrap',
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
-    });
+    expect(brandSubStyle.whiteSpace).toBe('nowrap');
+    expect(brandSubStyle.overflow).toBe('visible');
+    expect(brandSubStyle.textOverflow).toBe('clip');
+    expect(brandSubStyle.scrollWidth).toBeLessThanOrEqual(brandSubStyle.clientWidth + 1);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     const mobileHeaderHeight = await page
       .locator('.ne-header__inner')
       .evaluate((el) => el.getBoundingClientRect().height);
-    expect(mobileHeaderHeight).toBe(64);
+    expect(mobileHeaderHeight).toBe(72);
 
     const mobileLogoHeight = await page
       .locator('.ne-clients-dark .brand-logo')
@@ -181,7 +181,7 @@ test.describe('Premium Navy redesign verification', () => {
     const amcBg = await page
       .locator('#amc .ne-offer-featured.ds-dashed-frame--dark')
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(amcBg).toBe('rgb(5, 11, 20)');
+    expect(amcBg).toBe('rgb(7, 27, 77)');
 
     // 4. Zero axe-core violations (any impact) on core audited routes
     const auditRoutes = [
@@ -261,7 +261,7 @@ test.describe('Full-site route audit (desktop & mobile)', () => {
       const mobileHeaderHeight = await page
         .locator('.ne-header__inner')
         .evaluate((el) => el.getBoundingClientRect().height);
-      expect(mobileHeaderHeight, `Mobile header height on ${route}`).toBe(64);
+      expect(mobileHeaderHeight, `Mobile header height on ${route}`).toBe(72);
 
       const mobileAxe = await new AxeBuilder({ page }).analyze();
       expect(mobileAxe.violations, `Mobile Axe violations on ${route}`).toEqual([]);

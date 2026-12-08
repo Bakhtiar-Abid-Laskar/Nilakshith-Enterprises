@@ -9,9 +9,10 @@ import '@/styles/footer-refrens.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Preloader } from '@/components/Preloader';
-import { ScrollReveal } from '@/components/ScrollReveal';
 import { FaqBinder } from '@/components/FaqBinder';
-import { CountUpBinder } from '@/components/CountUpBinder';
+import { PageTransition } from '@/components/motion/PageTransition';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
+import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
 
 const dmSerifDisplay = DM_Serif_Display({
   subsets: ['latin'],
@@ -37,7 +38,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0B1628',
+  themeColor: '#071B4D',
 };
 
 export const metadata: Metadata = {
@@ -64,19 +65,31 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${dmSerifDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`no-js ${dmSerifDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.remove('no-js');",
+          }}
+        />
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}.stripe-band .stripe{transform:none!important}'}</style>
+        </noscript>
+      </head>
       <body>
         <Preloader />
-        <ScrollReveal />
         <FaqBinder />
-        <CountUpBinder />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <SmoothScrollProvider>
+          <ScrollProgress />
+          <Header />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

@@ -2,26 +2,6 @@
    Services Hub & Service Detail Pages — Signal Line Design System
    ========================================================================== */
 
-.ne-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-700);
-  margin-bottom: 16px;
-}
-
-.ne-breadcrumb a {
-  color: var(--blue-600);
-  text-decoration: none;
-}
-
-.ne-breadcrumb a:hover {
-  text-decoration: underline;
-}
-
 /* ---------- Services Hub Alternating Rows ---------- */
 .ne-hub-list {
   display: flex;
@@ -65,9 +45,43 @@
 
 /* ---------- Service Detail Hero ---------- */
 .ne-svc-hero {
-  background: var(--paper);
-  padding: var(--page-top-space) 0 clamp(26px, 4vw, 56px);
-  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 70%);
+  padding: 12px 0 32px;
+}
+
+@media (min-width: 1024px) {
+  .ne-svc-hero {
+    padding: 20px 0 32px;
+  }
+}
+
+.ne-svc-hero__single {
+  max-width: 760px;
+}
+
+.ne-svc-hero__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 16px 32px;
+  min-height: 220px;
+  overflow: visible;
+}
+
+.ne-svc-hero__visual svg {
+  max-height: 220px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+  display: block;
 }
 
 .ne-svc-hero__grid {
@@ -96,6 +110,15 @@
   .ne-offers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.ne-offer-featured-wrap {
+  grid-column: 1 / -1;
+}
+
+.ne-offers-grid > div > *,
+.ne-related-scroller > div > * {
+  height: 100%;
 }
 
 .ne-offer-featured {

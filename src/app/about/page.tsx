@@ -4,6 +4,12 @@ import Link from 'next/link';
 import '@/styles/home.css';
 import '@/styles/pages.css';
 import { ConsentIframe } from '@/components/ConsentIframe';
+import { Counter } from '@/components/motion/Counter';
+import { HeadingReveal } from '@/components/motion/HeadingReveal';
+import { ImageReveal } from '@/components/motion/ImageReveal';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger } from '@/components/motion/Stagger';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { JsonLd } from '@/lib/jsonld';
 
@@ -97,27 +103,34 @@ export default function AboutPage() {
         }}
       />
 
-      <section className="ne-page-hero">
+      <section className="ne-page-hero" data-strip-accent="1">
         <div className="ds-container">
           <div className="ne-page-hero__inner">
-            <nav aria-label="Breadcrumb" className="ne-breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">About Us</span>
-            </nav>
-            <span className="ds-spec-caption">ABOUT US · EST. 2022</span>
-            <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-              IT, Security, Web &amp; Solar Solutions for Silchar
-            </h1>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              Your single Silchar engineering partner for networking, CCTV, websites, IT support, and
-              solar energy.
-            </p>
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
+            <Reveal variant="up" immediate delay={0}>
+              <span className="ds-spec-caption">ABOUT US · EST. 2022</span>
+            </Reveal>
+            <Reveal variant="mask" immediate delay={0}>
+              <h1 className="ds-h1" style={{ marginTop: '8px' }}>
+                IT, Security, Web &amp; Solar Solutions for Silchar
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={0.06}>
+              <p className="ds-body" style={{ marginTop: '10px' }}>
+                Your single Silchar engineering partner for networking, CCTV, websites, IT support, and
+                solar energy.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="ds-surface-ink" style={{ padding: '36px 0' }} aria-label="Company statistics">
+      <section
+        className="ds-surface-ink"
+        data-strip-accent="4"
+        style={{ padding: '36px 0' }}
+        aria-label="Company statistics"
+      >
         <div className="ds-container">
           <div
             style={{
@@ -128,19 +141,19 @@ export default function AboutPage() {
           >
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
-                500+
+                <Counter target={500} suffix="+" />
               </div>
               <div className="ds-spec-caption">Active Customers</div>
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
-                10+
+                <Counter target={10} suffix="+" />
               </div>
               <div className="ds-spec-caption">Years Experience</div>
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
-                6
+                <Counter target={6} />
               </div>
               <div className="ds-spec-caption">Core Services</div>
             </div>
@@ -154,27 +167,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="ds-section ds-surface-white" aria-labelledby="story-heading">
+      <section className="ds-section ds-surface-white" data-strip-accent="2" aria-labelledby="story-heading">
         <div className="ds-container">
           <div className="ne-about-split">
             <div className="ds-card-spec spec-frame">
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  padding: '16px',
-                  borderRadius: 'var(--r-sm)',
-                  border: '1px solid var(--hairline)',
-                  textAlign: 'center',
-                }}
-              >
-                <Image
-                  src="/assets/img/LOGO.webp"
-                  width={600}
-                  height={400}
-                  alt="Nilakshith Enterprise - IT, CCTV, Website Design, and Solar Energy Solutions in Silchar, Assam"
-                  style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--r-xs)' }}
-                />
-              </div>
+              <ImageReveal>
+                <div
+                  style={{
+                    background: 'var(--surface-white)',
+                    padding: '16px',
+                    borderRadius: 'var(--r-sm)',
+                    border: '1px solid var(--hairline)',
+                    textAlign: 'center',
+                  }}
+                >
+                  <Image
+                    src="/assets/img/LOGO.webp"
+                    width={600}
+                    height={400}
+                    alt="Nilakshith Enterprise - IT, CCTV, Website Design, and Solar Energy Solutions in Silchar, Assam"
+                    style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--r-xs)' }}
+                  />
+                </div>
+              </ImageReveal>
               <div
                 style={{
                   display: 'flex',
@@ -243,26 +258,30 @@ export default function AboutPage() {
       <section className="ds-section ds-surface-paper" aria-labelledby="why-about-heading">
         <div className="ds-container">
           <span className="ds-spec-caption">WHY CHOOSE US</span>
-          <h2 id="why-about-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-            Why Nilakshith Enterprise?
-          </h2>
+          <HeadingReveal align="left">
+            <h2 id="why-about-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+              Why Nilakshith Enterprise?
+            </h2>
+          </HeadingReveal>
           <p className="ds-body" style={{ marginTop: '8px', marginBottom: '22px' }}>
             Local accountability, rapid response, and proven field reliability.
           </p>
 
-          <div className="ne-grid-2">
+          <Stagger alternating className="ne-grid-2">
             {WHY_ITEMS.map((item, idx) => (
-              <article key={item.title} className="ds-card-spec spec-frame">
-                <span className="ds-spec-caption">0{idx + 1} / 04</span>
-                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
-                  {item.title}
-                </h3>
-                <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '4px' }}>
-                  {item.desc}
-                </p>
-              </article>
+              <div key={item.title} data-stagger-item="">
+                <article className="ds-card-spec spec-frame" style={{ height: '100%' }}>
+                  <span className="ds-spec-caption">0{idx + 1} / 04</span>
+                  <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                    {item.title}
+                  </h3>
+                  <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '4px' }}>
+                    {item.desc}
+                  </p>
+                </article>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -295,7 +314,9 @@ export default function AboutPage() {
               style={{
                 display: 'block',
                 marginTop: '10px',
-                fontFamily: 'var(--font-mono)',
+                fontFamily: 'var(--font-body)',
+                fontWeight: 600,
+                letterSpacing: '0.08em',
                 fontSize: '0.75rem',
                 color: 'var(--blue-600)',
                 fontStyle: 'normal',

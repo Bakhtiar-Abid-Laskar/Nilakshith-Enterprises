@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'text' | 'inverse';
+type ButtonVariant = 'primary' | 'secondary' | 'whatsapp' | 'text' | 'inverse';
 
 interface BaseProps {
   variant?: ButtonVariant;

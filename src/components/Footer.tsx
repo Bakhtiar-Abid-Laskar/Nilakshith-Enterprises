@@ -3,8 +3,10 @@ import path from 'node:path';
 import Link from 'next/link';
 import { BusinessHoursBadge } from './BusinessHoursBadge';
 import { CookieConsent } from './CookieConsent';
+import { Parallax } from './motion/Parallax';
+import { Stagger } from './motion/Stagger';
 import { ScrollToTop } from './ScrollToTop';
-import { StickyMobileCta } from './StickyMobileCta';
+import { StripeBand } from './ui/StripeBand';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 // DO NOT MODIFY: Refrens banner is frozen
@@ -27,19 +29,15 @@ export function Footer() {
 
   return (
     <>
-      <div className="navy-stripe-band" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
+      <StripeBand variant="divider" />
       <footer className="ne-footer" role="contentinfo">
         <div className="ne-footer__container">
           <div className="ne-footer__grid">
             {/* Brand + Frozen Refrens Badge */}
             <div>
-              <div className="ne-footer__brand-title">Nilakshith Enterprise</div>
+              <Parallax speed={10}>
+                <div className="ne-footer__brand-title">Nilakshith Enterprise</div>
+              </Parallax>
               <div className="ne-footer__brand-sub">IT | Security | Web | Solar</div>
               <p className="ne-footer__tagline">
                 Providing network infrastructure, CCTV surveillance, website &amp; mobile app
@@ -93,80 +91,84 @@ export function Footer() {
             {/* Quick Links */}
             <div>
               <p className="ne-footer__heading">Quick Links</p>
-              <ul className="ne-footer__list" role="list">
-                <li>
-                  <Link href="/" className="ne-footer__link">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="ne-footer__link">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/blog" className="ne-footer__link">
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="ne-footer__link">
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/search" className="ne-footer__link">
-                    Search
-                  </Link>
-                </li>
-                <li>
-                  <a href="/sitemap.xml" className="ne-footer__link">
-                    Sitemap
-                  </a>
-                </li>
-              </ul>
+              <Stagger stagger={0.07}>
+                <ul className="ne-footer__list" role="list">
+                  <li data-stagger-item="">
+                    <Link href="/" className="ne-footer__link">
+                      Home
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/about" className="ne-footer__link">
+                      About Us
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/blog" className="ne-footer__link">
+                      Blog
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/contact" className="ne-footer__link">
+                      Contact Us
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/search" className="ne-footer__link">
+                      Search
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <a href="/sitemap.xml" className="ne-footer__link">
+                      Sitemap
+                    </a>
+                  </li>
+                </ul>
+              </Stagger>
             </div>
 
             {/* Services */}
             <div>
               <p className="ne-footer__heading">Services</p>
-              <ul className="ne-footer__list" role="list">
-                <li>
-                  <Link href="/services" className="ne-footer__link">
-                    All Services
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/network-infrastructure" className="ne-footer__link">
-                    Network Infrastructure
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/cctv-security" className="ne-footer__link">
-                    CCTV &amp; Security
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/website-design" className="ne-footer__link">
-                    Website Design
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/mobile-app-development" className="ne-footer__link">
-                    Mobile App Development
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/it-support" className="ne-footer__link">
-                    IT Support &amp; AMC
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solar-energy" className="ne-footer__link">
-                    Solar Energy
-                  </Link>
-                </li>
-              </ul>
+              <Stagger stagger={0.07}>
+                <ul className="ne-footer__list" role="list">
+                  <li data-stagger-item="">
+                    <Link href="/services" className="ne-footer__link">
+                      All Services
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/network-infrastructure" className="ne-footer__link">
+                      Network Infrastructure
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/cctv-security" className="ne-footer__link">
+                      CCTV &amp; Security
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/website-design" className="ne-footer__link">
+                      Website Design
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/mobile-app-development" className="ne-footer__link">
+                      Mobile App Development
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/it-support" className="ne-footer__link">
+                      IT Support &amp; AMC
+                    </Link>
+                  </li>
+                  <li data-stagger-item="">
+                    <Link href="/solar-energy" className="ne-footer__link">
+                      Solar Energy
+                    </Link>
+                  </li>
+                </ul>
+              </Stagger>
             </div>
 
             {/* Contact & Hours */}
@@ -308,7 +310,6 @@ export function Footer() {
       </footer>
 
       <CookieConsent />
-      <StickyMobileCta />
       <ScrollToTop />
     </>
   );

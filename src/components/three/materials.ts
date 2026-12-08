@@ -1,17 +1,17 @@
 import * as THREE from 'three';
 
 export const PALETTE = {
-  paper: '#F8FAFC',
-  paper2: '#E4EDF7',
+  paper: '#FFFFFF',
+  paper2: '#F4F8FF',
   white: '#FFFFFF',
-  ink950: '#050B14',
-  ink900: '#0D1E36',
-  ink700: '#25568A',
-  blue600: '#25568A',
-  blue500: '#17365C',
-  blue100: '#E4EDF7',
-  sun500: '#5A90C8',
-  sun300: '#6EA1D4',
+  ink950: '#071B4D',
+  ink900: '#0A3AB0',
+  ink700: '#0B4FE0',
+  blue600: '#0B4FE0',
+  blue500: '#1E6BFF',
+  blue100: '#CFE3FF',
+  sun500: '#00C2FF',
+  sun300: '#6AA9FF',
 } as const;
 
 export function createSignalPulseMaterial(phaseOffset = 0): THREE.ShaderMaterial {

@@ -1,19 +1,22 @@
+import { SITE } from '@/content/site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function WhatsAppFloat() {
   return (
-    <div className="ne-wa-float-wrap">
+    <aside className="ne-wa-float-wrap" aria-label="Quick WhatsApp contact">
+      <span className="ne-wa-float-tooltip" aria-hidden="true">
+        Chat on WhatsApp
+      </span>
       <a
-        href="https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+        href={SITE.whatsappDefaultUrl}
         className="ne-wa-float-btn"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat with us on WhatsApp"
         data-wa-cta="floating-button"
       >
-        <WhatsAppIcon size={20} />
-        <span>WhatsApp</span>
+        <WhatsAppIcon size={28} />
       </a>
-    </div>
+    </aside>
   );
 }

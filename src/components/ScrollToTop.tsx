@@ -24,12 +24,12 @@ export function ScrollToTop() {
           className="ne-scroll-top is-visible"
           aria-label="Scroll to top"
           onClick={() => scrollTo(0, 0)}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72, y: 10 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72, y: 10 }}
-          transition={{ duration: reducedMotion ? 0.15 : 0.25, ease: MOTION.ease.out }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
+          transition={{ duration: reducedMotion ? 0.14 : 0.2, ease: MOTION.ease.out }}
           whileHover={reducedMotion ? undefined : { y: -2 }}
-          whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.97 }}
         >
           <svg
             className="ne-scroll-top__ring"

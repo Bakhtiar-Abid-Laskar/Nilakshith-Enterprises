@@ -7,6 +7,7 @@ import { Parallax } from './motion/Parallax';
 import { Stagger } from './motion/Stagger';
 import { ScrollToTop } from './ScrollToTop';
 import { StripeBand } from './ui/StripeBand';
+import { WhatsAppFloat } from './WhatsAppFloat';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { hasProjects } from '@/content/projects';
 import { SITE } from '@/content/site';
@@ -121,11 +122,6 @@ export function Footer() {
                   <li data-stagger-item="">
                     <Link href="/contact" className="ne-footer__link">
                       Contact Us
-                    </Link>
-                  </li>
-                  <li data-stagger-item="">
-                    <Link href="/search" className="ne-footer__link">
-                      Search
                     </Link>
                   </li>
                   <li data-stagger-item="">
@@ -324,6 +320,7 @@ export function Footer() {
 
       <CookieConsent />
       <ScrollToTop />
+      <WhatsAppFloat />
     </>
   );
 }

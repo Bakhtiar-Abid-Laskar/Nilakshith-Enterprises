@@ -684,21 +684,56 @@
   font-weight: 600;
 }
 
-/* Uniform Service & Offer Card (bg #fff, 1px --blue-100, 3px left --blue-500, r=16px, p=20px) */
+/* Pill Button Option (Reference A / Reference B CTAs) */
+.ds-btn--pill {
+  border-radius: var(--r-pill);
+  padding-inline: 24px;
+}
+
+/* Uniform Service & Offer Card */
 .ne-service-card {
   position: relative;
   height: 100%;
   background: var(--surface);
   border: 1px solid var(--blue-100);
-  border-left: 3px solid var(--section-accent, var(--blue-500));
   border-radius: var(--radius-card);
   padding: var(--card-pad);
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: var(--card-gap);
-  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
-    box-shadow 0.25s var(--ease-out);
+  gap: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.ne-service-card:not(.ne-service-card--with-media) {
+  border-left: 3px solid var(--section-accent, var(--blue-500));
+}
+
+.ne-service-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  background: var(--surface-tint);
+  border: 1px solid var(--blue-100);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.ne-service-card__img {
+  object-fit: cover;
+  transition: transform 240ms var(--ease-out);
+}
+
+.ne-service-card:hover .ne-service-card__img {
+  transform: scale(1.03);
+}
+
+.ne-service-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* Mobile: one column, full-width cards */
@@ -727,10 +762,13 @@
 
 .ne-service-card:hover,
 .ne-service-card:active {
-  transform: translateY(-3px);
-  border-color: var(--section-accent, var(--blue-400));
-  border-left-color: var(--section-accent, var(--blue-500));
+  transform: translateY(-2px);
+  border-color: var(--blue-300);
   box-shadow: var(--elev-2);
+}
+
+.ne-service-card:active {
+  transform: scale(0.99);
 }
 
 .ne-service-card__head {
@@ -973,7 +1011,54 @@
   }
 }
 
-/* FAQ Accordion: grid-template-rows + icon rotation (no max-height lag) */
+/* FAQ Accordion: full-width trigger + grid-template-rows + icon rotation (no max-height lag) */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.faq-item:hover,
+.faq-item.open {
+  border-color: var(--blue-200);
+  box-shadow: var(--elev-1);
+}
+
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-950);
+  cursor: pointer;
+  transition: transform 90ms var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.faq-item__question:hover {
+  background: var(--surface-tint);
+}
+
+.faq-item__question:active {
+  transform: scale(0.995);
+}
+
 .faq-item__answer {
   display: grid;
   grid-template-rows: 0fr;
@@ -989,8 +1074,25 @@
   overflow: hidden;
 }
 
+.faq-item__answer-inner p {
+  padding: 0 22px 18px;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
 .faq-item__icon {
-  display: inline-block;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--blue-600);
   transition: transform var(--dur-fast) var(--ease-signal);
 }
 
@@ -1074,7 +1176,7 @@
   );
 }
 
-/* Desktop horizontal scrubbed gallery (clean responsive stack on mobile/tablet) */
+/* Related Services responsive grid (1 col mobile / 2 cols tablet / 3 cols desktop) */
 .ne-hgallery-wrap {
   overflow: visible;
   max-width: 100%;
@@ -1084,7 +1186,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--card-gap);
-  margin-top: 20px;
+  margin-top: 24px;
+  align-items: stretch;
 }
 
 @media (min-width: 640px) {
@@ -1095,19 +1198,9 @@
 }
 
 @media (min-width: 1024px) {
-  .ne-hgallery-wrap {
-    overflow: hidden;
-  }
-
   .ne-hgallery-track {
-    display: flex;
-    flex-wrap: nowrap;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    padding-bottom: 8px;
-  }
-
-  .ne-hgallery-track > * {
-    flex: 0 0 310px;
   }
 }
 
@@ -1130,6 +1223,10 @@
 .ds-btn {
   position: relative;
   overflow: hidden;
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ds-btn::after {

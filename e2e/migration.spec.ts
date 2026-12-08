@@ -45,26 +45,30 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
     });
   }
 
-  test('Home page preserves Airtel brand logo and 500+ customer claims', async ({ page }) => {
+  test('Home page preserves Airtel brand logo and verified customer claims', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('img[alt="Airtel"]').first()).toBeAttached();
     await expect(page.locator('body')).toContainText('500+');
-    await expect(page.locator('body')).toContainText('99.5%');
+    await expect(page.locator('body')).toContainText('2022');
   });
 
-  test('/search has noindex header, returns 0 results for broadband, and matches new services', async ({
+  test('Search UI is completely removed and legacy /search paths redirect cleanly', async ({
     page,
+    request,
   }) => {
-    const res = await page.goto('/search');
-    expect(res?.status()).toBe(200);
-    expect(res?.headers()['x-robots-tag']).toContain('noindex');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('a[href="/search"], form[role="search"], .ne-header__search')).toHaveCount(0);
 
-    const input = page.locator('#site-search-input');
-    await input.fill('broadband');
-    await expect(page.locator('#site-search-status')).toContainText('No results found');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('a[href="/search"], form[role="search"], .ne-header__search')).toHaveCount(0);
 
-    await input.fill('solar');
-    await expect(page.locator('#site-search-results')).toContainText('Solar Energy Solutions');
+    for (const from of ['/search', '/search.html']) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect([301, 308]).toContain(res.status());
+      expect(res.headers()['location']).toBe('/services');
+    }
   });
 
   test('301/308 redirects for /broadband, /cctv, /networking, and *.html', async ({ request }) => {

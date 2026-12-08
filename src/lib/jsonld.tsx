@@ -70,14 +70,6 @@ export function buildWebsiteNode() {
     url: SITE.url,
     name: SITE.name,
     publisher: { '@id': `${SITE.url}/#business` },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE.url}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 

@@ -25,7 +25,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: CRAWLERS.map((userAgent) => ({
       userAgent,
       allow: '/',
-      disallow: ['/api/', '/search'],
+      disallow: ['/api/'],
     })),
     sitemap: `${SITE.url}/sitemap.xml`,
   };

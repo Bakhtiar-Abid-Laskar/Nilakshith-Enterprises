@@ -136,18 +136,17 @@
   --shadow-md: var(--elev-2);
   --shadow-lg: var(--elev-3);
 
-  /* Motion */
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  /* Motion (Emil Kowalski crisp ease-out, snappy UI transitions) */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-signal: var(--ease-out);
-  --dur-press: 100ms;
+  --dur-press: 120ms;
   --dur-fast: 160ms;
-  --dur-base: 260ms;
-  --dur-slow: 420ms;
-  --dur-signal: 800ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-signal: 420ms;
 
-  /* Safe area insets for sticky bottom bar */
+  /* Safe area inset for bottom floating actions */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --mobile-bar-height: 64px;
 }
 
 @media (min-width: 640px) {

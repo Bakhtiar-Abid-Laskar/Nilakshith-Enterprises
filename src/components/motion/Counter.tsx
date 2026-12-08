@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { canUseScrollTrigger, gsap, useGSAP } from '@/lib/gsap';
 import { MOTION } from '@/lib/motion';
 
 export interface CounterProps {
@@ -24,39 +23,43 @@ export function Counter({
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const reducedMotion = useReducedMotion();
+  const [displayValue, setDisplayValue] = useState(target);
 
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el || disabled || reducedMotion || !canUseScrollTrigger()) return;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || disabled || reducedMotion || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
 
-      const obj = { value: 0 };
-      const tween = gsap.to(obj, {
-        value: target,
-        duration,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 92%',
-          once: true,
-        },
-        onStart: () => {
-          el.textContent = `${prefix}0${suffix}`;
-        },
-        onUpdate: () => {
-          el.textContent = `${prefix}${Math.round(obj.value)}${suffix}`;
-        },
-        onComplete: () => {
-          el.textContent = `${prefix}${target}${suffix}`;
-        },
-      });
+    let rafId = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        const durationMs = Math.max(200, duration * 1000);
+        const start = performance.now();
 
-      return () => {
-        tween.kill();
-      };
-    },
-    { scope: ref, dependencies: [target, prefix, suffix, duration, disabled, reducedMotion] }
-  );
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / durationMs);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setDisplayValue(Math.round(target * eased));
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setDisplayValue(target);
+          }
+        };
+        rafId = requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [target, duration, disabled, reducedMotion]);
 
   return (
     <span
@@ -65,7 +68,7 @@ export function Counter({
       style={{ fontVariantNumeric: 'tabular-nums' }}
     >
       {prefix}
-      {target}
+      {displayValue}
       {suffix}
     </span>
   );

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Premium Navy redesign verification', () => {
   test('No horizontal overflow across all required widths (320 to 1920)', async ({ page }) => {
-    const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
+    const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 });
       for (const route of ['/', '/services', '/cctv-security', '/contact']) {
@@ -54,13 +54,15 @@ test.describe('Premium Navy redesign verification', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.goto('/cctv-security');
 
     const darkFrameBg = await page
       .locator('.ds-dashed-frame--dark')
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(darkFrameBg).toBe('rgb(7, 27, 77)');
+
+    await page.goto('/');
 
     // Check mobile-first typography scale (Hero 28-36px, Section H2 24-30px, Card H3 19-22px, Body 15-17px)
     const typo = await page.evaluate(() => {
@@ -131,7 +133,7 @@ test.describe('Premium Navy redesign verification', () => {
     expect(Math.abs(mainTop - headerBottom)).toBeLessThanOrEqual(1);
 
     const logoMetrics = await page
-      .locator('.ne-clients-dark .brands-list:not(.brands-list--dupe) .brand-logo')
+      .locator('.ne-clients-band .brand-logo')
       .evaluateAll((els) =>
         els.map((el) => {
           const img = el as HTMLImageElement;
@@ -188,7 +190,7 @@ test.describe('Premium Navy redesign verification', () => {
     expect(mobileHeaderHeight).toBe(56);
 
     const mobileLogoHeight = await page
-      .locator('.ne-clients-dark .brand-logo')
+      .locator('.ne-clients-band .brand-logo')
       .first()
       .evaluate((el) => getComputedStyle(el).height);
     expect(mobileLogoHeight).toBe('40px');
@@ -240,9 +242,96 @@ const ALL_AUDIT_ROUTES = [
   '/blog/why-office-wifi-drops-vlan-access-points',
   '/blog/what-to-check-before-signing-amc-barak-valley',
   '/3d-lab',
-  '/search',
   '/design',
 ];
+
+test('Mobile drawer navigation, search removal, and single circular WhatsApp FAB work across viewports', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  // 1. Old bottom CTA bar & search completely removed
+  await expect(page.locator('.ne-mobile-contact-bar')).toHaveCount(0);
+  await expect(page.locator('a[href="/search"], form[role="search"], .ne-header__search')).toHaveCount(0);
+
+  // 2. Single circular floating WhatsApp FAB at bottom-right
+  const waBtn = page.locator('a[data-wa-cta="floating-button"]');
+  await expect(waBtn).toHaveCount(1);
+  await expect(waBtn).toBeVisible();
+  await expect(waBtn).toHaveAttribute('aria-label', 'Chat with us on WhatsApp');
+  await expect(waBtn).toHaveAttribute(
+    'href',
+    'https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.'
+  );
+  const waMetrics = await waBtn.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return {
+      width: Math.round(r.width),
+      height: Math.round(r.height),
+      rightGap: Math.round(window.innerWidth - r.right),
+      bottomGap: Math.round(window.innerHeight - r.bottom),
+      borderRadius: cs.borderRadius,
+    };
+  });
+  expect(waMetrics.width).toBeGreaterThanOrEqual(54);
+  expect(waMetrics.width).toBeLessThanOrEqual(60);
+  expect(waMetrics.height).toBe(waMetrics.width);
+  expect(waMetrics.rightGap).toBeGreaterThanOrEqual(16);
+  expect(waMetrics.rightGap).toBeLessThanOrEqual(28);
+  expect(waMetrics.bottomGap).toBeGreaterThanOrEqual(16);
+  expect(waMetrics.bottomGap).toBeLessThanOrEqual(28);
+
+  // 3. Hamburger opens slide-in drawer, locks scroll, closes cleanly on close btn / backdrop / Escape / navigation
+  const toggleBtn = page.locator('.ne-menu-toggle');
+  await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#ne-mobile-drawer')).toHaveCount(0);
+
+  await toggleBtn.click();
+  const drawer = page.locator('#ne-mobile-drawer');
+  await expect(drawer).toBeVisible();
+  await expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+
+  // Services submenu expands inside drawer
+  const servicesAccordion = drawer.locator('.ne-mobile-drawer__accordion');
+  await expect(servicesAccordion).toHaveAttribute('aria-expanded', 'false');
+  await servicesAccordion.click();
+  await expect(servicesAccordion).toHaveAttribute('aria-expanded', 'true');
+  await expect(drawer.locator('#ne-mobile-services-submenu a[href="/cctv-security"]')).toBeVisible();
+
+  // Close via close button
+  await drawer.locator('.ne-mobile-drawer__close').click();
+  await expect(page.locator('#ne-mobile-drawer')).toHaveCount(0);
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+
+  // Open again and close via outside backdrop click
+  await toggleBtn.click();
+  await expect(drawer).toBeVisible();
+  await page.locator('.ne-mobile-backdrop').click({ position: { x: 16, y: 200 } });
+  await expect(page.locator('#ne-mobile-drawer')).toHaveCount(0);
+
+  // Open again and close via Escape key
+  await toggleBtn.click();
+  await expect(drawer).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#ne-mobile-drawer')).toHaveCount(0);
+
+  // Open again and navigate to /about
+  await toggleBtn.click();
+  await drawer.locator('a[href="/about"]').click();
+  await page.waitForURL('**/about');
+  await expect(page.locator('#ne-mobile-drawer')).toHaveCount(0);
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+
+  // Verify FAB still visible cleanly at 1440px desktop & no search icon
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('a[data-wa-cta="floating-button"]')).toHaveCount(1);
+  await expect(page.locator('a[data-wa-cta="floating-button"]')).toBeVisible();
+  await expect(page.locator('.ne-mobile-contact-bar')).toHaveCount(0);
+});
 
 test.describe('Full-site route audit (desktop & mobile)', () => {
   for (const route of ALL_AUDIT_ROUTES) {

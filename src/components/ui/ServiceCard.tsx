@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { IndexLabel } from '@/components/ui/IndexLabel';
 
@@ -7,6 +8,8 @@ export interface ServiceCardProps {
   total?: number;
   title: string;
   description: string;
+  imageSrc?: string;
+  imageAlt?: string;
   icon?: ReactNode;
   href?: string;
   actionLabel?: string;
@@ -19,24 +22,46 @@ export function ServiceCard({
   total,
   title,
   description,
+  imageSrc,
+  imageAlt,
   icon,
   href,
-  actionLabel = 'Explore service',
+  actionLabel = 'Learn More',
   action,
   className = '',
 }: ServiceCardProps) {
   return (
     <article
       className={`ne-service-card${href ? ' ne-service-card--interactive' : ''}${
-        className ? ` ${className}` : ''
-      }`}
+        imageSrc ? ' ne-service-card--with-media' : ''
+      }${className ? ` ${className}` : ''}`}
     >
-      <div className="ne-service-card__head">
-        <IndexLabel index={index} total={total} />
-        {icon && <span className="ne-service-card__icon">{icon}</span>}
-      </div>
+      {imageSrc ? (
+        <div className="ne-service-card__media">
+          <Image
+            src={imageSrc}
+            alt={imageAlt || title}
+            fill
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            className="ne-service-card__img"
+          />
+        </div>
+      ) : (
+        <div className="ne-service-card__head">
+          <IndexLabel index={index} total={total} />
+          {icon && <span className="ne-service-card__icon">{icon}</span>}
+        </div>
+      )}
+
+      {imageSrc && (
+        <div className="ne-service-card__meta-row">
+          <IndexLabel index={index} total={total} />
+        </div>
+      )}
+
       <h3 className="ne-service-card__title">{title}</h3>
       <p className="ne-service-card__desc">{description}</p>
+
       {href ? (
         <div className="ne-service-card__action">
           <Link

@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { canUseScrollTrigger, gsap, useGSAP } from '@/lib/gsap';
+import { motion } from 'motion/react';
+import { type ReactNode } from 'react';
+import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION } from '@/lib/motion';
 
 export type MotionRevealVariant = 'up' | 'left' | 'right' | 'mask' | 'scale' | 'fade';
@@ -28,97 +28,49 @@ export function Reveal({
   disabled = false,
   className = '',
 }: MotionRevealProps) {
-  const scopeRef = useRef<HTMLDivElement>(null);
+  const mounted = useIsMounted();
   const reducedMotion = useReducedMotion();
 
-  useGSAP(
-    () => {
-      const el = scopeRef.current;
-      if (!el || disabled || !canUseScrollTrigger()) return;
+  if (disabled || !mounted || typeof IntersectionObserver === 'undefined') {
+    return <div className={className || undefined}>{children}</div>;
+  }
 
-      const isAlreadyVisible = el.getBoundingClientRect().top < window.innerHeight * 0.9;
-      if (immediate) {
-        if (reducedMotion) return;
-        const yShift = variant === 'mask' || variant === 'up' ? 10 : 0;
-        if (yShift === 0 && variant !== 'scale') return;
-        gsap.from(el, {
-          y: yShift,
-          scale: variant === 'scale' ? 0.97 : 1,
-          duration: Math.min(duration, 0.48),
-          delay,
-          ease: MOTION.ease.gsap,
-          clearProps: 'transform',
-        });
-        return;
-      }
+  // Never hide hero / above-fold LCP content or move under reduced-motion
+  if (immediate || reducedMotion) {
+    const initialTransform =
+      !reducedMotion && variant === 'up' ? { y: 8 } : !reducedMotion && variant === 'scale' ? { scale: 0.98 } : {};
 
-      if (reducedMotion) {
-        if (isAlreadyVisible) return;
-        gsap.from(el, {
-          opacity: 0,
-          duration: 0.25,
-          delay,
-          ease: 'power1.out',
-          clearProps: 'opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true,
-          },
-        });
-        return;
-      }
+    return (
+      <motion.div
+        className={className || undefined}
+        initial={{ opacity: 1, ...initialTransform }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: Math.min(duration, 0.24), delay, ease: MOTION.ease.out }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          desktop: '(min-width: 768px)',
-          mobile: '(max-width: 767px)',
-        },
-        (context) => {
-          const isMobile = Boolean(context.conditions?.mobile);
-          const dist = distance ?? (isMobile ? MOTION.distances.mobileY : MOTION.distances.desktopY);
-          const xDist = isMobile ? 16 : MOTION.distances.x;
-
-          const fromVars: gsap.TweenVars = {
-            opacity: isAlreadyVisible ? 1 : 0,
-            duration: isAlreadyVisible ? Math.min(duration, 0.45) : duration,
-            delay,
-            ease: MOTION.ease.gsap,
-            clearProps: 'transform,opacity,clipPath',
-          };
-
-          if (variant === 'up') fromVars.y = isAlreadyVisible ? Math.min(dist, 14) : dist;
-          else if (variant === 'left') fromVars.x = isAlreadyVisible ? -10 : -xDist;
-          else if (variant === 'right') fromVars.x = isAlreadyVisible ? 10 : xDist;
-          else if (variant === 'scale') {
-            fromVars.scale = isAlreadyVisible ? 0.985 : 0.96;
-            fromVars.y = isMobile ? 10 : 16;
-          } else if (variant === 'mask') {
-            fromVars.clipPath = isAlreadyVisible ? undefined : 'inset(0 0 100% 0)';
-            fromVars.y = isMobile ? 12 : 20;
-          }
-
-          if (!isAlreadyVisible) {
-            fromVars.scrollTrigger = {
-              trigger: el,
-              start: 'top 88%',
-              once: true,
-            };
-          }
-
-          gsap.from(el, fromVars);
-        }
-      );
-
-      return () => mm.revert();
-    },
-    { scope: scopeRef, dependencies: [variant, delay, duration, distance, immediate, disabled, reducedMotion] }
-  );
+  const dist = distance ?? MOTION.distances.mobileY;
+  const initialState: Record<string, number | string> = { opacity: 1 };
+  if (variant === 'up' || variant === 'mask') initialState.y = dist;
+  else if (variant === 'left') initialState.x = -MOTION.distances.x;
+  else if (variant === 'right') initialState.x = MOTION.distances.x;
+  else if (variant === 'scale') {
+    initialState.scale = 0.97;
+    initialState.y = 6;
+  }
 
   return (
-    <div ref={scopeRef} className={className || undefined}>
+    <motion.div
+      className={className || undefined}
+      initial={initialState}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration, delay, ease: MOTION.ease.out }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

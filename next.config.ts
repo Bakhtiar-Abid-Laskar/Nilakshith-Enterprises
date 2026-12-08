@@ -31,10 +31,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/search',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
-      },
-      {
         source: '/design',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
@@ -75,7 +71,8 @@ const nextConfig: NextConfig = {
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/privacy.html', destination: '/privacy', permanent: true },
       { source: '/terms.html', destination: '/terms', permanent: true },
-      { source: '/search.html', destination: '/search', permanent: true },
+      { source: '/search', destination: '/services', permanent: true },
+      { source: '/search.html', destination: '/services', permanent: true },
       { source: '/blog.html', destination: '/blog', permanent: true },
       { source: '/blog/index.html', destination: '/blog', permanent: true },
       {

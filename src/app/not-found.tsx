@@ -39,38 +39,10 @@ export default function NotFound() {
           <h1 className="ds-h1" style={{ marginTop: '8px' }}>
             Page Not Found
           </h1>
-          <p className="ds-body" style={{ marginTop: '12px', marginInline: 'auto' }}>
-            The link may have moved or been updated. Try searching or visit our service pages
+          <p className="ds-body" style={{ marginTop: '12px', marginBottom: '24px', marginInline: 'auto' }}>
+            The link may have moved or been updated. Explore our service pages or contact our team
             below.
           </p>
-
-          <form
-            action="/search"
-            method="get"
-            role="search"
-            style={{
-              display: 'flex',
-              gap: '8px',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-              margin: '24px 0',
-            }}
-          >
-            <label htmlFor="error-search-input" className="sr-only">
-              Search site
-            </label>
-            <input
-              id="error-search-input"
-              name="q"
-              type="search"
-              className="ds-input"
-              placeholder="Search network, CCTV, website, IT support, solar..."
-              style={{ flex: '1 1 240px', maxWidth: '340px' }}
-            />
-            <button type="submit" className="ds-btn ds-btn--primary">
-              Search
-            </button>
-          </form>
 
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/" className="ds-btn ds-btn--secondary">

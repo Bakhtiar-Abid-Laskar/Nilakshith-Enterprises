@@ -1,33 +1,32 @@
 export const MOTION = {
   durations: {
-    instant: 0.2,
-    fast: 0.45,
-    base: 0.65,
-    slow: 0.85,
-    wipe: 0.72,
-    counter: 1.15,
+    instant: 0.12,
+    fast: 0.18,
+    base: 0.28,
+    slow: 0.38,
+    wipe: 0.42,
+    counter: 0.85,
   },
   ease: {
-    out: [0.22, 1, 0.36, 1] as const,
-    gsap: 'power3.out',
-    css: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    /** Emil Kowalski crisp UI ease-out */
+    out: [0.23, 1, 0.32, 1] as const,
+    css: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',
   },
   stagger: {
-    tight: 0.08,
-    base: 0.1,
-    strip: 0.09,
-    item: 0.12,
+    tight: 0.04,
+    base: 0.06,
+    strip: 0.05,
+    item: 0.07,
   },
   distances: {
-    desktopY: 32,
-    mobileY: 18,
-    x: 28,
-    parallaxSlow: 24,
-    parallaxLight: 10,
+    desktopY: 16,
+    mobileY: 10,
+    x: 12,
   },
   viewport: {
     once: true,
-    amount: 0.2,
+    amount: 0.15,
   },
   stripColors: [
     'var(--stripe-1)',
@@ -38,9 +37,7 @@ export const MOTION = {
   ] as const,
 } as const;
 
-export type StripAccentIndex = 0 | 1 | 2 | 3 | 4;
-
 export function getStripAccentColor(index: number): string {
-  const idx = ((index % MOTION.stripColors.length) + MOTION.stripColors.length) % MOTION.stripColors.length;
-  return MOTION.stripColors[idx];
+  const palette = MOTION.stripColors;
+  return palette[Math.abs(index) % palette.length];
 }

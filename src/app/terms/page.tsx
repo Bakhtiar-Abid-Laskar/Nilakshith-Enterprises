@@ -3,21 +3,17 @@ import Link from 'next/link';
 import '@/styles/pages.css';
 import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { SITE } from '@/content/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service — Nilakshith Enterprise',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Service | Nilakshith Enterprise Silchar',
   description:
-    'Terms of Service (draft for legal review) for Nilakshith Enterprise network infrastructure, CCTV surveillance, website design, IT support, and solar energy services in Silchar, Assam.',
-  alternates: { canonical: 'https://www.nilakshithenterprise.com/terms' },
-  openGraph: {
-    type: 'website',
-    title: 'Terms of Service — Nilakshith Enterprise',
-    description: 'Terms of Service (draft for legal review) for Nilakshith Enterprise in Silchar, Assam.',
-    url: 'https://www.nilakshithenterprise.com/terms',
-    siteName: 'Nilakshith Enterprise',
-    locale: 'en_IN',
-  },
-};
+    'Terms of Service governing use of nilakshithenterprise.com and IT, CCTV, website, app, support, and solar service enquiries in Silchar, Assam.',
+  path: '/terms',
+  ogTitle: 'Terms of Service — Nilakshith Enterprise',
+  ogDescription: 'Terms of Service (draft for legal review) for Nilakshith Enterprise in Silchar, Assam.',
+});
 
 export default function TermsPage() {
   return (
@@ -145,12 +141,11 @@ export default function TermsPage() {
               <section id="t-6" className="ds-card-spec">
                 <h3 className="ds-h3">6. Contact</h3>
                 <p className="ds-body" style={{ marginTop: '8px' }}>
-                  <strong>Nilakshith Enterprise</strong> — Kathal Road, Near Maharishi Vidyamandir,
-                  Rangirkhari, Silchar, Assam 788005
+                  <strong>{SITE.name}</strong> — {SITE.address.fullAddress}
                   <br />
-                  Email: <a href="mailto:info@nilakshithenterprise.com">info@nilakshithenterprise.com</a>
+                  Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   <br />
-                  Phone / WhatsApp: <a href="tel:+919706817032">+91 97068 17032</a>
+                  Phone / WhatsApp: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
                 </p>
               </section>
             </div>

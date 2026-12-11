@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT_FORM_FIELDS } from '@/content/contactFormFields';
+import { SITE } from '@/content/site';
 
 export const SERVICE_OPTIONS = [
   'Network Infrastructure & IT Solutions',
@@ -134,7 +135,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       setServerError(
-        'You appear to be offline. Please check your connection or call +91 97068 17032.'
+        `You appear to be offline. Please check your connection or call ${SITE.phoneDisplay}.`
       );
       setSubmitState('error');
       return;
@@ -173,13 +174,15 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
-        setServerError(data.error || 'Could not submit enquiry. Please call +91 97068 17032.');
+        setServerError(data.error || `Could not submit enquiry. Please call ${SITE.phoneDisplay}.`);
         setSubmitState('error');
       } else {
         setSubmitState('success');
       }
     } catch {
-      setServerError('Network error submitting enquiry. Please call or WhatsApp +91 97068 17032.');
+      setServerError(
+        `Network error submitting enquiry. Please call or WhatsApp ${SITE.phoneDisplay}.`
+      );
       setSubmitState('error');
     } finally {
       setSubmitting(false);

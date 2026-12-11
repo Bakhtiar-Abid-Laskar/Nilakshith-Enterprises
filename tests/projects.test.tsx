@@ -36,9 +36,16 @@ const SAMPLE_FIXTURE: readonly ProjectItem[] = [
 ];
 
 describe('Projects portfolio module', () => {
-  it('keeps public PROJECTS empty until real project assets are added', () => {
-    expect(PROJECTS).toHaveLength(0);
-    expect(hasProjects()).toBe(false);
+  it('exposes real published projects and excludes held/unredacted PII files', () => {
+    expect(PROJECTS.length).toBeGreaterThanOrEqual(6);
+    expect(hasProjects()).toBe(true);
+    for (const proj of PROJECTS) {
+      expect(proj.photos.length).toBeGreaterThan(0);
+      for (const photo of proj.photos) {
+        expect(photo.src).toMatch(/^\/images\/projects\/.+\.webp$/);
+        expect(photo.alt.length).toBeGreaterThan(10);
+      }
+    }
   });
 
   it('renders coming-soon CTA state without fake cards when empty', () => {

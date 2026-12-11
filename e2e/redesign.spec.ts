@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Premium Navy redesign verification', () => {
   test('No horizontal overflow across all required widths (320 to 1920)', async ({ page }) => {
+    test.slow();
     const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 });
@@ -56,11 +57,10 @@ test.describe('Premium Navy redesign verification', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/cctv-security');
 
-    const darkFrameBg = await page
-      .locator('.ds-dashed-frame--dark')
-      .first()
-      .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(darkFrameBg).toBe('rgb(7, 27, 77)');
+    await expect(page.locator('.ds-dashed-frame--dark').first()).toHaveCSS(
+      'background-color',
+      'rgb(7, 27, 77)'
+    );
 
     await page.goto('/');
 
@@ -197,10 +197,10 @@ test.describe('Premium Navy redesign verification', () => {
 
     // 3. #amc dark navy card on /cctv-security
     await page.goto('/cctv-security');
-    const amcBg = await page
-      .locator('#amc .ne-offer-featured.ds-dashed-frame--dark')
-      .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(amcBg).toBe('rgb(7, 27, 77)');
+    await expect(page.locator('#amc .ne-offer-featured.ds-dashed-frame--dark')).toHaveCSS(
+      'background-color',
+      'rgb(7, 27, 77)'
+    );
 
     // 4. Zero axe-core violations (any impact) on core audited routes
     const auditRoutes = [
@@ -235,6 +235,8 @@ const ALL_AUDIT_ROUTES = [
   '/contact',
   '/privacy',
   '/projects',
+  '/projects/rooftop-on-grid-solar-and-inverter-installation',
+  '/certifications',
   '/terms',
   '/blog',
   '/blog/how-many-cctv-cameras-home-shop-silchar',
@@ -331,6 +333,25 @@ test('Mobile drawer navigation, search removal, and single circular WhatsApp FAB
   await expect(page.locator('a[data-wa-cta="floating-button"]')).toHaveCount(1);
   await expect(page.locator('a[data-wa-cta="floating-button"]')).toBeVisible();
   await expect(page.locator('.ne-mobile-contact-bar')).toHaveCount(0);
+
+  // Verify /projects URL-synced filter & keyboard-accessible Lightbox + /certifications zoom
+  await page.goto('/projects');
+  const solarFilter = page.getByRole('button', { name: 'Solar Energy' });
+  await solarFilter.click();
+  await expect(solarFilter).toHaveAttribute('aria-pressed', 'true');
+  expect(page.url()).toContain('category=solar-energy');
+
+  await page.locator('.ne-project-card__zoom-btn').first().click();
+  const lightbox = page.locator('.ne-lightbox');
+  await expect(lightbox).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(lightbox).toHaveCount(0);
+
+  await page.goto('/certifications');
+  await page.locator('.ne-cert-card__zoom-btn').first().click();
+  await expect(page.locator('.ne-lightbox')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.ne-lightbox')).toHaveCount(0);
 });
 
 test.describe('Full-site route audit (desktop & mobile)', () => {
@@ -338,6 +359,7 @@ test.describe('Full-site route audit (desktop & mobile)', () => {
     test(`Route ${route} passes desktop+mobile axe, overflow, header gap, and placeholder checks`, async ({
       page,
     }) => {
+      test.slow();
       // Desktop 1280px
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(route);

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { SITE } from '@/content/site';
 
 export default function ErrorPage({
   reset,
@@ -28,11 +29,11 @@ export default function ErrorPage({
             <Link href="/" className="ds-btn ds-btn--secondary">
               Back to Home
             </Link>
-            <a href="tel:+919706817032" className="ds-btn ds-btn--primary">
-              Call +91 97068 17032
+            <a href={`tel:${SITE.phone}`} className="ds-btn ds-btn--primary">
+              Call {SITE.phoneDisplay}
             </a>
             <a
-              href="https://wa.me/919706817032?text=Hi%2C%20I%20need%20support."
+              href={`${SITE.whatsappBaseUrl}?text=Hi%2C%20I%20need%20support.`}
               target="_blank"
               rel="noopener noreferrer"
               className="ds-btn ds-btn--whatsapp"

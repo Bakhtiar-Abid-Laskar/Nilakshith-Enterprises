@@ -15,23 +15,18 @@ import { DashedFrame } from '@/components/ui/DashedFrame';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
-import { JsonLd } from '@/lib/jsonld';
+import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Contact Nilakshith Enterprise — IT, CCTV, Web & Solar Silchar',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact Nilakshith Enterprise Silchar | Free Quote',
   description:
-    'Contact Nilakshith Enterprise in Rangirkhari, Silchar for network infrastructure, CCTV, website design, IT support, or solar energy. Call +91 97068 17032.',
-  alternates: { canonical: 'https://www.nilakshithenterprise.com/contact' },
-  openGraph: {
-    type: 'website',
-    title: 'Contact Nilakshith Enterprise — Silchar, Assam',
-    description:
-      'Contact Nilakshith Enterprise for Network Infrastructure, CCTV & Security, Website Design, IT Support & Solar Energy in Barak Valley.',
-    url: 'https://www.nilakshithenterprise.com/contact',
-    siteName: 'Nilakshith Enterprise',
-    locale: 'en_IN',
-  },
-};
+    'Call +91 97068 17032 or visit Rangirkhari, Silchar for IT networks, CCTV, website design, IT AMC & solar quotes. Same-day local response (Mon-Sat 9-7).',
+  path: '/contact',
+  ogTitle: 'Contact Nilakshith Enterprise — Silchar, Assam',
+  ogDescription:
+    'Contact Nilakshith Enterprise for Network Infrastructure, CCTV & Security, Website & App Development, IT Support & Solar Energy in Silchar.',
+});
 
 export default function ContactPage() {
   return (
@@ -40,41 +35,19 @@ export default function ContactPage() {
         key="ld-0"
         data={{
           '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          name: 'Nilakshith Enterprise',
-          description:
-            'Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Barak Valley and Assam.',
-          url: 'https://www.nilakshithenterprise.com',
-          telephone: '+919706817032',
-          email: 'info@nilakshithenterprise.com',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari',
-            addressLocality: 'Silchar',
-            addressRegion: 'Assam',
-            postalCode: '788005',
-            addressCountry: 'IN',
-          },
-          geo: { '@type': 'GeoCoordinates', latitude: 24.8025006, longitude: 92.7847028 },
-          areaServed: [
-            { '@type': 'AdministrativeArea', name: 'Silchar' },
-            { '@type': 'AdministrativeArea', name: 'Barak Valley' },
-            { '@type': 'AdministrativeArea', name: 'Assam' },
-          ],
-          serviceType: [
-            'Network Infrastructure & IT Solutions',
-            'CCTV & Security Surveillance Solutions',
-            'Website Design & Development',
-            'Mobile App Development',
-            'IT Support & Technical Services',
-            'Solar Energy Solutions',
-          ],
-          openingHoursSpecification: [
+          '@graph': [
+            buildLocalBusinessNode(),
+            buildBreadcrumbNode([
+              { name: 'Home', url: SITE.url },
+              { name: 'Contact', url: `${SITE.url}/contact` },
+            ]),
             {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-              opens: '09:00',
-              closes: '19:00',
+              '@type': 'ContactPage',
+              '@id': `${SITE.url}/contact#webpage`,
+              url: `${SITE.url}/contact`,
+              name: 'Contact Nilakshith Enterprise — Silchar, Assam',
+              isPartOf: { '@id': `${SITE.url}/#website` },
+              about: { '@id': `${SITE.url}/#business` },
             },
           ],
         }}
@@ -131,8 +104,8 @@ export default function ContactPage() {
                 <div>
                   <span className="ds-spec-caption">PHONE</span>
                   <div>
-                    <a href="tel:+919706817032" style={{ fontWeight: 700, color: 'var(--ink-950)' }}>
-                      +91 97068 17032
+                    <a href={`tel:${SITE.phone}`} style={{ fontWeight: 700, color: 'var(--ink-950)' }}>
+                      {SITE.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -141,13 +114,13 @@ export default function ContactPage() {
                   <span className="ds-spec-caption">WHATSAPP (FASTEST RESPONSE)</span>
                   <div>
                     <a
-                      href="https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+                      href={SITE.whatsappDefaultUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-wa-cta="contact-page-sidebar"
                       style={{ fontWeight: 600, color: 'var(--blue-600)' }}
                     >
-                      +91 97068 17032
+                      {SITE.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -155,8 +128,8 @@ export default function ContactPage() {
                 <div>
                   <span className="ds-spec-caption">EMAIL</span>
                   <div>
-                    <a href="mailto:info@nilakshithenterprise.com" style={{ color: 'var(--ink-950)' }}>
-                      info@nilakshithenterprise.com
+                    <a href={`mailto:${SITE.email}`} style={{ color: 'var(--ink-950)' }}>
+                      {SITE.email}
                     </a>
                   </div>
                 </div>
@@ -165,16 +138,15 @@ export default function ContactPage() {
                   <span className="ds-spec-caption">OFFICE ADDRESS</span>
                   <div style={{ fontSize: '0.9rem', color: 'var(--ink-700)', lineHeight: 1.5 }}>
                     <a
-                      href="https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z"
+                      href={SITE.address.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: 'var(--ink-950)' }}
                     >
-                      {SITE.address.street}, {SITE.address.locality}, {SITE.address.region}{' '}
-                      {SITE.address.postalCode}
+                      {SITE.address.fullAddress}
                     </a>
                   </div>
-                  <CopyAddressButton text="Kathal Road, Near Maharishi Vidyamandir, Rangirkhari, Silchar, Assam 788005" />
+                  <CopyAddressButton text={SITE.address.fullAddress} />
                 </div>
 
                 <div>
@@ -194,7 +166,7 @@ export default function ContactPage() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
                 <a
-                  href="https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+                  href={SITE.whatsappDefaultUrl}
                   className="ds-btn ds-btn--whatsapp"
                   style={{ width: '100%' }}
                   target="_blank"
@@ -205,7 +177,7 @@ export default function ContactPage() {
                   <span>Chat Instantly on WhatsApp</span>
                 </a>
                 <a
-                  href="https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z"
+                  href={SITE.address.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ds-btn ds-btn--secondary"

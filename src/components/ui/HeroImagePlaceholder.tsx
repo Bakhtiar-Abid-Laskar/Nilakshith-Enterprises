@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { HeroIllustrationAnimation } from '@/components/hero/HeroIllustrationAnimation';
 
 /**
  * Hero visual asset configuration.
@@ -31,6 +32,7 @@ export function HeroImagePlaceholder({
         sizes="(max-width: 959px) 100vw, 45vw"
         className="ne-hero-visual__img"
       />
+      <HeroIllustrationAnimation />
     </div>
   );
 }

@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
 import { ServicePageTemplate } from '@/components/ServicePageTemplate';
 import { getServiceBySlug } from '@/content/services';
-import { SITE } from '@/content/site';
+import { buildServiceMetadata } from '@/lib/seo';
 
 const service = getServiceBySlug('cctv-security')!;
 
-export const metadata: Metadata = {
-  title: service.metaTitle,
-  description: service.metaDescription,
-  alternates: { canonical: `${SITE.url}/${service.slug}` },
-  openGraph: {
-    type: 'website',
-    title: service.metaTitle,
-    description: service.metaDescription,
-    url: `${SITE.url}/${service.slug}`,
-    siteName: SITE.name,
-    locale: 'en_IN',
-  },
-};
+export const metadata: Metadata = buildServiceMetadata(service);
 
 export default function CctvSecurityPage() {
   return <ServicePageTemplate service={service} />;

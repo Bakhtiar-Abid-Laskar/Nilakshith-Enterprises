@@ -1,5 +1,6 @@
-export const GOOGLE_MAPS_REVIEWS_URL =
-  'https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025054,92.7821279,17z/data=!3m1!4b1!4m6!3m5!1s0x374e4bf68d1d8b05:0xfc15cedc07960658!8m2!3d24.8025006!4d92.7847028!16s%2Fg%2F11n4vtpqrw';
+import { SITE } from '@/content/site';
+
+export const GOOGLE_MAPS_REVIEWS_URL = SITE.address.mapsUrl;
 
 export interface GoogleReview {
   id: string;

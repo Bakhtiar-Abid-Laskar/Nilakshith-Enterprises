@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { CONTACT_FORM_FIELDS, GOOGLE_FORM_URL } from '@/content/contactFormFields';
+import { SITE } from '@/content/site';
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -34,8 +35,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          'Too many enquiries sent from this connection. Please wait a few minutes or call +91 97068 17032.',
+        error: `Too many enquiries sent from this connection. Please wait a few minutes or call ${SITE.phoneDisplay}.`,
       },
       { status: 429 }
     );
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           ok: false,
-          error: 'Could not reach our form service. Please call or WhatsApp +91 97068 17032.',
+          error: `Could not reach our form service. Please call or WhatsApp ${SITE.phoneDisplay}.`,
         },
         { status: 502 }
       );
@@ -138,7 +138,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: 'Network error submitting enquiry. Please call or WhatsApp +91 97068 17032.',
+        error: `Network error submitting enquiry. Please call or WhatsApp ${SITE.phoneDisplay}.`,
       },
       { status: 502 }
     );

@@ -12,9 +12,13 @@ export const SITE = {
   email: 'info@nilakshithenterprise.com',
   gstin: '18AMXPD3978P1ZV',
   foundingYear: '2022',
+  entitySummary:
+    'Founded in 2022, backed by 10+ years of field engineering experience, Nilakshith Enterprise (Rangirkhari, Silchar, Assam 788005) serves 500+ customers across IT network infrastructure, CCTV security surveillance, website and mobile app development, IT support & AMC, and solar energy solutions.',
   address: {
     street: 'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari',
     shortStreet: 'Kathal Road, Rangirkhari, Silchar, Assam 788005',
+    fullAddress:
+      'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari, Silchar, Assam 788005',
     locality: 'Silchar',
     region: 'Assam',
     postalCode: '788005',
@@ -24,10 +28,12 @@ export const SITE = {
       longitude: 92.7847028,
     },
     mapsUrl:
-      'https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z',
+      'https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025054,92.7821279,17z/data=!3m1!4b1!4m6!3m5!1s0x374e4bf68d1d8b05:0xfc15cedc07960658!8m2!3d24.8025006!4d92.7847028!16s%2Fg%2F11n4vtpqrw',
     mapsShortUrl: 'https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005',
     mapsEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.8414559835714!2d92.78212787482476!3d24.802500577967827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x374e4a357ee63d7f%3A0x604c75bb388c383a!2sNILAKSHITH%20ENTERPRISE!5e0!3m2!1sen!2sin!4v1710778000000!5m2!1sen!2sin',
+    mapsServiceAreaEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350000!2d92.54!3d24.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x374e4bf68d1d8b05%3A0xfc15cedc07960658!2sNILAKSHITH%20ENTERPRISE!5e0!3m2!1sen!2sin!4v1718500000000',
   },
   hours: {
     display: 'Office hours: Mon–Sat 9 AM–7 PM · Sun: Closed',
@@ -37,4 +43,9 @@ export const SITE = {
     closes: '19:00',
   },
   serviceArea: 'Based in Silchar, expanding across Barak Valley',
+  serviceAreas: [
+    'Silchar (Rangirkhari Headquarters)',
+    'Cachar District',
+    'Barak Valley (Expanding — On-site surveys available)',
+  ],
 } as const;

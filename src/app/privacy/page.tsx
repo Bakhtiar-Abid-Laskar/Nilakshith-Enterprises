@@ -3,21 +3,18 @@ import Link from 'next/link';
 import '@/styles/pages.css';
 import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { SITE } from '@/content/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy & Cookies Policy — Nilakshith Enterprise',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy & Cookies Policy | Nilakshith Enterprise',
   description:
-    "Read Nilakshith Enterprise's Privacy & Cookies Policy (DPDP Act draft): data collected, cookie list, consent controls, and your rights in India.",
-  alternates: { canonical: 'https://www.nilakshithenterprise.com/privacy' },
-  openGraph: {
-    type: 'website',
-    title: 'Privacy & Cookies Policy — Nilakshith Enterprise',
-    description: 'Privacy & Cookies Policy (DPDP Act draft) for Nilakshith Enterprise in Silchar, Assam.',
-    url: 'https://www.nilakshithenterprise.com/privacy',
-    siteName: 'Nilakshith Enterprise',
-    locale: 'en_IN',
-  },
-};
+    'Read Nilakshith Enterprise Privacy & Cookies Policy (DPDP Act): data collected, cookie controls, retention practices, and your privacy rights in India.',
+  path: '/privacy',
+  ogTitle: 'Privacy & Cookies Policy — Nilakshith Enterprise',
+  ogDescription:
+    'Privacy & Cookies Policy (DPDP Act draft) for Nilakshith Enterprise in Silchar, Assam.',
+});
 
 export default function PrivacyPage() {
   return (
@@ -84,8 +81,8 @@ export default function PrivacyPage() {
               <section id="sec-1">
                 <h3 className="ds-h3">1. Data Fiduciary &amp; Scope</h3>
                 <p className="ds-body" style={{ marginTop: '8px' }}>
-                  Nilakshith Enterprise (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;, GSTIN:
-                  18AMXPD3978P1ZV) acts as the Data Fiduciary for personal data collected through{' '}
+                  {SITE.name} (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;, GSTIN:{' '}
+                  {SITE.gstin}) acts as the Data Fiduciary for personal data collected through{' '}
                   <Link href="/">nilakshithenterprise.com</Link>. This policy explains what data we
                   actually collect, why we process it, how cookies and storage are used, and how you
                   can exercise your rights under the DPDP Act, 2023.
@@ -228,13 +225,13 @@ export default function PrivacyPage() {
                   To exercise your data rights or raise a privacy grievance, contact:
                 </p>
                 <p className="ds-body" style={{ marginTop: '8px' }}>
-                  <strong>Nilakshith Enterprise</strong>
+                  <strong>{SITE.name}</strong>
                   <br />
-                  Kathal Road, Near Maharishi Vidyamandir, Rangirkhari, Silchar, Assam 788005
+                  {SITE.address.fullAddress}
                   <br />
-                  Email: <a href="mailto:info@nilakshithenterprise.com">info@nilakshithenterprise.com</a>
+                  Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   <br />
-                  Phone / WhatsApp: <a href="tel:+919706817032">+91 97068 17032</a>
+                  Phone / WhatsApp: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
                 </p>
               </section>
             </div>

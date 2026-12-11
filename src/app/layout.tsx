@@ -48,7 +48,24 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'Network infrastructure, CCTV surveillance, website design, IT support & solar energy solutions in Silchar, Assam. 500+ customers. Request a free quote.',
+    'Network infrastructure, CCTV surveillance, website & app development, IT support & solar solutions in Silchar, Assam. 500+ customers. Request a free quote.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Nilakshith Enterprise',
+    locale: 'en_IN',
+    images: [
+      {
+        url: '/images/og-nilakshith.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Nilakshith Enterprise — Network Infrastructure, CCTV, Web, App & Solar Solutions in Silchar, Assam',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/images/og-nilakshith.webp'],
+  },
   icons: {
     icon: [
       { url: '/assets/img/favicon.svg', type: 'image/svg+xml' },

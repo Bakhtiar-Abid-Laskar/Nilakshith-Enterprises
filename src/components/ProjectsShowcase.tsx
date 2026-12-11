@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import {
   PROJECT_CATEGORY_LABELS,
   type ProjectCategory,
   type ProjectItem,
 } from '@/content/projects';
 import { Button } from '@/components/ui/Button';
-import { ProjectCard } from '@/components/ui/ProjectCard';
 import { DashedFrame } from '@/components/ui/DashedFrame';
+import { LightboxModal, type LightboxSlide } from '@/components/ui/LightboxModal';
+import { ProjectCard } from '@/components/ui/ProjectCard';
 import { SITE } from '@/content/site';
 
 const FILTER_OPTIONS: ReadonlyArray<{ id: ProjectCategory | 'all'; label: string }> = [
@@ -21,12 +22,101 @@ const FILTER_OPTIONS: ReadonlyArray<{ id: ProjectCategory | 'all'; label: string
   { id: 'solar-energy', label: PROJECT_CATEGORY_LABELS['solar-energy'] },
 ];
 
-interface ProjectsShowcaseProps {
-  projects: readonly ProjectItem[];
+const PAGE_SIZE = 6;
+const CATEGORY_EVENT = 'ne:projects-category-change';
+
+function isValidCategory(val: string | null): val is ProjectCategory {
+  return Boolean(val && val in PROJECT_CATEGORY_LABELS);
 }
 
-export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | 'all'>('all');
+function subscribeUrlCategory(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('popstate', callback);
+  window.addEventListener(CATEGORY_EVENT, callback);
+  return () => {
+    window.removeEventListener('popstate', callback);
+    window.removeEventListener(CATEGORY_EVENT, callback);
+  };
+}
+
+function getUrlCategorySnapshot(): string {
+  if (typeof window === 'undefined') return '';
+  return new URLSearchParams(window.location.search).get('category') || '';
+}
+
+function getServerCategorySnapshot(): string {
+  return '';
+}
+
+interface ProjectsShowcaseProps {
+  projects: readonly ProjectItem[];
+  syncWithUrl?: boolean;
+}
+
+export function ProjectsShowcase({
+  projects,
+  syncWithUrl = false,
+}: ProjectsShowcaseProps) {
+  const [localCategory, setLocalCategory] = useState<ProjectCategory | 'all'>('all');
+  const [visiblePage, setVisiblePage] = useState(1);
+  const [lightboxSlides, setLightboxSlides] = useState<readonly LightboxSlide[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const urlParam = useSyncExternalStore(
+    subscribeUrlCategory,
+    getUrlCategorySnapshot,
+    getServerCategorySnapshot
+  );
+
+  const selectedCategory: ProjectCategory | 'all' =
+    syncWithUrl && isValidCategory(urlParam) ? urlParam : syncWithUrl ? 'all' : localCategory;
+
+  const handleSelectCategory = useCallback(
+    (category: ProjectCategory | 'all') => {
+      setVisiblePage(1);
+      if (syncWithUrl && typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        if (category === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', category);
+        }
+        window.history.replaceState({}, '', url.toString());
+        window.dispatchEvent(new Event(CATEGORY_EVENT));
+      } else {
+        setLocalCategory(category);
+      }
+    },
+    [syncWithUrl]
+  );
+
+  const openProjectLightbox = useCallback((project: ProjectItem) => {
+    const slides: LightboxSlide[] = project.photos.map((photo) => ({
+      src: photo.src,
+      alt: photo.alt,
+      width: photo.width,
+      height: photo.height,
+      blurDataURL: photo.blurDataURL,
+      title: project.name,
+      subtitle: PROJECT_CATEGORY_LABELS[project.category],
+      caption: photo.caption || photo.alt,
+    }));
+    setLightboxSlides(slides);
+    setLightboxIndex(0);
+  }, []);
+
+  const filtered = useMemo(
+    () =>
+      selectedCategory === 'all'
+        ? projects
+        : projects.filter((project) => project.category === selectedCategory),
+    [projects, selectedCategory]
+  );
+
+  const availableCategories = useMemo(
+    () => new Set(projects.map((p) => p.category)),
+    [projects]
+  );
 
   if (projects.length === 0) {
     return (
@@ -44,11 +134,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
           <Button href="/contact" variant="primary">
             Contact Us for References →
           </Button>
-          <Button
-            href={SITE.whatsappDefaultUrl}
-            variant="secondary"
-            external
-          >
+          <Button href={SITE.whatsappDefaultUrl} variant="secondary" external>
             WhatsApp Our Team
           </Button>
         </div>
@@ -56,11 +142,9 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
     );
   }
 
-  const filtered =
-    selectedCategory === 'all'
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
-  const availableCategories = new Set(projects.map((p) => p.category));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(visiblePage, totalPages);
+  const paginated = filtered.slice(0, safePage * PAGE_SIZE);
 
   return (
     <div>
@@ -78,7 +162,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                 type="button"
                 className={`ne-projects-filter-btn${active ? ' is-active' : ''}`}
                 aria-pressed={active}
-                onClick={() => setSelectedCategory(opt.id)}
+                onClick={() => handleSelectCategory(opt.id)}
               >
                 {opt.label}
               </button>
@@ -88,16 +172,66 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
       </div>
 
       <p className="ne-projects-count" aria-live="polite">
-        Showing {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
+        Showing {paginated.length} of {filtered.length}{' '}
+        {filtered.length === 1 ? 'project' : 'projects'}
       </p>
 
-      <div className="ne-projects-grid">
-        {filtered.map((project) => (
-          <div key={project.slug} className="ne-projects-grid__item">
-            <ProjectCard project={project} />
+      {filtered.length === 0 ? (
+        <DashedFrame className="ne-projects-empty" style={{ marginTop: '20px' }}>
+          <h2 className="ds-h3">No matching projects in this category yet</h2>
+          <p className="ds-body" style={{ marginTop: '8px' }}>
+            Try viewing all installations or contact our Silchar team for specific local project
+            references.
+          </p>
+          <div className="ne-projects-empty__actions">
+            <Button
+              type="button"
+              variant="primary"
+              onClick={() => handleSelectCategory('all')}
+            >
+              Show All Projects
+            </Button>
+            <Button href="/contact" variant="secondary">
+              Contact Us
+            </Button>
           </div>
-        ))}
-      </div>
+        </DashedFrame>
+      ) : (
+        <>
+          <div className="ne-projects-grid">
+            {paginated.map((project, idx) => (
+              <div key={project.slug} className="ne-projects-grid__item">
+                <ProjectCard
+                  project={project}
+                  priority={idx === 0}
+                  onInspectPhoto={openProjectLightbox}
+                />
+              </div>
+            ))}
+          </div>
+
+          {paginated.length < filtered.length && (
+            <div className="ne-section-cta">
+              <Button
+                type="button"
+                variant="secondary"
+                className="ds-btn--pill"
+                onClick={() => setVisiblePage((p) => p + 1)}
+              >
+                Load More Projects ({filtered.length - paginated.length} remaining)
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+
+      <LightboxModal
+        slides={lightboxSlides}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+        ariaLabel="Project installation photos"
+      />
     </div>
   );
 }

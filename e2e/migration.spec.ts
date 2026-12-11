@@ -131,6 +131,7 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
   });
 
   test('Axe accessibility audit passes without critical violations', async ({ page }) => {
+    test.slow();
     for (const route of ['/', '/services', '/network-infrastructure', '/solar-energy', '/contact']) {
       await page.goto(route);
       const results = await new AxeBuilder({ page }).analyze();

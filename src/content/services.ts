@@ -1,3 +1,9 @@
+import { GENERATED_PROJECT_PHOTOS } from '@/data/projects';
+
+function getGeneratedPhoto(id: string) {
+  return GENERATED_PROJECT_PHOTOS.find((p) => p.id === id);
+}
+
 export interface ServiceOfferItem {
   title: string;
   description: string;
@@ -17,6 +23,7 @@ export interface ServiceDefinition {
   metaTitle: string;
   metaDescription: string;
   heroIntro: string;
+  answerSummary: string;
   overviewText: string;
   imageSrc: string;
   imageAlt: string;
@@ -26,6 +33,8 @@ export interface ServiceDefinition {
    * and set `photoSrc: '/assets/img/services/photo-cctv.webp'` when available.
    */
   photoSrc?: string;
+  photoAlt?: string;
+  photoBlurDataUrl?: string;
   offers: readonly ServiceOfferItem[];
   faqs: readonly ServiceFaqItem[];
   hasAmcAnchor?: boolean;
@@ -40,14 +49,19 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     cardSummary: 'LAN/WAN design, Cat6 cabling, fiber splicing, firewall routing, and business Wi-Fi.',
     metaTitle: 'Network Infrastructure & IT Solutions in Silchar',
     metaDescription:
-      'LAN/WAN design, structured cabling, fiber optic splicing, router & firewall setup, and wireless networking in Silchar and Barak Valley.',
+      'Enterprise LAN/WAN design, structured Cat6 cabling, fiber optic splicing, firewall setup, and business Wi-Fi networking in Silchar & Barak Valley.',
     heroIntro:
       'End-to-end LAN/WAN networking, structured cabling, fiber splicing, and enterprise Wi-Fi built for offices, schools, and campuses across Silchar.',
+    answerSummary:
+      'Nilakshith Enterprise designs and installs commercial LAN/WAN cabling, Cat6/Cat6A drops, optical fiber uplinks, VLAN switches, firewall routing, and managed Wi-Fi for offices, schools, clinics, and shops in Silchar and expanding across Barak Valley. Every project follows a three-step local process — on-site rack and floor-plan survey, neat documented installation, and ongoing support from our Rangirkhari engineering team.',
     overviewText:
       'Complete local and wide-area network design, cabling, switching, and preventive maintenance.',
     imageSrc: '/assets/img/services/network-infrastructure.webp',
     imageAlt:
       'Enterprise network rack, structured cabling, fiber optic splicing, and wireless access point illustration',
+    photoSrc: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.src,
+    photoAlt: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.altText,
+    photoBlurDataUrl: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.blurDataURL,
     offers: [
       {
         title: 'LAN/WAN Network Design & Implementation',
@@ -116,6 +130,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         answer:
           'We offer same-day local response during business hours (Mon–Sat, 9 AM – 7 PM IST) for site surveys and network troubleshooting in Silchar, plus a 24/7 emergency support line.',
       },
+      {
+        question: 'What determines the cost of an office network setup?',
+        answer:
+          'Pricing depends on total Cat6/Cat6A cable run length, rack and patch-panel size, managed L2/L3 switch port count, optical fiber links, and wireless access point coverage. We inspect your premises first and share an itemized estimate before work starts.',
+      },
+      {
+        question: 'What partner or engineering credentials back your networking work?',
+        answer:
+          'Nilakshith Enterprise holds Authorised Channel Partner recognition from Bharti Airtel alongside completed engineering credentials from Cisco Networking Academy (CCNA) and Palo Alto Networks Academy.',
+      },
     ],
   },
   {
@@ -126,14 +150,19 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     cardSummary: 'IP & HD cameras, NVR/DVR recording, mobile viewing, access control, and AMC.',
     metaTitle: 'CCTV & Security Surveillance in Silchar | Nilakshith',
     metaDescription:
-      'IP and HD CCTV camera installation, NVR/DVR setup, remote mobile viewing, access control, and CCTV AMC in Silchar and Barak Valley.',
+      'IP and HD CCTV camera installation, NVR/DVR recording, smartphone live view, access control, and annual CCTV AMC in Silchar & Barak Valley.',
     heroIntro:
       'Indoor and perimeter IP/HD surveillance with NVR recording, smartphone live view, access control, and Annual Maintenance Contracts across Barak Valley.',
+    answerSummary:
+      'Nilakshith Enterprise supplies, installs, and maintains IP PoE and HD CCTV surveillance systems, NVR/DVR storage, smartphone viewing, and door access control for homes, retail stores, warehouses, and institutions in Silchar and Barak Valley. Our Rangirkhari team begins with blind-spot mapping, installs concealed conduit wiring, configures remote playback, and offers scheduled AMC servicing.',
     overviewText:
       'End-to-end camera installation, storage configuration, remote monitoring, and preventive AMC servicing.',
     imageSrc: '/assets/img/services/cctv-security.webp',
     imageAlt:
       'IP and HD CCTV security cameras, NVR recording unit, and access control shield illustration',
+    photoSrc: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.src,
+    photoAlt: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.altText,
+    photoBlurDataUrl: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.blurDataURL,
     hasAmcAnchor: true,
     offers: [
       {
@@ -198,6 +227,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         answer:
           'Yes. Contact our Silchar team to schedule a site assessment so we can recommend camera angles, recorder capacity, and cabling routes.',
       },
+      {
+        question: 'How is CCTV installation priced and how long does a setup take?',
+        answer:
+          'Cost depends on camera count, IP vs HD resolution, recording days (hard-drive TB size), conduit run length, and UPS backup. Standard 4-to-8 camera home and shop setups are typically installed in one to two working days after survey.',
+      },
+      {
+        question: 'What warranty and post-installation support apply to CCTV systems?',
+        answer:
+          'All genuine cameras, NVR/DVR units, and surveillance drives carry their original manufacturer warranty, backed by direct service during office hours (Mon–Sat, 9 AM – 7 PM IST), optional AMC visits, and our 24/7 emergency support line.',
+      },
     ],
   },
   {
@@ -211,6 +250,8 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
       'Business, corporate, e-commerce, and WordPress website design, domain & hosting assistance, redesign, and speed optimization in Silchar.',
     heroIntro:
       'Responsive, fast-loading business websites, corporate portals, e-commerce stores, and WordPress builds tailored for Silchar organizations.',
+    answerSummary:
+      'Nilakshith Enterprise builds responsive business websites, institutional portals, WordPress sites, and e-commerce storefronts for companies, schools, clinics, and local brands in Silchar and across Assam. We handle mobile-first layout design, domain and hosting DNS setup, speed tuning, search-ready structure, and ongoing technical maintenance.',
     overviewText:
       'Modern mobile-friendly websites with domain and hosting setup, speed tuning, and ongoing care.',
     imageSrc: '/assets/img/services/website-design.webp',
@@ -279,6 +320,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         answer:
           'Yes. We develop business websites, corporate sites, WordPress websites, and e-commerce storefronts tailored to your requirements.',
       },
+      {
+        question: 'What factors determine website cost and launch timeline?',
+        answer:
+          'Cost and delivery schedule depend on total page count, custom UI vs CMS setup, e-commerce or booking flows, and readiness of your text and photos. We confirm clear milestones and transparent scope during your initial consultation.',
+      },
+      {
+        question: 'Do you provide local website maintenance and SEO readiness in Silchar?',
+        answer:
+          'Yes. Every website is built with clean headings, mobile responsiveness, fast asset loading, and structured metadata, plus optional ongoing support for content edits, SSL checks, and performance updates.',
+      },
     ],
   },
   {
@@ -289,9 +340,11 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     cardSummary: 'Android, iOS, and cross-platform business apps with clean UI/UX and APIs.',
     metaTitle: 'Mobile App Development in Silchar | Nilakshith',
     metaDescription:
-      'Android, iOS, and cross-platform mobile app development, UI/UX design, API integration, and maintenance in Silchar and Barak Valley.',
+      'Custom Android, iOS, and cross-platform mobile app development, clean UI/UX design, backend API integration, and maintenance in Silchar & Barak Valley.',
     heroIntro:
       'Custom Android, iOS, and cross-platform apps with intuitive UI/UX, backend API integration, and post-launch support in Silchar.',
+    answerSummary:
+      'Nilakshith Enterprise designs and develops custom Android, iOS, and cross-platform mobile applications for service bookings, retail workflows, e-commerce, and enterprise operations. Serving clients in Silchar and expanding across Barak Valley, we cover screen prototyping, backend API integration, deployment preparation, and post-launch maintenance.',
     overviewText:
       'Reliable mobile applications built for bookings, e-commerce, workflows, and customer engagement.',
     imageSrc: '/assets/img/services/mobile-app-development.webp',
@@ -360,6 +413,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         answer:
           'Yes. We offer app maintenance and performance optimization to keep your application reliable as mobile OS versions update.',
       },
+      {
+        question: 'What factors affect mobile app development cost and timeline?',
+        answer:
+          'Budget and delivery time depend on target platforms (Android, iOS, or cross-platform), user roles, booking or payment workflows, and backend API complexity. We break projects into clear build milestones before engineering begins.',
+      },
+      {
+        question: 'Can we collaborate with your team in person in Silchar?',
+        answer:
+          'Yes. Our local Rangirkhari team meets business owners and institutions in Silchar in person for discovery, design reviews, and handover, alongside remote video/WhatsApp updates.',
+      },
     ],
   },
   {
@@ -373,6 +436,8 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
       'Office IT setup, computer hardware installation, network monitoring, IT AMC contracts, and institutional IT support in Silchar and Barak Valley.',
     heroIntro:
       'On-site computer setup, hardware repair, office IT maintenance, and institutional AMC coverage across Silchar and Barak Valley.',
+    answerSummary:
+      'Nilakshith Enterprise provides practical IT support, desktop and workstation commissioning, hardware repair, network diagnostics, and Annual Maintenance Contracts (AMC) for offices, clinics, shops, and institutions in Silchar and expanding across Barak Valley. Regular visits are handled Mon–Sat (9 AM – 7 PM IST) with a 24/7 emergency line for critical faults.',
     overviewText:
       'Responsive local engineering support keeping workstations, peripherals, and office networks running.',
     imageSrc: '/assets/img/services/it-support.webp',
@@ -436,6 +501,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         answer:
           'Our technicians serve Silchar and surrounding areas across Cachar and Barak Valley.',
       },
+      {
+        question: 'What are your response hours and emergency support options?',
+        answer:
+          'Regular office and support hours run Mon–Sat, 9:00 AM to 7:00 PM IST (Sunday closed) with same-day local dispatch in Silchar. A genuine 24/7 emergency support line is available at +91 97068 17032 for urgent downtime.',
+      },
+      {
+        question: 'How are hardware warranties and spare parts handled during IT support?',
+        answer:
+          'Replacement drives, RAM, PSUs, and peripherals carry standard manufacturer warranty, and any billable spare swap is discussed and approved with you before fitting.',
+      },
     ],
   },
   {
@@ -449,11 +524,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
       'On-grid, off-grid, and hybrid solar power systems, residential & commercial solar installation, solar water pumps, and street lighting in Silchar.',
     heroIntro:
       'On-grid, off-grid, and hybrid solar systems, water pumps, and street lighting sized and installed cleanly across Silchar and Barak Valley.',
+    answerSummary:
+      'Nilakshith Enterprise plans and installs rooftop on-grid, off-grid, and hybrid solar PV systems, ACDB/DCDB protection switchgear, solar water pumps, and street lighting for homes and commercial properties in Silchar and expanding across Barak Valley. Backed by an official APN Solar partner appointment, we handle load evaluation, clean installation, and commissioning.',
     overviewText:
       'Site shadow analysis, load sizing, and dependable rooftop or ground-mount solar installations.',
     imageSrc: '/assets/img/services/solar-energy.webp',
     imageAlt:
       'Rooftop solar panels, inverter system, and clean solar energy illustration',
+    photoSrc: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.src,
+    photoAlt: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.altText,
+    photoBlurDataUrl: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.blurDataURL,
     offers: [
       {
         title: 'On-grid Solar Power Systems',
@@ -511,6 +591,16 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
         question: 'How do I get started with a solar site survey?',
         answer:
           'Submit an enquiry with your property type and optional monthly electricity bill, or call +91 97068 17032 to schedule a consultation.',
+      },
+      {
+        question: 'What determines the cost and timeline of a rooftop solar installation?',
+        answer:
+          'System cost depends on required kW capacity, on-grid vs battery-backed hybrid topology, mounting structure height, and AC/DC cable runs. Most residential and small commercial installations complete mounting and electrical commissioning smoothly following roof survey.',
+      },
+      {
+        question: 'What manufacturer partner credentials back your solar installations?',
+        answer:
+          'Nilakshith Enterprise holds an official APN Solar Partner Appointment Certificate for solar energy solutions, using matched solar inverters, ACDB/DCDB protection boxes, and proper earthing.',
       },
     ],
   },

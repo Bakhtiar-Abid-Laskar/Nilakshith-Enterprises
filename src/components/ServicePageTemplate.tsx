@@ -23,16 +23,25 @@ import { IndexLabel } from '@/components/ui/IndexLabel';
 import { ProjectCard } from '@/components/ui/ProjectCard';
 import { ServiceCard } from '@/components/ui/ServiceCard';
 import { StripeBand } from '@/components/ui/StripeBand';
-import { getProjectsByCategory, type ProjectCategory } from '@/content/projects';
+import { PROJECTS, getProjectsByCategory, type ProjectCategory } from '@/content/projects';
+import { CERTIFICATES } from '@/content/certificates';
 import { SERVICES_LIST, type ServiceDefinition } from '@/content/services';
 import { SITE } from '@/content/site';
-import { JsonLd, buildBreadcrumbNode, buildFaqNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  SITE_AREA_SERVED,
+  buildBreadcrumbNode,
+  buildFaqNode,
+  buildLocalBusinessNode,
+} from '@/lib/jsonld';
 
 export function ServicePageTemplate({ service }: { service: ServiceDefinition }) {
   const relatedServices = SERVICES_LIST.filter((s) => s.slug !== service.slug);
   const topOffers = service.offers.slice(0, 4);
   const remainingOffers = service.offers.slice(4);
   const relatedProjects = getProjectsByCategory(service.slug as ProjectCategory).slice(0, 3);
+  const serviceCerts = CERTIFICATES.filter((c) => c.tags.some((t) => service.slug.includes(t) || (service.slug === 'network-infrastructure' && (t === 'cisco' || t === 'ccna' || t === 'palo-alto' || t === 'airtel')) || (service.slug === 'solar-energy' && t === 'solar-energy'))).slice(0, 3);
+  const hasAnyProjects = PROJECTS.some((p) => p.category === service.slug);
   const canonicalUrl = `${SITE.url}/${service.slug}`;
 
   const specAccordionItems: FaqItemData[] = [
@@ -63,10 +72,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         description: service.metaDescription,
         url: canonicalUrl,
         provider: { '@id': `${SITE.url}/#business` },
-        areaServed: [
-          { '@type': 'City', name: 'Silchar' },
-          { '@type': 'AdministrativeArea', name: 'Barak Valley' },
-        ],
+        areaServed: SITE_AREA_SERVED,
       },
       buildFaqNode(service.faqs),
     ],
@@ -115,9 +121,11 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             <div className="ne-svc-hero__photo-wrap">
               <Image
                 src={service.photoSrc}
-                alt={service.imageAlt}
+                alt={service.photoAlt ?? service.imageAlt}
                 fill
                 priority
+                placeholder={service.photoBlurDataUrl ? 'blur' : 'empty'}
+                blurDataURL={service.photoBlurDataUrl}
                 sizes="(max-width: 899px) 100vw, 42vw"
                 className="ne-svc-hero__img"
               />
@@ -151,6 +159,17 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 {service.overviewText}
               </p>
             </Reveal>
+          </div>
+
+          <div
+            className="ds-card-spec"
+            style={{ marginTop: '20px', maxWidth: '880px' }}
+            aria-label={`${service.shortName} quick summary`}
+          >
+            <span className="ds-spec-caption">QUICK ANSWER · {service.shortName.toUpperCase()} IN SILCHAR</span>
+            <p className="ds-body" style={{ marginTop: '8px' }}>
+              {service.answerSummary}
+            </p>
           </div>
 
           <Stagger alternating className="ne-offers-grid">
@@ -278,28 +297,55 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       </section>
 
       {/* 5a. Related Projects (hidden cleanly when none exist in src/content/projects.ts) */}
-      {relatedProjects.length > 0 && (
+      {(relatedProjects.length > 0 || serviceCerts.length > 0) && (
         <section
           className="ds-section ds-surface-white"
           data-strip-accent="2"
           aria-labelledby="service-projects-heading"
         >
           <div className="ds-container">
-            <Reveal variant="up" delay={0}>
-              <Eyebrow align="left">PORTFOLIO</Eyebrow>
-            </Reveal>
-            <HeadingReveal align="left">
-              <h2 id="service-projects-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                Related {service.shortName} Projects
-              </h2>
-            </HeadingReveal>
-            <Stagger alternating className="ne-projects-grid">
-              {relatedProjects.map((project) => (
-                <div key={project.slug} data-stagger-item="" className="ne-projects-grid__item">
-                  <ProjectCard project={project} />
+            {relatedProjects.length > 0 && (
+              <>
+                <div className="ne-projects-head">
+                  <div>
+                    <Reveal variant="up" delay={0}>
+                      <Eyebrow align="left">PORTFOLIO</Eyebrow>
+                    </Reveal>
+                    <HeadingReveal align="left">
+                      <h2 id="service-projects-heading" className="ds-h2" style={{ marginTop: '10px' }}>
+                        Related {service.shortName} Projects
+                      </h2>
+                    </HeadingReveal>
+                  </div>
+                  {hasAnyProjects && (
+                    <Button href={`/projects?category=${service.slug}`} variant="secondary" compact>
+                      View All {service.shortName} Work →
+                    </Button>
+                  )}
                 </div>
-              ))}
-            </Stagger>
+                <Stagger alternating className="ne-projects-grid">
+                  {relatedProjects.map((project) => (
+                    <div key={project.slug} data-stagger-item="" className="ne-projects-grid__item">
+                      <ProjectCard project={project} />
+                    </div>
+                  ))}
+                </Stagger>
+              </>
+            )}
+
+            {serviceCerts.length > 0 && (
+              <div className="ne-svc-certs-bar">
+                <div>
+                  <span className="ds-spec-caption">APPLICABLE CREDENTIALS</span>
+                  <p className="ds-body" style={{ marginTop: '4px', fontSize: '0.9375rem' }}>
+                    {serviceCerts.map((c) => c.title).join(' · ')}
+                  </p>
+                </div>
+                <Button href="/certifications" variant="text" compact>
+                  View Certifications →
+                </Button>
+              </div>
+            )}
           </div>
         </section>
       )}

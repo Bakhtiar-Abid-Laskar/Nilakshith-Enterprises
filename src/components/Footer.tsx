@@ -40,17 +40,17 @@ export function Footer() {
             {/* Brand + Frozen Refrens Badge */}
             <div>
               <Parallax speed={10}>
-                <div className="ne-footer__brand-title">Nilakshith Enterprise</div>
+                <div className="ne-footer__brand-title">{SITE.name}</div>
               </Parallax>
-              <div className="ne-footer__brand-sub">IT | Security | Web | Solar</div>
+              <div className="ne-footer__brand-sub">{SITE.tagline}</div>
               <p className="ne-footer__tagline">
                 Providing network infrastructure, CCTV surveillance, website &amp; mobile app
                 development, IT support, and solar energy solutions in Silchar and Barak Valley.
               </p>
-              <p className="ne-footer__gst">GSTIN: 18AMXPD3978P1ZV</p>
+              <p className="ne-footer__gst">GSTIN: {SITE.gstin}</p>
               <div className="ne-footer__social">
                 <a
-                  href="https://wa.me/919706817032"
+                  href={SITE.whatsappBaseUrl}
                   className="ne-footer__social-link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -60,7 +60,7 @@ export function Footer() {
                   <WhatsAppIcon size={16} />
                 </a>
                 <a
-                  href="https://www.google.com/maps/place/NILAKSHITH+ENTERPRISE/@24.8025006,92.7847028,17z"
+                  href={SITE.address.mapsUrl}
                   className="ne-footer__social-link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -114,6 +114,11 @@ export function Footer() {
                       </Link>
                     </li>
                   )}
+                  <li data-stagger-item="">
+                    <Link href="/certifications" className="ne-footer__link">
+                      Certifications
+                    </Link>
+                  </li>
                   <li data-stagger-item="">
                     <Link href="/blog" className="ne-footer__link">
                       Blog
@@ -196,14 +201,14 @@ export function Footer() {
                   >
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
-                  <a href="tel:+919706817032" className="ne-footer__link">
-                    +91 97068 17032
+                  <a href={`tel:${SITE.phone}`} className="ne-footer__link">
+                    {SITE.phoneDisplay}
                   </a>
                 </li>
                 <li className="ne-footer__contact-item">
                   <WhatsAppIcon size={16} />
                   <a
-                    href="https://wa.me/919706817032"
+                    href={SITE.whatsappBaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-wa-cta="footer-contact"
@@ -228,8 +233,8 @@ export function Footer() {
                     <path d="m22 2-7 20-4-9-9-4Z" />
                     <path d="M22 2 11 13" />
                   </svg>
-                  <a href="mailto:info@nilakshithenterprise.com" className="ne-footer__link">
-                    info@nilakshithenterprise.com
+                  <a href={`mailto:${SITE.email}`} className="ne-footer__link">
+                    {SITE.email}
                   </a>
                 </li>
                 <li className="ne-footer__contact-item">
@@ -249,12 +254,12 @@ export function Footer() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   <a
-                    href="https://maps.google.com/?q=Kathal+Road,+Rangirkhari,+Silchar,+Assam+788005"
+                    href={SITE.address.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ne-footer__link"
                   >
-                    Kathal Road, Rangirkhari, Silchar, Assam 788005
+                    {SITE.address.fullAddress}
                   </a>
                 </li>
               </ul>
@@ -279,7 +284,7 @@ export function Footer() {
 
           <div className="ne-footer__bottom">
             <p className="ne-footer__copyright">
-              © 2026 Nilakshith Enterprise. All rights reserved. | Website Developed by{' '}
+              © 2026 {SITE.name}. All rights reserved. | Website Developed by{' '}
               <a
                 href="https://bakhtiar-abid-laskar.github.io/bakhtiarabidlaskar.github.io/"
                 target="_blank"

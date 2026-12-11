@@ -6,12 +6,14 @@ import {
   JsonLd,
   buildFaqNode,
   buildLocalBusinessNode,
+  buildProjectImageObjects,
   buildWebsiteNode,
 } from '@/lib/jsonld';
 import { ConsentIframe } from '@/components/ConsentIframe';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ProofSection } from '@/components/ProofSection';
+import { CertifiedTrustStrip } from '@/components/sections/CertifiedTrustStrip';
 import { SelectedProjectsSection } from '@/components/sections/SelectedProjectsSection';
 import {
   ItSupportIllustration,
@@ -34,31 +36,33 @@ import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'IT, CCTV, Website & Solar Solutions in Silchar | Nilakshith',
+  title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith',
   description:
-    'Network infrastructure, CCTV surveillance, website design, IT support & solar energy solutions in Silchar, Assam. 500+ customers. Request a free quote.',
+    'Network infrastructure, CCTV, website & app development, IT support & solar solutions in Silchar, Assam. 500+ customers. Request a free quote.',
   alternates: { canonical: `${SITE.url}/` },
   openGraph: {
     type: 'website',
-    title: 'Network, CCTV, Website, IT & Solar Solutions in Silchar — Nilakshith Enterprise',
+    title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith Enterprise',
     description:
-      'Enterprise network infrastructure, CCTV installation, website design, IT support & solar energy solutions in Silchar & Barak Valley. 500+ customers.',
+      'Enterprise network infrastructure, CCTV installation, website & mobile app design, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
     url: `${SITE.url}/`,
     siteName: SITE.name,
     locale: 'en_IN',
     images: [
       {
-        url: `${SITE.url}/assets/img/hero-solutions.webp`,
+        url: `${SITE.url}/images/og-nilakshith.webp`,
+        width: 1200,
+        height: 630,
         alt: 'Nilakshith Enterprise — Network Infrastructure, CCTV, Website Design, IT Support and Solar Energy in Silchar, Assam',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Network, CCTV, Website, IT & Solar Solutions in Silchar — Nilakshith Enterprise',
+    title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith Enterprise',
     description:
-      'Network infrastructure, CCTV surveillance, website design, IT support & solar energy in Silchar & Barak Valley. 500+ customers.',
-    images: [`${SITE.url}/assets/img/hero-solutions.webp`],
+      'Network infrastructure, CCTV surveillance, website & app development, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
+    images: [`${SITE.url}/images/og-nilakshith.webp`],
   },
 };
 
@@ -196,6 +200,12 @@ export default function HomePage() {
           cssSelector: ['h1', '.ne-hero-light__sub', '.ne-service-card__title'],
         },
       },
+      {
+        '@type': 'ImageGallery',
+        '@id': `${SITE.url}/#work-gallery`,
+        name: 'Nilakshith Enterprise Field Installations',
+        image: buildProjectImageObjects(6),
+      },
       buildFaqNode(HOME_FAQS),
     ],
   };
@@ -327,8 +337,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured Projects (renders only when real projects exist in src/content/projects.ts) */}
+      {/* 4. Featured Projects (renders real verified installation photography & detail links) */}
       <SelectedProjectsSection />
+
+      {/* 4b. Compact Certified & Trusted Credentials Row */}
+      <CertifiedTrustStrip compact />
 
       {/* 5. Why Choose Us: Reference B Centered Heading + 3 Equal Image-Led Cards */}
       <section

@@ -8,23 +8,23 @@ import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { PROJECTS } from '@/content/projects';
 import { SITE } from '@/content/site';
-import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  buildBreadcrumbNode,
+  buildLocalBusinessNode,
+  buildProjectImageObjects,
+} from '@/lib/jsonld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Projects & Installations in Silchar | Nilakshith Enterprise',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Projects & Field Installations in Silchar | Nilakshith',
   description:
-    'Selected IT network, CCTV surveillance, web development, mobile app, IT support, and solar installations across Silchar and Barak Valley.',
-  alternates: { canonical: `${SITE.url}/projects` },
-  openGraph: {
-    type: 'website',
-    title: 'Projects & Installations | Nilakshith Enterprise Silchar',
-    description:
-      'Verified IT infrastructure, CCTV security, digital development, and solar installations delivered across Silchar and Barak Valley.',
-    url: `${SITE.url}/projects`,
-    siteName: SITE.name,
-    locale: 'en_IN',
-  },
-};
+    'Verified field deployments by Nilakshith Enterprise across Silchar & Barak Valley: 42U server racks, Wi-Fi cabling, CCTV monitoring, and rooftop solar.',
+  path: '/projects',
+  ogTitle: 'Projects & Installations | Nilakshith Enterprise Silchar',
+  ogDescription:
+    'Verified IT infrastructure, CCTV security, structured networking racks, and solar installations delivered by our engineering team.',
+});
 
 export default function ProjectsPage() {
   const schemaGraph = {
@@ -39,9 +39,14 @@ export default function ProjectsPage() {
         '@type': 'CollectionPage',
         '@id': `${SITE.url}/projects#webpage`,
         url: `${SITE.url}/projects`,
-        name: 'Projects & Installations in Silchar — Nilakshith Enterprise',
+        name: 'Projects & Field Installations — Nilakshith Enterprise',
         isPartOf: { '@id': `${SITE.url}/#website` },
         about: { '@id': `${SITE.url}/#business` },
+        mainEntity: {
+          '@type': 'ImageGallery',
+          name: 'Nilakshith Enterprise Installation Portfolio',
+          image: buildProjectImageObjects(),
+        },
       },
     ],
   };
@@ -59,9 +64,9 @@ export default function ProjectsPage() {
             ]}
           />
         }
-        eyebrow="PORTFOLIO · SILCHAR & BARAK VALLEY"
+        eyebrow="PORTFOLIO · VERIFIED INSTALLATIONS"
         title="Projects & Installations"
-        description="Real client deployments across structured networking, CCTV security, web systems, and solar power."
+        description="Real client deployments across enterprise structured networking racks, commercial Wi-Fi, CCTV monitoring, and rooftop solar energy."
       />
 
       <StripeBand variant="hero-base" />
@@ -69,10 +74,13 @@ export default function ProjectsPage() {
       <section
         className="ds-section ds-surface-white"
         data-strip-accent="2"
-        aria-label="Project showcase"
+        aria-labelledby="projects-gallery-heading"
       >
         <div className="ds-container">
-          <ProjectsShowcase projects={PROJECTS} />
+          <h2 id="projects-gallery-heading" className="ds-h2" style={{ marginBottom: '20px' }}>
+            Completed Engineering Installations
+          </h2>
+          <ProjectsShowcase projects={PROJECTS} syncWithUrl />
         </div>
       </section>
 

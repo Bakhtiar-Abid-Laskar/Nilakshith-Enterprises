@@ -11,23 +11,24 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Stagger } from '@/components/motion/Stagger';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
-import { JsonLd } from '@/lib/jsonld';
+import { ProjectCard } from '@/components/ui/ProjectCard';
+import { CertificatesShowcase } from '@/components/CertificatesShowcase';
+import { Button } from '@/components/ui/Button';
+import { CERTIFICATES } from '@/content/certificates';
+import { getFeaturedProjects } from '@/content/projects';
+import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import { buildPageMetadata } from '@/lib/seo';
+import { SITE } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: 'About Nilakshith Enterprise — IT, CCTV, Web & Solar Silchar',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About Nilakshith Enterprise | IT, CCTV & Solar Silchar',
   description:
-    'Learn about Nilakshith Enterprise in Silchar, Assam — delivering network infrastructure, CCTV surveillance, website design, IT support, and solar energy solutions.',
-  alternates: { canonical: 'https://www.nilakshithenterprise.com/about' },
-  openGraph: {
-    type: 'website',
-    title: "About Nilakshith Enterprise — Barak Valley's Tech & Solar Team",
-    description:
-      'Barak Valley’s trusted IT, CCTV, website design, and solar energy partner. Serving Silchar and Cachar with local engineers.',
-    url: 'https://www.nilakshithenterprise.com/about',
-    siteName: 'Nilakshith Enterprise',
-    locale: 'en_IN',
-  },
-};
+    'Founded in 2022 with 10+ years of field engineering experience in Silchar, Assam. Network infrastructure, CCTV, web, IT support & solar for 500+ clients.',
+  path: '/about',
+  ogTitle: "About Nilakshith Enterprise — Barak Valley's Tech & Solar Team",
+  ogDescription:
+    'Founded in 2022 with 10+ years of field engineering experience. Serving Silchar and Barak Valley with local engineers for 500+ customers.',
+});
 
 const CAPABILITIES = [
   'Network & Infrastructure (LAN/WAN, Fiber & Wi-Fi)',
@@ -63,41 +64,19 @@ export default function AboutPage() {
         key="ld-0"
         data={{
           '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          name: 'Nilakshith Enterprise',
-          foundingDate: '2022',
-          description:
-            'Founded in 2022, backed by 10+ years of field engineering experience. Network infrastructure, CCTV & security surveillance, website design & development, IT support, and solar energy solutions in Silchar and Barak Valley.',
-          url: 'https://www.nilakshithenterprise.com',
-          telephone: '+919706817032',
-          email: 'info@nilakshithenterprise.com',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari',
-            addressLocality: 'Silchar',
-            addressRegion: 'Assam',
-            postalCode: '788005',
-            addressCountry: 'IN',
-          },
-          geo: { '@type': 'GeoCoordinates', latitude: 24.8025006, longitude: 92.7847028 },
-          areaServed: [
-            { '@type': 'AdministrativeArea', name: 'Silchar' },
-            { '@type': 'AdministrativeArea', name: 'Barak Valley' },
-          ],
-          serviceType: [
-            'Network Infrastructure & IT Solutions',
-            'CCTV & Security Surveillance Solutions',
-            'Website Design & Development',
-            'Mobile App Development',
-            'IT Support & Technical Services',
-            'Solar Energy Solutions',
-          ],
-          openingHoursSpecification: [
+          '@graph': [
+            buildLocalBusinessNode(),
+            buildBreadcrumbNode([
+              { name: 'Home', url: SITE.url },
+              { name: 'About Us', url: `${SITE.url}/about` },
+            ]),
             {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-              opens: '09:00',
-              closes: '19:00',
+              '@type': 'AboutPage',
+              '@id': `${SITE.url}/about#webpage`,
+              url: `${SITE.url}/about`,
+              name: 'About Nilakshith Enterprise',
+              isPartOf: { '@id': `${SITE.url}/#website` },
+              about: { '@id': `${SITE.url}/#business` },
             },
           ],
         }}
@@ -201,10 +180,10 @@ export default function AboutPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700, color: 'var(--ink-950)' }}>Est. 2022</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--ink-700)' }}>Silchar, Assam</div>
+                  <div style={{ fontWeight: 700, color: 'var(--ink-950)' }}>Est. {SITE.foundingYear}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--ink-700)' }}>{SITE.address.locality}, {SITE.address.region}</div>
                 </div>
-                <span className="ds-spec-caption">GSTIN: 18AMXPD3978P1ZV</span>
+                <span className="ds-spec-caption">GSTIN: {SITE.gstin}</span>
               </div>
             </div>
 
@@ -329,7 +308,41 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="ds-section ds-surface-paper" aria-labelledby="about-coverage-heading">
+      <section className="ds-section ds-surface-paper" aria-labelledby="about-certs-heading">
+        <div className="ds-container">
+          <div className="ne-projects-head" style={{ marginBottom: '24px' }}>
+            <div>
+              <span className="ds-spec-caption">CREDENTIALS &amp; FIELD WORK</span>
+              <h2 id="about-certs-heading" className="ds-h2" style={{ marginTop: '8px' }}>
+                Verified Partnerships &amp; Field Installations
+              </h2>
+            </div>
+            <Button href="/certifications" variant="secondary" compact>
+              All Certifications ({CERTIFICATES.length}) →
+            </Button>
+          </div>
+
+          <CertificatesShowcase certificates={CERTIFICATES.slice(0, 3)} />
+
+          <div style={{ marginTop: '40px' }}>
+            <div className="ne-projects-head">
+              <h3 className="ds-h3">Recent Engineering Installations</h3>
+              <Button href="/projects" variant="text" compact>
+                View All Projects →
+              </Button>
+            </div>
+            <div className="ne-projects-grid">
+              {getFeaturedProjects(3).map((project) => (
+                <div key={project.slug} className="ne-projects-grid__item">
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ds-section ds-surface-white" aria-labelledby="about-coverage-heading">
         <div className="ds-container">
           <div className="ne-about-split">
             <div>
@@ -338,8 +351,8 @@ export default function AboutPage() {
                 Service Area
               </h2>
               <p className="ds-body" style={{ marginTop: '10px', marginBottom: '20px' }}>
-                We serve Silchar and all districts of Barak Valley, with on-site visits and fast
-                response times.
+                {SITE.serviceArea}, with on-site site surveys and responsive local engineer
+                dispatch from {SITE.address.street}, {SITE.address.locality}.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '22px' }}>
                 <span className="ds-card-spec" style={{ padding: '8px 14px', fontSize: '0.875rem' }}>
@@ -362,7 +375,7 @@ export default function AboutPage() {
 
             <div>
               <ConsentIframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350000!2d92.54!3d24.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x374e4bf68d1d8b05%3A0xfc15cedc07960658!2sNILAKSHITH%20ENTERPRISE!5e0!3m2!1sen!2sin!4v1718500000000"
+                src={SITE.address.mapsServiceAreaEmbedUrl}
                 title="Nilakshith Enterprise Service Area Map"
                 facadeImage="/assets/img/map_placeholder.webp"
                 facadeAlt="Nilakshith Enterprise service area map"

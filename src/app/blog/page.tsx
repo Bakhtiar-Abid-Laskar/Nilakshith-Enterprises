@@ -7,23 +7,18 @@ import { Stagger } from '@/components/motion/Stagger';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { SITE } from '@/content/site';
-import { JsonLd } from '@/lib/jsonld';
+import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'CCTV, Network & IT Guides | Nilakshith Blog',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'CCTV, Network & IT Engineering Guides | Nilakshith Blog',
   description:
-    'Practical guides on CCTV camera planning, AMC contracts, and office LAN/VLAN networking in Silchar, Assam by Nilakshith Enterprise.',
-  alternates: { canonical: `${SITE.url}/blog` },
-  openGraph: {
-    type: 'website',
-    title: 'CCTV, Network & IT Guides | Nilakshith Blog',
-    description:
-      'Practical guides on CCTV camera planning, AMC contracts, and office networking in Silchar, Assam.',
-    url: `${SITE.url}/blog`,
-    siteName: SITE.name,
-    locale: 'en_IN',
-  },
-};
+    'Practical engineering guides on CCTV camera planning, AMC contracts, and office LAN/VLAN networking in Silchar, Assam by Nilakshith Enterprise.',
+  path: '/blog',
+  ogTitle: 'CCTV, Network & IT Guides | Nilakshith Blog',
+  ogDescription:
+    'Practical guides on CCTV camera planning, AMC contracts, and office networking in Silchar, Assam.',
+});
 
 const BLOG_INDEX_CARDS = [
   {
@@ -62,10 +57,20 @@ export default function BlogIndexPage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Blog',
-          name: 'Nilakshith Enterprise Blog',
-          url: `${SITE.url}/blog`,
-          publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+          '@graph': [
+            buildLocalBusinessNode(),
+            buildBreadcrumbNode([
+              { name: 'Home', url: SITE.url },
+              { name: 'Blog', url: `${SITE.url}/blog` },
+            ]),
+            {
+              '@type': 'Blog',
+              '@id': `${SITE.url}/blog#webpage`,
+              name: 'Nilakshith Enterprise Engineering Blog',
+              url: `${SITE.url}/blog`,
+              publisher: { '@id': `${SITE.url}/#business` },
+            },
+          ],
         }}
       />
 

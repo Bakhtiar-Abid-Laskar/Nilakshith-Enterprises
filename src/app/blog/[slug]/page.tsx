@@ -5,6 +5,7 @@ import { BlogProgressBar } from '@/components/BlogProgressBar';
 import { Reveal } from '@/components/motion/Reveal';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/content/blog';
 import { JsonLd } from '@/lib/jsonld';
+import { buildPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -18,19 +19,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
-  return {
+  return buildPageMetadata({
     title: post.title,
     description: post.description,
-    alternates: { canonical: post.canonical },
-    openGraph: {
-      type: 'article',
-      title: post.ogTitle,
-      description: post.ogDesc,
-      url: post.canonical,
-      siteName: 'Nilakshith Enterprise',
-      locale: 'en_IN',
-    },
-  };
+    path: `/blog/${post.slug}`,
+    ogTitle: post.ogTitle,
+    ogDescription: post.ogDesc,
+    type: 'article',
+  });
 }
 
 export default async function BlogPostPage({

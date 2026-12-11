@@ -1,0 +1,577 @@
+/* ==========================================================================
+   HERO ILLUSTRATION OVERLAY & MOTION LAYER
+   Positioned 1:1 over public/assets/img/hero-solutions.webp inside .ne-hero-visual.
+   Synchronized to a coherent ~9s narrative cycle (--ne-hero-cycle: 9s).
+   GPU-friendly only (transform, opacity, SVG stroke-dashoffset).
+   ========================================================================== */
+
+.ne-hero-overlay {
+  --ne-hero-cycle: 9s;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+  pointer-events: none;
+  z-index: 2;
+  user-select: none;
+}
+
+.ne-hero-overlay--paused,
+.ne-hero-overlay--paused * {
+  animation-play-state: paused !important;
+}
+
+/* Subtle desktop-only hover luminance lift on active energy highlights */
+@media (hover: hover) and (pointer: fine) {
+  .ne-hero-visual .ne-hero-overlay--running {
+    transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .ne-hero-visual:hover .ne-hero-conduit-pulse {
+    stroke-width: 3.1;
+  }
+}
+
+/* ---------- 1. Sun & Rays (0s -> 2.5s peak, gentle fade 7.8s -> 9s) ---------- */
+
+.ne-hero-sun-group {
+  transform-origin: 822px 24px;
+  transform-box: view-box;
+  animation: neHeroSunBreathe var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-sun-ray {
+  animation-name: neHeroRayShimmer;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity;
+}
+
+.ne-hero-solar-warmth {
+  animation: neHeroSolarWarmth var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: opacity;
+}
+
+.ne-hero-solar-glint {
+  animation: neHeroSolarGlint var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-solar-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: neHeroSparkleTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes neHeroSunBreathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  20%,
+  55% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  84% {
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+}
+
+@keyframes neHeroRayShimmer {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  16%,
+  44% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.56;
+  }
+  88% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes neHeroSolarWarmth {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  22%,
+  52% {
+    opacity: 0.25;
+  }
+  85% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes neHeroSolarGlint {
+  0%,
+  10% {
+    transform: translate3d(-170px, -95px, 0);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.95;
+  }
+  34% {
+    transform: translate3d(200px, 115px, 0);
+    opacity: 0.95;
+  }
+  40%,
+  100% {
+    transform: translate3d(200px, 115px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroSparkleTwinkle {
+  0%,
+  12%,
+  48%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  26% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+/* ---------- 2. Charge Ring & Conduit Flows (1.6s -> 6.0s) ---------- */
+
+.ne-hero-charge-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neHeroChargeRing var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-charge-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neHeroChargeCore var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-conduit-pulse {
+  stroke-dasharray: 22 78;
+  animation-name: neHeroConduitFlow;
+  animation-duration: var(--ne-hero-cycle);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+@keyframes neHeroChargeRing {
+  0%,
+  16% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  38%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroChargeCore {
+  0%,
+  12%,
+  66%,
+  100% {
+    transform: scale(0.78);
+    opacity: 0.25;
+  }
+  25%,
+  44% {
+    transform: scale(1.16);
+    opacity: 0.92;
+  }
+}
+
+@keyframes neHeroConduitFlow {
+  0%,
+  22% {
+    stroke-dashoffset: 122;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.56;
+  }
+  58% {
+    opacity: 0.48;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: -22;
+    opacity: 0;
+  }
+}
+
+/* ---------- 3. Destination Tile Reactions (3.8s -> 8.2s) ---------- */
+
+/* CCTV camera: steady 1.5s REC heartbeat (6 exact blinks/9s cycle) + synced lens/scan */
+.ne-hero-cctv-rec-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neHeroCctvRecBlink 1.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-cctv-rec-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neHeroCctvRecRing 1.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-cctv-lens-glint {
+  animation: neHeroCctvLensGlint var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-cctv-scan {
+  transform-box: view-box;
+  transform-origin: 571px 147px;
+  animation: neHeroCctvScan var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Web mockup: loading bar, shimmer, card highlight & CTA click synced to arrival */
+.ne-hero-web-progress {
+  stroke-dasharray: 100;
+  animation: neHeroWebProgress var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.ne-hero-web-shimmer {
+  animation: neHeroWebShimmer var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-web-cta-pulse {
+  animation: neHeroWebCtaPulse var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: opacity;
+}
+
+.ne-hero-web-card-pulse {
+  animation: neHeroWebCardPulse var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: opacity;
+}
+
+.ne-hero-web-cursor {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: neHeroWebCursor var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Server rack: ambient bay glow, boot sweep & crisp LEDs with clean divisors of 9s */
+.ne-hero-rack-glow {
+  animation: neHeroRackGlow var(--ne-hero-cycle) ease-in-out infinite;
+  will-change: opacity;
+}
+
+.ne-hero-rack-boot {
+  animation: neHeroRackBoot var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ne-hero-rack-led {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: neHeroRackLedBlink;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes neHeroCctvRecBlink {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.44;
+  }
+  45% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes neHeroCctvRecRing {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.16;
+  }
+  48% {
+    transform: scale(1.45);
+    opacity: 0.85;
+  }
+}
+
+@keyframes neHeroCctvLensGlint {
+  0%,
+  40% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0;
+  }
+  49% {
+    opacity: 0.92;
+  }
+  63% {
+    transform: translate3d(0, 18px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 18px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroCctvScan {
+  0%,
+  40% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  56% {
+    transform: scale(1);
+    opacity: 0.17;
+  }
+  78%,
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroWebProgress {
+  0%,
+  44% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  49% {
+    opacity: 0.95;
+  }
+  67% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  75%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroWebShimmer {
+  0%,
+  48% {
+    transform: translate3d(-160px, -90px, 0);
+    opacity: 0;
+  }
+  57% {
+    opacity: 0.82;
+  }
+  74% {
+    transform: translate3d(170px, 95px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(170px, 95px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroWebCardPulse {
+  0%,
+  52%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes neHeroWebCtaPulse {
+  0%,
+  64%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.58;
+  }
+}
+
+@keyframes neHeroWebCursor {
+  0%,
+  49% {
+    transform: translate3d(186px, 412px, 0) scale(0.92);
+    opacity: 0;
+  }
+  56% {
+    transform: translate3d(214px, 384px, 0) scale(1);
+    opacity: 0.96;
+  }
+  70% {
+    transform: translate3d(245px, 418px, 0) scale(1);
+    opacity: 0.96;
+  }
+  75% {
+    transform: translate3d(245px, 418px, 0) scale(0.84);
+    opacity: 1;
+  }
+  80% {
+    transform: translate3d(245px, 418px, 0) scale(1);
+    opacity: 0.92;
+  }
+  88%,
+  100% {
+    transform: translate3d(252px, 424px, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroRackGlow {
+  0%,
+  44%,
+  88%,
+  100% {
+    opacity: 0.04;
+  }
+  66% {
+    opacity: 0.17;
+  }
+}
+
+@keyframes neHeroRackBoot {
+  0%,
+  48% {
+    transform: translate3d(0, -110px, 0);
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.74;
+  }
+  76% {
+    transform: translate3d(0, 120px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 120px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes neHeroRackLedBlink {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.36;
+  }
+  38% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95);
+    opacity: 0.74;
+  }
+}
+
+/* ---------- Reduced Motion: Calm Static Sun Glow & Dim Status Indicators ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ne-hero-sun-group,
+  .ne-hero-sun-ray,
+  .ne-hero-solar-warmth,
+  .ne-hero-solar-glint,
+  .ne-hero-solar-sparkle,
+  .ne-hero-charge-ring,
+  .ne-hero-charge-core,
+  .ne-hero-conduit-pulse,
+  .ne-hero-cctv-rec-dot,
+  .ne-hero-cctv-rec-ring,
+  .ne-hero-cctv-lens-glint,
+  .ne-hero-cctv-scan,
+  .ne-hero-web-progress,
+  .ne-hero-web-shimmer,
+  .ne-hero-web-cta-pulse,
+  .ne-hero-web-card-pulse,
+  .ne-hero-web-cursor,
+  .ne-hero-rack-glow,
+  .ne-hero-rack-boot,
+  .ne-hero-rack-led {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ne-hero-sun-group {
+    opacity: 0.88;
+    transform: none;
+  }
+
+  .ne-hero-sun-ray {
+    opacity: 0.48;
+  }
+
+  .ne-hero-solar-warmth {
+    opacity: 0.14;
+  }
+
+  .ne-hero-cctv-rec-dot {
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .ne-hero-cctv-rec-ring {
+    opacity: 0.32;
+    transform: none;
+  }
+
+  .ne-hero-rack-led {
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .ne-hero-solar-glint,
+  .ne-hero-solar-sparkle,
+  .ne-hero-charge-ring,
+  .ne-hero-charge-core,
+  .ne-hero-conduit-pulse,
+  .ne-hero-particles-layer,
+  .ne-hero-cctv-lens-glint,
+  .ne-hero-cctv-scan,
+  .ne-hero-web-progress,
+  .ne-hero-web-shimmer,
+  .ne-hero-web-cta-pulse,
+  .ne-hero-web-card-pulse,
+  .ne-hero-web-cursor,
+  .ne-hero-rack-glow,
+  .ne-hero-rack-boot {
+    display: none;
+  }
+}

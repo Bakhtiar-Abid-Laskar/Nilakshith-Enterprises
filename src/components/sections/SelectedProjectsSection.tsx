@@ -10,7 +10,7 @@ export function SelectedProjectsSection() {
     return null;
   }
 
-  const featuredProjects = getFeaturedProjects(3);
+  const featuredProjects = getFeaturedProjects(6);
 
   return (
     <section
@@ -22,15 +22,15 @@ export function SelectedProjectsSection() {
       <div className="ds-container">
         <div className="ne-projects-head">
           <SectionHeading
-            eyebrow="PORTFOLIO"
+            eyebrow="OUR WORK · FIELD PORTFOLIO"
             title="Selected Projects & Installations"
-            subtitle="Verified deployments across IT networking, CCTV security, web development, and solar installations."
+            subtitle="Verified installations spanning structured networking, server racks, CCTV monitoring, and rooftop solar energy."
             align="left"
             id="projects-heading"
           />
           <Magnetic>
             <Button href="/projects" variant="secondary" compact>
-              View All Projects →
+              Explore Full Gallery →
             </Button>
           </Magnetic>
         </div>

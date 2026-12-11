@@ -19,21 +19,17 @@ import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
 
-export const metadata: Metadata = {
-  title: 'IT, Security, Web & Solar Services in Silchar | Nilakshith',
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'IT, Security, Web, App & Solar Services | Nilakshith',
   description:
-    'Explore Network Infrastructure, CCTV & Security, Website Design, IT Support, and Solar Energy solutions in Silchar & Barak Valley. 500+ customers.',
-  alternates: { canonical: `${SITE.url}/services` },
-  openGraph: {
-    type: 'website',
-    title: 'IT, Security, Web & Solar Services in Silchar | Nilakshith Enterprise',
-    description:
-      'Network Infrastructure, CCTV & Security Surveillance, Website Design & Development, IT Support, and Solar Energy Solutions in Silchar and Barak Valley.',
-    url: `${SITE.url}/services`,
-    siteName: SITE.name,
-    locale: 'en_IN',
-  },
-};
+    'Explore 6 engineering services in Silchar & Barak Valley: Network Infrastructure, CCTV, Website Design, Mobile Apps, IT Support & Solar Energy.',
+  ogTitle: 'IT, Security, Web & Solar Services in Silchar | Nilakshith Enterprise',
+  ogDescription:
+    'Network Infrastructure, CCTV & Security Surveillance, Website Design & Development, Mobile Apps, IT Support, and Solar Energy Solutions in Silchar and Barak Valley.',
+  path: '/services',
+});
 
 export default function ServicesHubPage() {
   const schemaGraph = {
@@ -120,6 +116,53 @@ export default function ServicesHubPage() {
               </div>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      <section
+        className="ds-section ds-surface-paper"
+        data-strip-accent="3"
+        aria-labelledby="services-coverage-heading"
+      >
+        <div className="ds-container">
+          <span className="ds-spec-caption">LOCAL PRESENCE &amp; SERVICE AREA</span>
+          <h2
+            id="services-coverage-heading"
+            className="ds-h2"
+            style={{ marginTop: '8px', marginBottom: '10px' }}
+          >
+            Based in Silchar, Expanding Across Barak Valley
+          </h2>
+          <p className="ds-body" style={{ maxWidth: '680px', marginBottom: '24px' }}>
+            All six engineering verticals are dispatched directly from our Rangirkhari office at{' '}
+            {SITE.address.fullAddress}. We provide same-day local response during{' '}
+            {SITE.hours.officeDisplay.toLowerCase()}, backed by 24/7 emergency support on{' '}
+            <a href={`tel:${SITE.phone}`} style={{ color: 'var(--blue-600)', fontWeight: 600 }}>
+              {SITE.phoneDisplay}
+            </a>
+            .
+          </p>
+          <div className="ne-grid-3">
+            {SITE.serviceAreas.map((areaLabel, idx) => (
+              <article key={areaLabel} className="ds-card-spec">
+                <span className="ds-spec-caption">COVERAGE 0{idx + 1}</span>
+                <h3 className="ds-h3" style={{ marginTop: '6px' }}>
+                  {areaLabel}
+                </h3>
+              </article>
+            ))}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
+            <Button href="/contact" variant="primary" compact>
+              Schedule a Site Survey →
+            </Button>
+            <Button href="/projects" variant="secondary" compact>
+              View Verified Installations
+            </Button>
+            <Button href={SITE.address.mapsUrl} variant="secondary" compact external>
+              Open Office on Google Maps ↗
+            </Button>
+          </div>
         </div>
       </section>
 

@@ -10,3 +10,9 @@ test-results/
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# Raw unredacted local media & private OCR audit manifests (never commit to GitHub)
+photos/
+certificates/
+content/assets-manifest.json
+ASSET_MANIFEST.md

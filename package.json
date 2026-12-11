@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "assets:process": "node scripts/process-assets.mjs",
     "push": "node scripts/push-to-github.mjs"
   },
   "dependencies": {
@@ -37,6 +38,7 @@
     "eslint-config-next": "^16.5.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.2",
+    "tesseract.js": "^7.0.0",
     "typescript": "^6.0.3",
     "uglify-js": "^3.19.3",
     "vitest": "^5.1.2"

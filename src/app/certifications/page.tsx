@@ -14,6 +14,7 @@ import {
   buildBreadcrumbNode,
   buildCredentialsNodes,
   buildLocalBusinessNode,
+  buildWebsiteNode,
 } from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -32,8 +33,9 @@ export default function CertificationsPage() {
     '@context': 'https://schema.org',
     '@graph': [
       buildLocalBusinessNode(),
+      buildWebsiteNode(),
       buildBreadcrumbNode([
-        { name: 'Home', url: SITE.url },
+        { name: 'Home', url: `${SITE.url}/` },
         { name: 'Certifications', url: `${SITE.url}/certifications` },
       ]),
       {
@@ -41,6 +43,7 @@ export default function CertificationsPage() {
         '@id': `${SITE.url}/certifications#webpage`,
         url: `${SITE.url}/certifications`,
         name: 'Certifications & Partner Recognition — Nilakshith Enterprise',
+        inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE.url}/#website` },
         about: { '@id': `${SITE.url}/#business` },
         mainEntity: buildCredentialsNodes(),

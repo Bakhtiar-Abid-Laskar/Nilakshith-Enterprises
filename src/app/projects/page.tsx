@@ -13,17 +13,18 @@ import {
   buildBreadcrumbNode,
   buildLocalBusinessNode,
   buildProjectImageObjects,
+  buildWebsiteNode,
 } from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Projects & Field Installations in Silchar | Nilakshith',
+  title: 'CCTV, Network & Solar Projects in Silchar | Nilakshith',
   description:
-    'Verified field deployments by Nilakshith Enterprise across Silchar & Barak Valley: 42U server racks, Wi-Fi cabling, CCTV monitoring, and rooftop solar.',
+    'Verified field installations by Nilakshith Enterprise across Silchar & Barak Valley: 42U server racks, Cat6 & wireless cabling, CCTV monitoring & rooftop solar.',
   path: '/projects',
-  ogTitle: 'Projects & Installations | Nilakshith Enterprise Silchar',
+  ogTitle: 'Projects & Field Installations | Nilakshith Enterprise Silchar',
   ogDescription:
-    'Verified IT infrastructure, CCTV security, structured networking racks, and solar installations delivered by our engineering team.',
+    'Verified IT network infrastructure, CCTV surveillance, structured server racks, and solar installations delivered by our Silchar engineering team.',
 });
 
 export default function ProjectsPage() {
@@ -31,8 +32,9 @@ export default function ProjectsPage() {
     '@context': 'https://schema.org',
     '@graph': [
       buildLocalBusinessNode(),
+      buildWebsiteNode(),
       buildBreadcrumbNode([
-        { name: 'Home', url: SITE.url },
+        { name: 'Home', url: `${SITE.url}/` },
         { name: 'Projects', url: `${SITE.url}/projects` },
       ]),
       {
@@ -40,6 +42,7 @@ export default function ProjectsPage() {
         '@id': `${SITE.url}/projects#webpage`,
         url: `${SITE.url}/projects`,
         name: 'Projects & Field Installations — Nilakshith Enterprise',
+        inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE.url}/#website` },
         about: { '@id': `${SITE.url}/#business` },
         mainEntity: {

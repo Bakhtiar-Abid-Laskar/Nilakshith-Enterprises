@@ -14,54 +14,197 @@ export interface ServiceFaqItem {
   answer: string;
 }
 
+export interface ServiceGuideLink {
+  href: string;
+  label: string;
+}
+
 export interface ServiceDefinition {
   slug: string;
   querySlug: string;
   name: string;
+  h1?: string;
   shortName: string;
   cardSummary: string;
   metaTitle: string;
   metaDescription: string;
   heroIntro: string;
   answerSummary: string;
+  audienceNote?: string;
   overviewText: string;
   imageSrc: string;
   imageAlt: string;
   /**
    * Optional real field photograph for this service's hero slot.
-   * Drop landscape .webp photos into `public/assets/img/services/` (e.g. `photo-cctv.webp`)
-   * and set `photoSrc: '/assets/img/services/photo-cctv.webp'` when available.
    */
   photoSrc?: string;
   photoAlt?: string;
   photoBlurDataUrl?: string;
   offers: readonly ServiceOfferItem[];
   faqs: readonly ServiceFaqItem[];
+  relatedGuides?: readonly ServiceGuideLink[];
   hasAmcAnchor?: boolean;
 }
 
 export const SERVICES_LIST: readonly ServiceDefinition[] = [
   {
+    slug: 'cctv-security',
+    querySlug: 'cctv-security',
+    name: 'CCTV & Security Surveillance Solutions',
+    h1: 'CCTV Camera Installation & AMC Services in Silchar',
+    shortName: 'CCTV & Security',
+    cardSummary:
+      'Home & commercial IP/HD camera installation, NVR/DVR setup, mobile live view, and AMC.',
+    metaTitle: 'CCTV Camera Installation & AMC in Silchar | Nilakshith',
+    metaDescription:
+      'Professional CCTV camera installation, IP/HD surveillance, NVR/DVR setup, mobile remote viewing & CCTV AMC maintenance in Silchar, Cachar & Barak Valley.',
+    heroIntro:
+      'Home, retail, and commercial IP/HD CCTV camera installation, NVR/DVR recording, smartphone live view, access control, and Annual Maintenance Contracts across Silchar and Barak Valley.',
+    answerSummary:
+      'Nilakshith Enterprise supplies, installs, and maintains IP PoE and HD CCTV surveillance systems (Hikvision, Dahua, and CP Plus), NVR/DVR storage, smartphone viewing, and door access control for homes, apartments, shops, warehouses, schools, and clinics in Silchar, Rangirkhari, Cachar, and across Barak Valley. Every project begins with a local site survey and blind-spot mapping, followed by concealed PVC conduit wiring, remote app configuration, and optional scheduled AMC servicing.',
+    audienceNote:
+      'Ideal for homeowners, retail showrooms, pharmacies, godowns, offices, schools, and clinics solving entrance blind spots, night-time perimeter monitoring, and monsoon/surge reliability. Request an on-site survey for an itemized quotation tailored to camera count and recording retention days.',
+    overviewText:
+      'End-to-end CCTV camera installation, NVR/DVR storage configuration, mobile monitoring, and preventive AMC servicing.',
+    imageSrc: '/assets/img/services/cctv-security.webp',
+    imageAlt:
+      'IP and HD CCTV security cameras, NVR recording unit, and access control shield illustration',
+    photoSrc: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.src,
+    photoAlt: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.altText,
+    photoBlurDataUrl: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.blurDataURL,
+    hasAmcAnchor: true,
+    relatedGuides: [
+      {
+        href: '/blog/how-many-cctv-cameras-home-shop-silchar',
+        label: 'How Many CCTV Cameras Does a Home or Shop Need?',
+      },
+      {
+        href: '/blog/dvr-vs-nvr-cctv-system-guide-silchar',
+        label: 'DVR vs NVR: Choosing the Right CCTV System',
+      },
+      {
+        href: '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+        label: 'Hikvision vs. Dahua vs. CP Plus in Assam',
+      },
+      {
+        href: '/blog/what-to-check-before-signing-amc-barak-valley',
+        label: 'What to Check Before Signing a CCTV AMC',
+      },
+    ],
+    offers: [
+      {
+        title: 'IP Camera Installation',
+        description:
+          'High-clarity PoE IP camera deployments with structured Cat6 cabling for crisp indoor and perimeter surveillance.',
+      },
+      {
+        title: 'HD CCTV Camera Installation',
+        description:
+          'Reliable analog HD dome and bullet camera setups suited for shops, residences, and commercial corridors.',
+      },
+      {
+        title: 'NVR/DVR Installation & Configuration',
+        description:
+          'Complete recorder setup, surveillance-grade hard drive installation, motion alerts, and retention schedule configuration.',
+      },
+      {
+        title: 'Remote Mobile Surveillance Setup',
+        description:
+          'Secure smartphone app configuration so you can view live feeds and playback recordings anytime.',
+      },
+      {
+        title: 'Video Monitoring Solutions',
+        description:
+          'Multi-screen local monitoring setups for security desks, reception counters, and warehouse control rooms.',
+      },
+      {
+        title: 'CCTV Maintenance & Troubleshooting',
+        description:
+          'Prompt repair of offline camera feeds, SMPS power supplies, BNC/RJ45 connectors, and recorder storage issues.',
+      },
+      {
+        title: 'Commercial & Residential Surveillance',
+        description:
+          'Tailored blind-spot coverage plans for homes, apartments, retail showrooms, offices, and institutions.',
+      },
+      {
+        title: 'Access Control & Security Integration',
+        description:
+          'Integration of biometric/card access control and entry security hardware alongside your surveillance system.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I view my CCTV cameras from my mobile phone?',
+        answer:
+          'Yes. During installation we configure the NVR/DVR mobile app on your smartphone so you can view live feeds and recorded footage remotely.',
+      },
+      {
+        question: 'Do you install both IP cameras and HD CCTV cameras in Silchar?',
+        answer:
+          'Yes. We install both PoE IP camera systems (NVR) and HD analog camera setups (DVR) from Hikvision, Dahua, and CP Plus depending on your site layout and coverage requirements.',
+      },
+      {
+        question: 'What is covered under your CCTV Annual Maintenance Contract (AMC)?',
+        answer:
+          'Our CCTV AMC covers scheduled preventive checkups, lens cleaning, connector and cable inspection, NVR/DVR health and recording verification, and priority on-site fault resolution.',
+      },
+      {
+        question: 'Do you provide a site survey before CCTV installation in Silchar?',
+        answer:
+          'Yes. Contact our Rangirkhari, Silchar team to schedule a local site assessment across Silchar, Cachar, or Barak Valley so we can recommend camera angles, recorder capacity, and cabling routes.',
+      },
+      {
+        question: 'How is CCTV installation priced in Silchar?',
+        answer:
+          'Quotation depends on camera count, IP vs HD resolution, recording days (hard-drive TB size), conduit run length, and UPS backup. We inspect your premises first and share a transparent itemized estimate before work begins.',
+      },
+      {
+        question: 'What warranty and post-installation support apply to CCTV systems?',
+        answer:
+          'Genuine cameras, NVR/DVR units, and surveillance drives carry their original manufacturer warranty, backed by our Silchar service team during office hours (Mon–Sat, 9 AM – 7 PM IST), optional AMC visits, and our 24/7 emergency line.',
+      },
+    ],
+  },
+  {
     slug: 'network-infrastructure',
     querySlug: 'network-infrastructure',
     name: 'Network Infrastructure & IT Solutions',
-    shortName: 'Network Infrastructure',
-    cardSummary: 'LAN/WAN design, Cat6 cabling, fiber splicing, firewall routing, and business Wi-Fi.',
-    metaTitle: 'Network Infrastructure & IT Solutions in Silchar',
+    h1: 'IT Networking & LAN/WAN Infrastructure in Silchar',
+    shortName: 'IT Networking',
+    cardSummary:
+      'LAN/WAN design, structured Cat6 cabling, fiber splicing, router/switch setup, and office wireless.',
+    metaTitle: 'IT Networking & LAN Infrastructure in Silchar | Nilakshith',
     metaDescription:
-      'Enterprise LAN/WAN design, structured Cat6 cabling, fiber optic splicing, firewall setup, and business Wi-Fi networking in Silchar & Barak Valley.',
+      'Professional IT networking, LAN/WAN setup, structured Cat6 cabling, fiber optic splicing, router & switch configuration, and network troubleshooting in Silchar.',
     heroIntro:
-      'End-to-end LAN/WAN networking, structured cabling, fiber splicing, and enterprise Wi-Fi built for offices, schools, and campuses across Silchar.',
+      'End-to-end LAN/WAN networking, structured Cat6 cabling, fiber splicing, router and switch configuration, and enterprise wireless built for offices, schools, and campuses across Silchar.',
     answerSummary:
-      'Nilakshith Enterprise designs and installs commercial LAN/WAN cabling, Cat6/Cat6A drops, optical fiber uplinks, VLAN switches, firewall routing, and managed Wi-Fi for offices, schools, clinics, and shops in Silchar and expanding across Barak Valley. Every project follows a three-step local process — on-site rack and floor-plan survey, neat documented installation, and ongoing support from our Rangirkhari engineering team.',
+      'Nilakshith Enterprise designs, installs, and maintains commercial LAN/WAN networks, Cat6/Cat6A structured cabling, optical fiber uplinks, managed L2/L3 VLAN switches, enterprise routers, firewall policies, and premises-owned wireless access points for offices, schools, clinics, banks, and shops in Silchar, Cachar, and expanding across Barak Valley. Every project follows a three-step local process — on-site rack and floor-plan survey, neat documented installation, and ongoing support from our Rangirkhari engineering team.',
+    audienceNote:
+      'Built for offices, educational institutions, clinics, showrooms, and multi-floor commercial buildings experiencing dead zones, tangled racks, or unstable LAN drops. We engineer internal commercial LAN/WAN cabling, routing, switching, and premises-owned wireless access points.',
     overviewText:
-      'Complete local and wide-area network design, cabling, switching, and preventive maintenance.',
+      'Complete local and wide-area network design, structured cabling, switching, and preventive maintenance.',
     imageSrc: '/assets/img/services/network-infrastructure.webp',
     imageAlt:
       'Enterprise network rack, structured cabling, fiber optic splicing, and wireless access point illustration',
     photoSrc: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.src,
     photoAlt: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.altText,
     photoBlurDataUrl: getGeneratedPhoto('photo-ceiling-wifi-ap-conduit')?.blurDataURL,
+    relatedGuides: [
+      {
+        href: '/blog/office-lan-wan-vlan-network-setup-guide',
+        label: 'Office Networking Setup Guide: LAN, WAN & Switches',
+      },
+      {
+        href: '/blog/why-office-wifi-drops-vlan-access-points',
+        label: 'Why Office Wireless Drops Under Load — And How VLANs Fix It',
+      },
+      {
+        href: '/blog/what-to-check-before-signing-amc-barak-valley',
+        label: 'What to Check Before Signing an IT AMC',
+      },
+    ],
     offers: [
       {
         title: 'LAN/WAN Network Design & Implementation',
@@ -89,9 +232,9 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
           'Configuration of managed L2/L3 switches, VLAN segmentation, enterprise routers, and firewall security policies.',
       },
       {
-        title: 'Wi-Fi Solutions & Wireless Networking',
+        title: 'Enterprise Wi-Fi & Access Point Networking',
         description:
-          'Deployment and tuning of commercial wireless access points for seamless indoor and campus coverage across your own network.',
+          'Deployment and tuning of commercial wireless access points for seamless indoor and campus LAN coverage across your own network.',
       },
       {
         title: 'Network Troubleshooting & Maintenance',
@@ -116,19 +259,19 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
           'Yes. We plan, lay, terminate, and label Cat6/Cat6A structured cabling and fiber optic uplinks for multi-floor offices, schools, clinics, and commercial buildings across Silchar and Barak Valley.',
       },
       {
+        question: 'What is the difference between LAN and WAN networking for a business?',
+        answer:
+          'A LAN (Local Area Network) connects computers, printers, servers, and CCTV NVRs inside your office or campus via Cat6 cabling, switches, and access points, while a WAN (Wide Area Network) links separate office branches or external uplinks through enterprise routers and firewalls.',
+      },
+      {
         question: 'Can you configure VLANs and separate guest wireless networks on our existing hardware?',
         answer:
-          'Yes. We configure VLAN segmentation, managed switches, firewall rules, and wireless access points so staff, CCTV, and guest devices remain isolated and secure.',
+          'Yes. We configure VLAN segmentation, managed switches, firewall rules, and ceiling access points so staff, CCTV, and guest devices remain isolated and secure.',
       },
       {
-        question: 'Do you provide fiber optic splicing and server rack organization?',
+        question: 'What networking setup does a small office in Silchar typically need?',
         answer:
-          'Yes. Our local Silchar technicians perform fiber optic splicing, patch-panel termination, and full server rack cleanup and setup.',
-      },
-      {
-        question: 'How quickly can your team inspect a site in Silchar?',
-        answer:
-          'We offer same-day local response during business hours (Mon–Sat, 9 AM – 7 PM IST) for site surveys and network troubleshooting in Silchar, plus a 24/7 emergency support line.',
+          'A reliable small-office setup typically combines labeled Cat6 drops to desks and billing counters, a PoE Gigabit switch inside a lockable wall-mount rack, a properly configured router/firewall, and 1–3 ceiling wireless access points for dead-zone-free coverage.',
       },
       {
         question: 'What determines the cost of an office network setup?',
@@ -138,104 +281,108 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
       {
         question: 'What partner or engineering credentials back your networking work?',
         answer:
-          'Nilakshith Enterprise holds Authorised Channel Partner recognition from Bharti Airtel alongside completed engineering credentials from Cisco Networking Academy (CCNA) and Palo Alto Networks Academy.',
+          'Nilakshith Enterprise holds Authorised Partner recognition from Bharti Airtel alongside completed engineering credentials from Cisco Networking Academy (CCNA) and Palo Alto Networks Academy.',
       },
     ],
   },
   {
-    slug: 'cctv-security',
-    querySlug: 'cctv-security',
-    name: 'CCTV & Security Surveillance Solutions',
-    shortName: 'CCTV & Security',
-    cardSummary: 'IP & HD cameras, NVR/DVR recording, mobile viewing, access control, and AMC.',
-    metaTitle: 'CCTV & Security Surveillance in Silchar | Nilakshith',
+    slug: 'it-support',
+    querySlug: 'it-support',
+    name: 'IT Support & Technical Services',
+    h1: 'IT Support & Office AMC Services in Silchar',
+    shortName: 'IT Support',
+    cardSummary: 'Workstation setup, hardware repair, network diagnostics, and office IT AMC.',
+    metaTitle: 'IT Support & Office AMC Services in Silchar | Nilakshith',
     metaDescription:
-      'IP and HD CCTV camera installation, NVR/DVR recording, smartphone live view, access control, and annual CCTV AMC in Silchar & Barak Valley.',
+      'On-site office IT setup, computer hardware troubleshooting, LAN monitoring, IT AMC contracts & institutional IT support in Silchar, Cachar & Barak Valley.',
     heroIntro:
-      'Indoor and perimeter IP/HD surveillance with NVR recording, smartphone live view, access control, and Annual Maintenance Contracts across Barak Valley.',
+      'On-site computer setup, hardware repair, office IT maintenance, and institutional AMC coverage across Silchar and Barak Valley.',
     answerSummary:
-      'Nilakshith Enterprise supplies, installs, and maintains IP PoE and HD CCTV surveillance systems, NVR/DVR storage, smartphone viewing, and door access control for homes, retail stores, warehouses, and institutions in Silchar and Barak Valley. Our Rangirkhari team begins with blind-spot mapping, installs concealed conduit wiring, configures remote playback, and offers scheduled AMC servicing.',
+      'Nilakshith Enterprise provides practical IT support, desktop and workstation commissioning, hardware repair, internal network diagnostics, and Annual Maintenance Contracts (AMC) for offices, clinics, shops, and institutions in Silchar, Cachar, and expanding across Barak Valley. Regular visits run Mon–Sat (9 AM – 7 PM IST) with a 24/7 emergency support line for critical downtime.',
+    audienceNote:
+      'Designed for offices, schools, coaching institutes, medical clinics, and retail counters needing reliable workstation upkeep, peripheral troubleshooting, and predictable AMC support in Silchar.',
     overviewText:
-      'End-to-end camera installation, storage configuration, remote monitoring, and preventive AMC servicing.',
-    imageSrc: '/assets/img/services/cctv-security.webp',
+      'Responsive local engineering support keeping workstations, peripherals, and office networks running.',
+    imageSrc: '/assets/img/services/it-support.webp',
     imageAlt:
-      'IP and HD CCTV security cameras, NVR recording unit, and access control shield illustration',
-    photoSrc: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.src,
-    photoAlt: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.altText,
-    photoBlurDataUrl: getGeneratedPhoto('photo-engineer-structured-rack-cctv')?.blurDataURL,
-    hasAmcAnchor: true,
+      'Computer workstation setup, hardware diagnostics, and IT support maintenance illustration',
+    relatedGuides: [
+      {
+        href: '/blog/what-to-check-before-signing-amc-barak-valley',
+        label: 'What to Check Before Signing an IT or CCTV AMC',
+      },
+      {
+        href: '/blog/office-lan-wan-vlan-network-setup-guide',
+        label: 'Office Networking Setup Guide',
+      },
+    ],
     offers: [
       {
-        title: 'IP Camera Installation',
+        title: 'Computer & IT Infrastructure Setup',
         description:
-          'High-clarity PoE IP camera deployments with clean cabling for crisp indoor and perimeter surveillance.',
+          'End-to-end deployment of desktops, laptops, printers, UPS backups, and shared office peripherals.',
       },
       {
-        title: 'HD CCTV Camera Installation',
+        title: 'Office IT Setup & Maintenance',
         description:
-          'Reliable analog HD dome and bullet camera setups suited for shops, residences, and commercial corridors.',
+          'Complete workstation readiness, software configuration, and routine preventive checkups for growing offices.',
       },
       {
-        title: 'NVR/DVR Installation & Configuration',
+        title: 'Hardware Installation & Troubleshooting',
         description:
-          'Complete recorder setup, surveillance hard drive installation, motion alerts, and retention schedule configuration.',
+          'Diagnosis and replacement of faulty drives, memory, power supplies, network cards, and office peripherals.',
       },
       {
-        title: 'Remote Mobile Surveillance Setup',
+        title: 'Network Monitoring & Support',
         description:
-          'Secure app configuration so you can view live feeds and playback recordings directly from your phone.',
+          'Proactive internal network health checks, switch port diagnostics, and fast resolution of office LAN issues.',
       },
       {
-        title: 'Video Monitoring Solutions',
+        title: 'IT AMC (Annual Maintenance Contracts)',
         description:
-          'Multi-screen local monitoring setups for security desks, reception counters, and warehouse control rooms.',
+          'Predictable year-round preventive maintenance and priority on-site support for your computers and IT assets.',
       },
       {
-        title: 'CCTV Maintenance & Troubleshooting',
+        title: 'Technical Consultation',
         description:
-          'Prompt repair of camera feeds, power supplies, BNC/RJ45 connectors, and recorder storage issues.',
+          'Practical hardware and infrastructure guidance before you purchase equipment or expand your workspace.',
       },
       {
-        title: 'Commercial & Residential Surveillance',
+        title: 'Institutional IT Infrastructure Support',
         description:
-          'Tailored blind-spot coverage plans for homes, apartments, retail showrooms, offices, and institutions.',
-      },
-      {
-        title: 'Access Control & Security Integration',
-        description:
-          'Integration of biometric/card access control and entry security hardware alongside your surveillance system.',
+          'Dedicated technical support for computer labs, administrative blocks, schools, colleges, and clinics.',
       },
     ],
     faqs: [
       {
-        question: 'Can I view my CCTV cameras from my mobile phone?',
+        question: 'What does an IT AMC include for offices and institutions?',
         answer:
-          'Yes. During installation we configure the NVR/DVR mobile app on your smartphone so you can view live feeds and recorded footage remotely.',
+          'Our IT AMC includes scheduled preventive maintenance visits, workstation and peripheral troubleshooting, internal network checks, and priority response from our Silchar team.',
       },
       {
-        question: 'Do you install both IP cameras and HD CCTV cameras?',
+        question: 'Can you set up an entire new office or computer lab from scratch?',
         answer:
-          'Yes. We install both PoE IP camera systems and HD analog DVR camera setups depending on your site layout and coverage requirements.',
+          'Yes. We handle desktop and peripheral installation, UPS power planning, cabling, and local network readiness for offices and educational institutions.',
       },
       {
-        question: 'What is covered under your CCTV Annual Maintenance Contract (AMC)?',
+        question: 'Do you offer one-time hardware troubleshooting as well as AMC?',
         answer:
-          'Our CCTV AMC covers scheduled preventive checkups, lens cleaning, connector and cable inspection, NVR/DVR health verification, and priority fault resolution.',
+          'Yes. You can book a one-time on-site service visit or choose an Annual Maintenance Contract for ongoing coverage.',
       },
       {
-        question: 'Do you provide a site survey before CCTV installation in Silchar?',
+        question: 'Which areas do you cover for on-site IT support?',
         answer:
-          'Yes. Contact our Silchar team to schedule a site assessment so we can recommend camera angles, recorder capacity, and cabling routes.',
+          'Our technicians serve Silchar (including Rangirkhari) and surrounding areas across Cachar and Barak Valley.',
       },
       {
-        question: 'How is CCTV installation priced and how long does a setup take?',
+        question: 'What are your response hours and emergency support options?',
         answer:
-          'Cost depends on camera count, IP vs HD resolution, recording days (hard-drive TB size), conduit run length, and UPS backup. Standard 4-to-8 camera home and shop setups are typically installed in one to two working days after survey.',
+          'Regular office and support hours run Mon–Sat, 9:00 AM to 7:00 PM IST (Sunday closed) with same-day local dispatch in Silchar. A 24/7 emergency support line is available at +91 97068 17032 for urgent downtime.',
       },
       {
-        question: 'What warranty and post-installation support apply to CCTV systems?',
+        question: 'How are hardware warranties and spare parts handled during IT support?',
         answer:
-          'All genuine cameras, NVR/DVR units, and surveillance drives carry their original manufacturer warranty, backed by direct service during office hours (Mon–Sat, 9 AM – 7 PM IST), optional AMC visits, and our 24/7 emergency support line.',
+          'Replacement drives, RAM, PSUs, and peripherals carry standard manufacturer warranty, and any billable spare swap is discussed and approved with you before fitting.',
       },
     ],
   },
@@ -243,15 +390,18 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     slug: 'website-design',
     querySlug: 'website-design',
     name: 'Website Design & Development',
+    h1: 'Website Design & Development in Silchar',
     shortName: 'Website Design',
     cardSummary: 'Fast mobile-first business websites, WordPress, e-commerce stores, and hosting setup.',
     metaTitle: 'Website Design & Development in Silchar | Nilakshith',
     metaDescription:
-      'Business, corporate, e-commerce, and WordPress website design, domain & hosting assistance, redesign, and speed optimization in Silchar.',
+      'Responsive business, corporate, WordPress & e-commerce website design, domain & hosting assistance, and speed optimization in Silchar & Barak Valley.',
     heroIntro:
       'Responsive, fast-loading business websites, corporate portals, e-commerce stores, and WordPress builds tailored for Silchar organizations.',
     answerSummary:
       'Nilakshith Enterprise builds responsive business websites, institutional portals, WordPress sites, and e-commerce storefronts for companies, schools, clinics, and local brands in Silchar and across Assam. We handle mobile-first layout design, domain and hosting DNS setup, speed tuning, search-ready structure, and ongoing technical maintenance.',
+    audienceNote:
+      'Built for local businesses, clinics, schools, retail brands, and service firms in Silchar seeking a fast, mobile-friendly website with clean enquiry capture and local SEO readiness.',
     overviewText:
       'Modern mobile-friendly websites with domain and hosting setup, speed tuning, and ongoing care.',
     imageSrc: '/assets/img/services/website-design.webp',
@@ -336,15 +486,18 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     slug: 'mobile-app-development',
     querySlug: 'mobile-app-development',
     name: 'Mobile App Development',
+    h1: 'Mobile App Development in Silchar',
     shortName: 'Mobile Apps',
     cardSummary: 'Android, iOS, and cross-platform business apps with clean UI/UX and APIs.',
-    metaTitle: 'Mobile App Development in Silchar | Nilakshith',
+    metaTitle: 'Mobile App Development in Silchar | Nilakshith Enterprise',
     metaDescription:
-      'Custom Android, iOS, and cross-platform mobile app development, clean UI/UX design, backend API integration, and maintenance in Silchar & Barak Valley.',
+      'Custom Android, iOS & cross-platform mobile app development, UI/UX design, API integration & app maintenance in Silchar, Cachar & Barak Valley.',
     heroIntro:
       'Custom Android, iOS, and cross-platform apps with intuitive UI/UX, backend API integration, and post-launch support in Silchar.',
     answerSummary:
       'Nilakshith Enterprise designs and develops custom Android, iOS, and cross-platform mobile applications for service bookings, retail workflows, e-commerce, and enterprise operations. Serving clients in Silchar and expanding across Barak Valley, we cover screen prototyping, backend API integration, deployment preparation, and post-launch maintenance.',
+    audienceNote:
+      'Ideal for businesses, healthcare providers, educational institutes, and retailers needing booking workflows, customer portals, or internal operations apps.',
     overviewText:
       'Reliable mobile applications built for bookings, e-commerce, workflows, and customer engagement.',
     imageSrc: '/assets/img/services/mobile-app-development.webp',
@@ -426,111 +579,25 @@ export const SERVICES_LIST: readonly ServiceDefinition[] = [
     ],
   },
   {
-    slug: 'it-support',
-    querySlug: 'it-support',
-    name: 'IT Support & Technical Services',
-    shortName: 'IT Support',
-    cardSummary: 'Workstation setup, hardware repair, network diagnostics, and office IT AMC.',
-    metaTitle: 'IT Support & Technical Services in Silchar | Nilakshith',
-    metaDescription:
-      'Office IT setup, computer hardware installation, network monitoring, IT AMC contracts, and institutional IT support in Silchar and Barak Valley.',
-    heroIntro:
-      'On-site computer setup, hardware repair, office IT maintenance, and institutional AMC coverage across Silchar and Barak Valley.',
-    answerSummary:
-      'Nilakshith Enterprise provides practical IT support, desktop and workstation commissioning, hardware repair, network diagnostics, and Annual Maintenance Contracts (AMC) for offices, clinics, shops, and institutions in Silchar and expanding across Barak Valley. Regular visits are handled Mon–Sat (9 AM – 7 PM IST) with a 24/7 emergency line for critical faults.',
-    overviewText:
-      'Responsive local engineering support keeping workstations, peripherals, and office networks running.',
-    imageSrc: '/assets/img/services/it-support.webp',
-    imageAlt:
-      'Computer workstation setup, hardware diagnostics, and IT support maintenance illustration',
-    offers: [
-      {
-        title: 'Computer & IT Infrastructure Setup',
-        description:
-          'End-to-end deployment of desktops, laptops, printers, UPS backups, and shared office peripherals.',
-      },
-      {
-        title: 'Office IT Setup & Maintenance',
-        description:
-          'Complete workstation readiness, software configuration, and routine preventive checkups for growing offices.',
-      },
-      {
-        title: 'Hardware Installation & Troubleshooting',
-        description:
-          'Diagnosis and replacement of faulty drives, memory, power supplies, network cards, and office peripherals.',
-      },
-      {
-        title: 'Network Monitoring & Support',
-        description:
-          'Proactive internal network health checks, switch port diagnostics, and fast resolution of office LAN issues.',
-      },
-      {
-        title: 'IT AMC (Annual Maintenance Contracts)',
-        description:
-          'Predictable year-round preventive maintenance and priority on-site support for your computers and IT assets.',
-      },
-      {
-        title: 'Technical Consultation',
-        description:
-          'Practical hardware and infrastructure guidance before you purchase equipment or expand your workspace.',
-      },
-      {
-        title: 'Institutional IT Infrastructure Support',
-        description:
-          'Dedicated technical support for computer labs, administrative blocks, schools, colleges, and clinics.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What does an IT AMC include for offices and institutions?',
-        answer:
-          'Our IT AMC includes scheduled preventive maintenance visits, workstation and peripheral troubleshooting, internal network checks, and priority response from our Silchar team.',
-      },
-      {
-        question: 'Can you set up an entire new office or computer lab from scratch?',
-        answer:
-          'Yes. We handle desktop and peripheral installation, UPS power planning, cabling, and local network readiness for offices and educational institutions.',
-      },
-      {
-        question: 'Do you offer one-time hardware troubleshooting as well as AMC?',
-        answer:
-          'Yes. You can book a one-time on-site service visit or choose an Annual Maintenance Contract for ongoing coverage.',
-      },
-      {
-        question: 'Which areas do you cover for on-site IT support?',
-        answer:
-          'Our technicians serve Silchar and surrounding areas across Cachar and Barak Valley.',
-      },
-      {
-        question: 'What are your response hours and emergency support options?',
-        answer:
-          'Regular office and support hours run Mon–Sat, 9:00 AM to 7:00 PM IST (Sunday closed) with same-day local dispatch in Silchar. A genuine 24/7 emergency support line is available at +91 97068 17032 for urgent downtime.',
-      },
-      {
-        question: 'How are hardware warranties and spare parts handled during IT support?',
-        answer:
-          'Replacement drives, RAM, PSUs, and peripherals carry standard manufacturer warranty, and any billable spare swap is discussed and approved with you before fitting.',
-      },
-    ],
-  },
-  {
     slug: 'solar-energy',
     querySlug: 'solar-energy',
     name: 'Solar Energy Solutions',
+    h1: 'Solar Energy & Rooftop Solar Installation in Silchar',
     shortName: 'Solar Energy',
     cardSummary: 'On-grid, off-grid, and hybrid solar systems, water pumps, and street lights.',
-    metaTitle: 'Solar Energy Solutions in Silchar | Nilakshith',
+    metaTitle: 'Solar Energy & Rooftop Solar in Silchar | Nilakshith',
     metaDescription:
-      'On-grid, off-grid, and hybrid solar power systems, residential & commercial solar installation, solar water pumps, and street lighting in Silchar.',
+      'On-grid, off-grid & hybrid rooftop solar systems, residential & commercial solar installation, water pumps & street lighting in Silchar & Barak Valley.',
     heroIntro:
       'On-grid, off-grid, and hybrid solar systems, water pumps, and street lighting sized and installed cleanly across Silchar and Barak Valley.',
     answerSummary:
-      'Nilakshith Enterprise plans and installs rooftop on-grid, off-grid, and hybrid solar PV systems, ACDB/DCDB protection switchgear, solar water pumps, and street lighting for homes and commercial properties in Silchar and expanding across Barak Valley. Backed by an official APN Solar partner appointment, we handle load evaluation, clean installation, and commissioning.',
+      'Nilakshith Enterprise plans and installs rooftop on-grid, off-grid, and hybrid solar PV systems, ACDB/DCDB protection switchgear, solar water pumps, and street lighting for homes and commercial properties in Silchar, Cachar, and expanding across Barak Valley. Backed by an official APN Solar distributor partner appointment, we handle shadow analysis, load evaluation, clean installation, and commissioning.',
+    audienceNote:
+      'Suited for homeowners, shops, clinics, schools, and commercial buildings in Silchar looking to offset daytime electricity bills or add clean battery-backed outage protection.',
     overviewText:
       'Site shadow analysis, load sizing, and dependable rooftop or ground-mount solar installations.',
     imageSrc: '/assets/img/services/solar-energy.webp',
-    imageAlt:
-      'Rooftop solar panels, inverter system, and clean solar energy illustration',
+    imageAlt: 'Rooftop solar panels, inverter system, and clean solar energy illustration',
     photoSrc: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.src,
     photoAlt: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.altText,
     photoBlurDataUrl: getGeneratedPhoto('photo-solar-inverter-bos-wall')?.blurDataURL,

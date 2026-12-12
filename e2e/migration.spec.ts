@@ -17,7 +17,9 @@ const INDEXABLE_ROUTES = [
   '/blog',
   '/blog/how-many-cctv-cameras-home-shop-silchar',
   '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+  '/blog/dvr-vs-nvr-cctv-system-guide-silchar',
   '/blog/why-office-wifi-drops-vlan-access-points',
+  '/blog/office-lan-wan-vlan-network-setup-guide',
   '/blog/what-to-check-before-signing-amc-barak-valley',
 ];
 
@@ -71,10 +73,22 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
     }
   });
 
-  test('301/308 redirects for /broadband, /cctv, /networking, and *.html', async ({ request }) => {
+  test('410 Gone for discontinued broadband URLs and 301/308 redirects for /cctv, /networking, and *.html', async ({
+    request,
+  }) => {
+    const gonePaths = [
+      '/broadband',
+      '/broadband.html',
+      '/blog/fiber-broadband-vs-mobile-hotspot-silchar',
+      '/blog/fiber-broadband-vs-mobile-hotspot-silchar.html',
+    ];
+    for (const gonePath of gonePaths) {
+      const res = await request.get(gonePath, { maxRedirects: 0 });
+      expect(res.status(), `Expected 410 Gone on ${gonePath}`).toBe(410);
+      expect(res.headers()['x-robots-tag']).toContain('noindex');
+    }
+
     const checks: Array<[string, string]> = [
-      ['/broadband', '/services'],
-      ['/broadband.html', '/services'],
       ['/cctv', '/cctv-security'],
       ['/cctv.html', '/cctv-security'],
       ['/networking', '/network-infrastructure'],

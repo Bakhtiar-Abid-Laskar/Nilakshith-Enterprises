@@ -17,7 +17,7 @@
 - [ ] Renew or mark expired partner/training credentials accurately — never leave expired certificates labeled as active.
 
 ### 3. Expand Real Customer FAQs (`src/content/services.ts` & `src/app/page.tsx`)
-- [ ] Note recurring pre-sales questions asked on phone calls or WhatsApp (e.g. Silchar broadband uplink options, 5MP IP NVR storage days, Assam rooftop solar subsidy/net-metering steps).
+- [ ] Note recurring pre-sales questions asked on phone calls or WhatsApp (e.g. Silchar office LAN/VLAN setup options, 5MP IP NVR storage days, Assam rooftop solar subsidy/net-metering steps).
 - [ ] Add concise, factual 2–3 sentence Q&As into the relevant service page `faqs` array so both SSR HTML and `FAQPage` JSON-LD update automatically.
 
 ### 4. Sync Verified Google Reviews (`src/content/reviews.ts`)

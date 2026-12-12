@@ -26,7 +26,7 @@ const CERTIFICATE_META: Record<
     kindLabel: 'Authorised Partner Recognition',
     displayDate: 'Active Recognition (Date not printed on card)',
     customerMeaning:
-      'Confirms direct partnership with Bharti Airtel Ltd. (NE & Assam Circle) so enterprise and commercial clients receive authentic connectivity hardware and escalation support.',
+      'Confirms direct partnership with Bharti Airtel Ltd. (NE & Assam Circle) so enterprise and commercial clients receive authentic networking hardware and escalation support.',
     relatedServiceSlug: 'network-infrastructure',
   },
   'cert-apn-solar-distributor-appointment': {

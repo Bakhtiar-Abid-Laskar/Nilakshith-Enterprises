@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import '@/styles/home.css';
 import '@/styles/services.css';
 import { FaqAccordion, type FaqItemData } from '@/components/FaqAccordion';
@@ -31,6 +32,8 @@ import {
   buildBreadcrumbNode,
   buildFaqNode,
   buildLocalBusinessNode,
+  buildWebPageNode,
+  buildWebsiteNode,
 } from '@/lib/jsonld';
 
 export function ServicePageTemplate({ service }: { service: ServiceDefinition }) {
@@ -59,18 +62,40 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
     '@context': 'https://schema.org',
     '@graph': [
       buildLocalBusinessNode(),
+      buildWebsiteNode(),
+      buildWebPageNode({
+        url: canonicalUrl,
+        name: service.metaTitle,
+        description: service.metaDescription,
+        mainEntityId: `${canonicalUrl}#service`,
+        speakableSelectors: ['h1', '.ds-card-spec .ds-body'],
+      }),
       buildBreadcrumbNode([
-        { name: 'Home', url: SITE.url },
+        { name: 'Home', url: `${SITE.url}/` },
         { name: 'Services', url: `${SITE.url}/services` },
         { name: service.name, url: canonicalUrl },
       ]),
       {
         '@type': 'Service',
+        '@id': `${canonicalUrl}#service`,
         name: service.name,
+        serviceType: service.shortName,
         description: service.metaDescription,
         url: canonicalUrl,
         provider: { '@id': `${SITE.url}/#business` },
         areaServed: SITE_AREA_SERVED,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${service.name} Scope`,
+          itemListElement: service.offers.map((offer) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: offer.title,
+              description: offer.description,
+            },
+          })),
+        },
       },
       buildFaqNode(service.faqs),
     ],
@@ -91,8 +116,8 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             ]}
           />
         }
-        eyebrow="SILCHAR & BARAK VALLEY"
-        title={service.name}
+        eyebrow="SILCHAR · CACHAR · BARAK VALLEY"
+        title={service.h1 ?? service.name}
         description={service.heroIntro}
         actions={
           <>
@@ -163,6 +188,18 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             <span className="ds-spec-caption">QUICK ANSWER · {service.shortName.toUpperCase()} IN SILCHAR</span>
             <p className="ds-body" style={{ marginTop: '8px' }}>
               {service.answerSummary}
+            </p>
+            {service.audienceNote && (
+              <p className="ds-body" style={{ marginTop: '10px', fontSize: '0.9375rem' }}>
+                {service.audienceNote}
+              </p>
+            )}
+            <p className="ds-body" style={{ marginTop: '10px', fontSize: '0.9375rem' }}>
+              <strong>Areas Served:</strong> Silchar (Rangirkhari), Cachar District, and expanding
+              across Barak Valley, Assam.{' '}
+              <Link href={`/contact?service=${service.querySlug}`} style={{ color: 'var(--blue-600)', fontWeight: 600 }}>
+                Request a site survey &amp; quotation →
+              </Link>
             </p>
           </div>
 
@@ -360,6 +397,31 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
           <Reveal variant="up" delay={0.08}>
             <FaqAccordion items={service.faqs} />
           </Reveal>
+
+          {service.relatedGuides && service.relatedGuides.length > 0 && (
+            <div className="ds-card-spec" style={{ marginTop: '28px' }}>
+              <span className="ds-spec-caption">PRACTICAL GUIDES &amp; RESOURCES</span>
+              <ul
+                className="ds-body"
+                style={{
+                  marginTop: '10px',
+                  paddingLeft: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  fontSize: '0.9375rem',
+                }}
+              >
+                {service.relatedGuides.map((guide) => (
+                  <li key={guide.href}>
+                    <Link href={guide.href} style={{ color: 'var(--blue-600)', fontWeight: 600 }}>
+                      {guide.label} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

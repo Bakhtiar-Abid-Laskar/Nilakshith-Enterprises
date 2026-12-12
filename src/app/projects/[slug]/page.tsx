@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({
     '@graph': [
       buildLocalBusinessNode(),
       buildBreadcrumbNode([
-        { name: 'Home', url: SITE.url },
+        { name: 'Home', url: `${SITE.url}/` },
         { name: 'Projects', url: `${SITE.url}/projects` },
         { name: project.name, url: canonicalUrl },
       ]),

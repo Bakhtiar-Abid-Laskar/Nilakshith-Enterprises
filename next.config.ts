@@ -79,8 +79,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
-      { source: '/broadband', destination: '/services', permanent: true },
-      { source: '/broadband.html', destination: '/services', permanent: true },
       { source: '/cctv', destination: '/cctv-security', permanent: true },
       { source: '/cctv.html', destination: '/cctv-security', permanent: true },
       { source: '/networking', destination: '/network-infrastructure', permanent: true },
@@ -94,8 +92,23 @@ const nextConfig: NextConfig = {
       { source: '/blog.html', destination: '/blog', permanent: true },
       { source: '/blog/index.html', destination: '/blog', permanent: true },
       {
-        source: '/blog/:slug.html',
-        destination: '/blog/:slug',
+        source: '/blog/how-many-cctv-cameras-home-shop-silchar.html',
+        destination: '/blog/how-many-cctv-cameras-home-shop-silchar',
+        permanent: true,
+      },
+      {
+        source: '/blog/hikvision-vs-dahua-vs-cp-plus-assam.html',
+        destination: '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+        permanent: true,
+      },
+      {
+        source: '/blog/why-office-wifi-drops-vlan-access-points.html',
+        destination: '/blog/why-office-wifi-drops-vlan-access-points',
+        permanent: true,
+      },
+      {
+        source: '/blog/what-to-check-before-signing-amc-barak-valley.html',
+        destination: '/blog/what-to-check-before-signing-amc-barak-valley',
         permanent: true,
       },
     ];

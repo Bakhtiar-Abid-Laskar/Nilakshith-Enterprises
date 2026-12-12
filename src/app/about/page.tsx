@@ -16,26 +16,47 @@ import { CertificatesShowcase } from '@/components/CertificatesShowcase';
 import { Button } from '@/components/ui/Button';
 import { CERTIFICATES } from '@/content/certificates';
 import { getFeaturedProjects } from '@/content/projects';
-import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  buildBreadcrumbNode,
+  buildLocalBusinessNode,
+  buildWebPageNode,
+  buildWebsiteNode,
+} from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE } from '@/content/site';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Nilakshith Enterprise | IT, CCTV & Solar Silchar',
+  title: 'About Nilakshith Enterprise | CCTV & IT Team in Silchar',
   description:
-    'Founded in 2022 with 10+ years of field engineering experience in Silchar, Assam. Network infrastructure, CCTV, web, IT support & solar for 500+ clients.',
+    'Founded in 2022 with 10+ years of field engineering experience in Rangirkhari, Silchar. CCTV installation & AMC, IT networking, web, IT support & solar for 500+ clients.',
   path: '/about',
-  ogTitle: "About Nilakshith Enterprise — Barak Valley's Tech & Solar Team",
+  ogTitle: "About Nilakshith Enterprise — Silchar's CCTV, IT & Solar Team",
   ogDescription:
-    'Founded in 2022 with 10+ years of field engineering experience. Serving Silchar and Barak Valley with local engineers for 500+ customers.',
+    'Founded in 2022 with 10+ years of field engineering experience. Serving Silchar, Cachar & Barak Valley with local engineers for 500+ customers.',
 });
 
 const CAPABILITIES = [
-  'Network & Infrastructure (LAN/WAN, Fiber & Wi-Fi)',
-  'Security & Surveillance (IP/HD CCTV & Access Control)',
-  'Web & Mobile App Engineering',
-  'IT Support & Annual Maintenance Contracts (AMC)',
-  'On-Grid, Off-Grid & Hybrid Solar Energy',
+  {
+    label: 'CCTV & Security Surveillance (IP/HD Cameras, NVR/DVR & AMC)',
+    href: '/cctv-security',
+  },
+  {
+    label: 'IT Network Infrastructure (LAN/WAN, Cat6, Fiber & Office Wireless)',
+    href: '/network-infrastructure',
+  },
+  {
+    label: 'IT Support & Annual Maintenance Contracts (AMC)',
+    href: '/it-support',
+  },
+  {
+    label: 'Website Design & Mobile App Development',
+    href: '/website-design',
+  },
+  {
+    label: 'On-Grid, Off-Grid & Hybrid Solar Energy',
+    href: '/solar-energy',
+  },
 ] as const;
 
 const WHY_ITEMS = [
@@ -66,18 +87,18 @@ export default function AboutPage() {
           '@context': 'https://schema.org',
           '@graph': [
             buildLocalBusinessNode(),
+            buildWebsiteNode(),
+            buildWebPageNode({
+              url: `${SITE.url}/about`,
+              name: 'About Nilakshith Enterprise | CCTV & IT Team in Silchar',
+              description:
+                'Founded in 2022 with 10+ years of field engineering experience in Rangirkhari, Silchar. CCTV installation & AMC, IT networking, web, IT support & solar for 500+ clients.',
+              type: 'AboutPage',
+            }),
             buildBreadcrumbNode([
-              { name: 'Home', url: SITE.url },
+              { name: 'Home', url: `${SITE.url}/` },
               { name: 'About Us', url: `${SITE.url}/about` },
             ]),
-            {
-              '@type': 'AboutPage',
-              '@id': `${SITE.url}/about#webpage`,
-              url: `${SITE.url}/about`,
-              name: 'About Nilakshith Enterprise',
-              isPartOf: { '@id': `${SITE.url}/#website` },
-              about: { '@id': `${SITE.url}/#business` },
-            },
           ],
         }}
       />
@@ -210,7 +231,7 @@ export default function AboutPage() {
               >
                 {CAPABILITIES.map((cap, idx) => (
                   <li
-                    key={cap}
+                    key={cap.href}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -222,7 +243,9 @@ export default function AboutPage() {
                     <span className="ds-mono" style={{ fontSize: '0.75rem', color: 'var(--blue-600)' }}>
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span>{cap}</span>
+                    <Link href={cap.href} style={{ color: 'var(--ink-900)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                      {cap.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

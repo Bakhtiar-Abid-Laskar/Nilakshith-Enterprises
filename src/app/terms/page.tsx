@@ -4,6 +4,7 @@ import '@/styles/pages.css';
 import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { SITE } from '@/content/site';
+import { JsonLd, buildBreadcrumbNode, buildWebPageNode, buildWebsiteNode } from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -18,6 +19,24 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <main id="main-content">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildWebsiteNode(),
+            buildWebPageNode({
+              url: `${SITE.url}/terms`,
+              name: 'Terms of Service | Nilakshith Enterprise Silchar',
+              description:
+                'Terms of Service governing use of nilakshithenterprise.com and IT, CCTV, website, app, support, and solar service enquiries in Silchar, Assam.',
+            }),
+            buildBreadcrumbNode([
+              { name: 'Home', url: `${SITE.url}/` },
+              { name: 'Terms of Service', url: `${SITE.url}/terms` },
+            ]),
+          ],
+        }}
+      />
       <section className="ne-page-hero">
         <div className="ds-container">
           <div className="ne-page-hero__inner">

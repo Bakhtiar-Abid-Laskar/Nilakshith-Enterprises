@@ -12,6 +12,7 @@ import { MotionRoot } from '@/components/motion/MotionRoot';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
+import { SITE } from '@/content/site';
 
 const dmSerifDisplay = DM_Serif_Display({
   subsets: ['latin'],
@@ -41,13 +42,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.nilakshithenterprise.com'),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith',
+    default: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
     template: '%s',
   },
   description:
-    'Network infrastructure, CCTV surveillance, website & app development, IT support & solar solutions in Silchar, Assam. 500+ customers. Request a free quote.',
+    'Professional CCTV camera installation, AMC maintenance, IT networking, web & app development, IT support, and solar solutions in Silchar, Cachar & Barak Valley.',
   openGraph: {
     type: 'website',
     siteName: 'Nilakshith Enterprise',

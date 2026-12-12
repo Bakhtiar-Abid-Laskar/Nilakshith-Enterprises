@@ -15,17 +15,23 @@ import { DashedFrame } from '@/components/ui/DashedFrame';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
-import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  buildBreadcrumbNode,
+  buildLocalBusinessNode,
+  buildWebPageNode,
+  buildWebsiteNode,
+} from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Nilakshith Enterprise Silchar | Free Quote',
+  title: 'Contact Nilakshith Enterprise Silchar | Call or Request Quote',
   description:
-    'Call +91 97068 17032 or visit Rangirkhari, Silchar for IT networks, CCTV, website design, IT AMC & solar quotes. Same-day local response (Mon-Sat 9-7).',
+    'Call +91 97068 17032 or visit Rangirkhari, Silchar for CCTV installation, AMC, IT networking, web design & solar quotes. Same-day local response (Mon–Sat 9–7).',
   path: '/contact',
   ogTitle: 'Contact Nilakshith Enterprise — Silchar, Assam',
   ogDescription:
-    'Contact Nilakshith Enterprise for Network Infrastructure, CCTV & Security, Website & App Development, IT Support & Solar Energy in Silchar.',
+    'Contact Nilakshith Enterprise in Silchar for CCTV surveillance & AMC, IT networking, website & mobile app development, IT support & solar energy.',
 });
 
 export default function ContactPage() {
@@ -37,18 +43,18 @@ export default function ContactPage() {
           '@context': 'https://schema.org',
           '@graph': [
             buildLocalBusinessNode(),
-            buildBreadcrumbNode([
-              { name: 'Home', url: SITE.url },
-              { name: 'Contact', url: `${SITE.url}/contact` },
-            ]),
-            {
-              '@type': 'ContactPage',
-              '@id': `${SITE.url}/contact#webpage`,
+            buildWebsiteNode(),
+            buildWebPageNode({
               url: `${SITE.url}/contact`,
               name: 'Contact Nilakshith Enterprise — Silchar, Assam',
-              isPartOf: { '@id': `${SITE.url}/#website` },
-              about: { '@id': `${SITE.url}/#business` },
-            },
+              description:
+                'Call +91 97068 17032 or visit Rangirkhari, Silchar for CCTV installation, AMC, IT networking, web design & solar quotes.',
+              type: 'ContactPage',
+            }),
+            buildBreadcrumbNode([
+              { name: 'Home', url: `${SITE.url}/` },
+              { name: 'Contact', url: `${SITE.url}/contact` },
+            ]),
           ],
         }}
       />
@@ -93,9 +99,9 @@ export default function ContactPage() {
 
             <aside className="ne-contact-sidebar ds-card-spec spec-frame">
               <span className="ds-spec-caption">RANGIRKHARI OFFICE</span>
-              <h3 className="ds-h3" style={{ marginTop: '4px' }}>
+              <h2 className="ds-h3" style={{ marginTop: '4px' }}>
                 Contact Information
-              </h3>
+              </h2>
               <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
                 Same-day local response during office hours.
               </p>

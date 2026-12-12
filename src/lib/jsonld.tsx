@@ -52,7 +52,7 @@ export function buildLocalBusinessNode() {
     name: SITE.name,
     foundingDate: SITE.foundingYear,
     description: SITE.entitySummary,
-    url: SITE.url,
+    url: `${SITE.url}/`,
     telephone: SITE.phone,
     email: SITE.email,
     logo: {
@@ -89,12 +89,54 @@ export function buildLocalBusinessNode() {
       '@type': 'OfferCatalog',
       name: 'Nilakshith Enterprise Services',
       itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Network Infrastructure & IT Solutions' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CCTV & Security Surveillance Solutions' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Website Design & Development' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mobile App Development' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'IT Support & Technical Services' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Solar Energy Solutions' } },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'CCTV & Security Surveillance Solutions',
+            url: `${SITE.url}/cctv-security`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Network Infrastructure & IT Solutions',
+            url: `${SITE.url}/network-infrastructure`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'IT Support & Technical Services',
+            url: `${SITE.url}/it-support`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Website Design & Development',
+            url: `${SITE.url}/website-design`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mobile App Development',
+            url: `${SITE.url}/mobile-app-development`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Solar Energy Solutions',
+            url: `${SITE.url}/solar-energy`,
+          },
+        },
       ],
     },
     address: {
@@ -120,7 +162,7 @@ export function buildLocalBusinessNode() {
       },
     ],
     areaServed: SITE_AREA_SERVED,
-    sameAs: [SITE.address.mapsUrl, SITE.whatsappBaseUrl],
+    sameAs: [SITE.address.mapsUrl],
   };
 }
 
@@ -143,9 +185,39 @@ export function buildWebsiteNode() {
   return {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
-    url: SITE.url,
+    url: `${SITE.url}/`,
     name: SITE.name,
+    inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#business` },
+  };
+}
+
+export function buildWebPageNode(opts: {
+  url: string;
+  name: string;
+  description: string;
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  mainEntityId?: string;
+  speakableSelectors?: string[];
+}) {
+  return {
+    '@type': opts.type ?? 'WebPage',
+    '@id': `${opts.url}#webpage`,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#business` },
+    ...(opts.mainEntityId ? { mainEntity: { '@id': opts.mainEntityId } } : {}),
+    ...(opts.speakableSelectors && opts.speakableSelectors.length > 0
+      ? {
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: opts.speakableSelectors,
+          },
+        }
+      : {}),
   };
 }
 

@@ -224,7 +224,9 @@ const ALL_AUDIT_ROUTES = [
   '/blog',
   '/blog/how-many-cctv-cameras-home-shop-silchar',
   '/blog/hikvision-vs-dahua-vs-cp-plus-assam',
+  '/blog/dvr-vs-nvr-cctv-system-guide-silchar',
   '/blog/why-office-wifi-drops-vlan-access-points',
+  '/blog/office-lan-wan-vlan-network-setup-guide',
   '/blog/what-to-check-before-signing-amc-barak-valley',
   '/3d-lab',
   '/design',
@@ -331,7 +333,7 @@ test('Mobile drawer navigation, search removal, and single circular WhatsApp FAB
   await expect(lightbox).toHaveCount(0);
 
   await page.goto('/certifications');
-  await page.locator('.ne-cert-card__zoom-btn').first().click();
+  await page.locator('.ne-cert-card__media-btn').first().click();
   await expect(page.locator('.ne-lightbox')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.ne-lightbox')).toHaveCount(0);

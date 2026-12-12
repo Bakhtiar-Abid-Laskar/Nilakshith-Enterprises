@@ -7,6 +7,7 @@ import {
   buildFaqNode,
   buildLocalBusinessNode,
   buildProjectImageObjects,
+  buildWebPageNode,
   buildWebsiteNode,
 } from '@/lib/jsonld';
 import { ConsentIframe } from '@/components/ConsentIframe';
@@ -37,15 +38,15 @@ import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith',
+  title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
   description:
-    'Network infrastructure, CCTV, website & app development, IT support & solar solutions in Silchar, Assam. 500+ customers. Request a free quote.',
+    'Looking for CCTV installation, AMC maintenance, or IT networking in Silchar? Contact Nilakshith Enterprise for security, LAN/WAN, web & solar solutions.',
   alternates: { canonical: `${SITE.url}/` },
   openGraph: {
     type: 'website',
-    title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith Enterprise',
+    title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
     description:
-      'Enterprise network infrastructure, CCTV installation, website & mobile app design, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
+      'CCTV camera installation & AMC, IT networking, LAN/WAN cabling, web & app development, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
     url: `${SITE.url}/`,
     siteName: SITE.name,
     locale: 'en_IN',
@@ -54,39 +55,49 @@ export const metadata: Metadata = {
         url: `${SITE.url}/images/og-nilakshith.webp`,
         width: 1200,
         height: 630,
-        alt: 'Nilakshith Enterprise — Network Infrastructure, CCTV, Website Design, IT Support and Solar Energy in Silchar, Assam',
+        alt: 'Nilakshith Enterprise — CCTV, IT Networking, Website Design, IT Support and Solar Energy in Silchar, Assam',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IT, CCTV, Web & Solar Solutions in Silchar | Nilakshith Enterprise',
+    title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
     description:
-      'Network infrastructure, CCTV surveillance, website & app development, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
+      'CCTV installation & AMC, IT networking, web & app development, IT support & solar solutions in Silchar, Cachar & Barak Valley.',
     images: [`${SITE.url}/images/og-nilakshith.webp`],
   },
 };
 
 const HOME_FAQS = [
   {
+    question: 'Who provides professional CCTV installation and IT networking in Silchar?',
+    answer:
+      'Nilakshith Enterprise, located on Kathal Road in Rangirkhari, Silchar (Assam 788005), provides IP/HD CCTV camera installation, CCTV Annual Maintenance Contracts (AMC), LAN/WAN IT networking, IT support, web & app development, and rooftop solar installations across Silchar, Cachar, and Barak Valley.',
+  },
+  {
     question: 'What areas does Nilakshith Enterprise cover from Silchar?',
     answer:
-      'We are based on Kathal Road, Rangirkhari in Silchar and are expanding across Barak Valley for on-site surveys, installations, and Annual Maintenance Contracts.',
+      'We are based on Kathal Road, Rangirkhari in Silchar and serve Silchar, Cachar district, and expanding areas across Barak Valley for on-site surveys, installations, and Annual Maintenance Contracts.',
   },
   {
-    question: 'How much does CCTV installation cost in Silchar?',
+    question: 'How much does CCTV installation or office networking cost in Silchar?',
     answer:
-      'Cost depends on camera count, camera type (IP PoE vs. HD analog), NVR/DVR recording capacity, and cabling layout. We provide itemized quotes after a site survey.',
+      'Pricing depends on camera count, IP PoE vs. HD analog hardware, NVR/DVR storage capacity, Cat6/fiber cable run length, and switch count. We provide transparent itemized quotes after a site assessment rather than guessing fixed rates.',
   },
   {
-    question: 'Do you offer CCTV and IT Annual Maintenance Contracts (AMC)?',
+    question: 'What is included in your CCTV and IT Annual Maintenance Contracts (AMC)?',
     answer:
-      'Yes. Both CCTV and IT AMC plans include scheduled preventive visits and priority on-site fault resolution during business hours, backed by our 24/7 emergency line.',
+      'Both CCTV and IT AMC plans include scheduled preventive visits, lens and connector checks, NVR/DVR recording health verification, workstation/LAN diagnostics, and priority on-site fault resolution backed by our 24/7 emergency line.',
+  },
+  {
+    question: 'What networking setup does a small office or school in Silchar need?',
+    answer:
+      'Most offices and schools benefit from labeled Cat6 structured cabling, a managed Gigabit or PoE switch inside a wall-mount rack, enterprise router/firewall rules with VLAN isolation, and wired ceiling access points.',
   },
   {
     question: 'What are your support and emergency response hours?',
     answer:
-      'Regular office hours are Mon–Sat, 9:00 AM – 7:00 PM IST (Sunday closed) with same-day local response. A genuine 24/7 emergency support line is available at +91 97068 17032.',
+      'Regular office hours are Mon–Sat, 9:00 AM – 7:00 PM IST (Sunday closed) with same-day local response. A 24/7 emergency support line is available at +91 97068 17032.',
   },
 ] as const;
 
@@ -187,20 +198,13 @@ export default function HomePage() {
     '@graph': [
       buildLocalBusinessNode(),
       buildWebsiteNode(),
-      {
-        '@type': 'WebPage',
-        '@id': `${SITE.url}/#webpage`,
+      buildWebPageNode({
         url: `${SITE.url}/`,
-        name: 'IT, CCTV, Website & Solar Solutions in Silchar — Nilakshith Enterprise',
+        name: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
         description:
-          'Network infrastructure, CCTV surveillance, website design, IT support & solar energy solutions in Silchar & Barak Valley. 500+ customers.',
-        isPartOf: { '@id': `${SITE.url}/#website` },
-        about: { '@id': `${SITE.url}/#business` },
-        speakable: {
-          '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.ne-hero-light__sub', '.ne-service-card__title'],
-        },
-      },
+          'CCTV camera installation & AMC, IT networking, LAN/WAN infrastructure, website & app development, IT support & solar solutions in Silchar, Cachar & Barak Valley.',
+        speakableSelectors: ['h1', '.ne-hero-light__sub', '.ne-service-card__title'],
+      }),
       {
         '@type': 'ImageGallery',
         '@id': `${SITE.url}/#work-gallery`,
@@ -223,19 +227,19 @@ export default function HomePage() {
               <div className="ne-hero-light__inner">
                 <Reveal variant="up" immediate delay={0}>
                   <Eyebrow align="left" className="ne-hero-eyebrow">
-                    YOUR LOCAL TECHNOLOGY PARTNER · SILCHAR, ASSAM
+                    CCTV &amp; IT NETWORKING PARTNER · SILCHAR, ASSAM
                   </Eyebrow>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.04}>
                   <h1 className="ne-hero-light__h1">
-                    Technology Solutions.{' '}
-                    <span className="ne-hero-light__accent">Built Around Your Business.</span>
+                    CCTV, IT Networking &amp; Tech Solutions.{' '}
+                    <span className="ne-hero-light__accent">Silchar, Assam.</span>
                   </h1>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.08}>
                   <p className="ne-hero-light__sub">
-                    Reliable IT infrastructure, CCTV security, web &amp; mobile apps, and solar
-                    installations from one local Silchar engineering team.
+                    Professional CCTV camera installation &amp; AMC, LAN/WAN IT networking, web &amp;
+                    mobile apps, IT support, and solar systems from our Rangirkhari, Silchar team.
                   </p>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.12}>
@@ -338,9 +342,12 @@ export default function HomePage() {
             ))}
           </Stagger>
 
-          <div className="ne-section-cta">
+          <div className="ne-section-cta" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
             <Button href="/services" variant="primary" className="ds-btn--pill">
               View All Services →
+            </Button>
+            <Button href="/blog" variant="secondary" className="ds-btn--pill">
+              Read CCTV &amp; IT Guides
             </Button>
           </div>
         </div>
@@ -500,14 +507,29 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div data-stagger-item="">
+                  <div className="ne-contact-meta__lbl">WhatsApp</div>
+                  <div className="ne-contact-meta__val">
+                    <a
+                      href={SITE.whatsappDefaultUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-wa-cta="home-contact-meta"
+                    >
+                      Chat on WhatsApp →
+                    </a>
+                  </div>
+                </div>
+                <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Email</div>
                   <div className="ne-contact-meta__val">
                     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   </div>
                 </div>
                 <div data-stagger-item="">
-                  <div className="ne-contact-meta__lbl">Office</div>
-                  <div className="ne-contact-meta__val">{SITE.address.shortStreet}</div>
+                  <div className="ne-contact-meta__lbl">Office &amp; Coverage</div>
+                  <div className="ne-contact-meta__val">
+                    {SITE.address.shortStreet} · Serving Silchar, Cachar &amp; Barak Valley
+                  </div>
                 </div>
                 <div data-stagger-item="">
                   <div className="ne-contact-meta__lbl">Hours</div>

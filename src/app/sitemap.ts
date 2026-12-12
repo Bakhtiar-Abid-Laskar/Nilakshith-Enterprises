@@ -6,23 +6,8 @@ import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
 function getBlogLastModified(post: BlogPost, fallback: Date): Date {
-  for (const node of post.jsonLd) {
-    const graph = node['@graph'];
-    if (Array.isArray(graph)) {
-      for (const item of graph) {
-        if (
-          item &&
-          typeof item === 'object' &&
-          'dateModified' in item &&
-          typeof (item as { dateModified?: unknown }).dateModified === 'string'
-        ) {
-          const parsed = new Date((item as { dateModified: string }).dateModified);
-          if (!Number.isNaN(parsed.getTime())) return parsed;
-        }
-      }
-    }
-  }
-  return fallback;
+  const parsed = new Date(post.modifiedDate);
+  return Number.isNaN(parsed.getTime()) ? fallback : parsed;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

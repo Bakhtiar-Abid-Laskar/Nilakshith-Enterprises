@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'Nilakshith Enterprise',
   shortName: 'Nilakshith',
-  tagline: 'IT | Security | Web | Solar',
-  url: 'https://www.nilakshithenterprise.com',
+  tagline: 'CCTV • IT Networking • Web • Solar',
+  url: 'https://nilakshithenterprise.com',
   phone: '+919706817032',
   phoneDisplay: '+91 97068 17032',
   whatsappNumber: '919706817032',
@@ -13,7 +13,7 @@ export const SITE = {
   gstin: '18AMXPD3978P1ZV',
   foundingYear: '2022',
   entitySummary:
-    'Founded in 2022, backed by 10+ years of field engineering experience, Nilakshith Enterprise (Rangirkhari, Silchar, Assam 788005) serves 500+ customers across IT network infrastructure, CCTV security surveillance, website and mobile app development, IT support & AMC, and solar energy solutions.',
+    'Founded in 2022 and backed by 10+ years of field engineering experience, Nilakshith Enterprise (Rangirkhari, Silchar, Assam 788005) serves 500+ customers across CCTV camera installation & AMC, IT network infrastructure (LAN/WAN, fiber & enterprise Wi-Fi), IT support, website & mobile app development, and solar energy solutions in Silchar, Cachar, and Barak Valley.',
   address: {
     street: 'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari',
     shortStreet: 'Kathal Road, Rangirkhari, Silchar, Assam 788005',

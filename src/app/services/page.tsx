@@ -16,17 +16,23 @@ import { IndexLabel } from '@/components/ui/IndexLabel';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
-import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  buildBreadcrumbNode,
+  buildLocalBusinessNode,
+  buildWebPageNode,
+  buildWebsiteNode,
+} from '@/lib/jsonld';
 
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'IT, Security, Web, App & Solar Services | Nilakshith',
+  title: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith',
   description:
-    'Explore 6 engineering services in Silchar & Barak Valley: Network Infrastructure, CCTV, Website Design, Mobile Apps, IT Support & Solar Energy.',
-  ogTitle: 'IT, Security, Web & Solar Services in Silchar | Nilakshith Enterprise',
+    'Explore 6 verified services in Silchar & Barak Valley: CCTV installation & AMC, IT networking (LAN/WAN), IT support, website design, mobile apps & solar energy.',
+  ogTitle: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith Enterprise',
   ogDescription:
-    'Network Infrastructure, CCTV & Security Surveillance, Website Design & Development, Mobile Apps, IT Support, and Solar Energy Solutions in Silchar and Barak Valley.',
+    'CCTV camera installation & AMC, IT network infrastructure, IT support, website & mobile app development, and solar energy solutions in Silchar and Barak Valley.',
   path: '/services',
 });
 
@@ -35,8 +41,16 @@ export default function ServicesHubPage() {
     '@context': 'https://schema.org',
     '@graph': [
       buildLocalBusinessNode(),
+      buildWebsiteNode(),
+      buildWebPageNode({
+        url: `${SITE.url}/services`,
+        name: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith',
+        description:
+          'Explore 6 verified services in Silchar & Barak Valley: CCTV installation & AMC, IT networking (LAN/WAN), IT support, website design, mobile apps & solar energy.',
+        type: 'CollectionPage',
+      }),
       buildBreadcrumbNode([
-        { name: 'Home', url: SITE.url },
+        { name: 'Home', url: `${SITE.url}/` },
         { name: 'Services', url: `${SITE.url}/services` },
       ]),
       {
@@ -66,8 +80,8 @@ export default function ServicesHubPage() {
           />
         }
         eyebrow="ALL SOLUTIONS · 01–06"
-        title="IT, Security, Web & Solar Solutions in Silchar"
-        description="Six specialized engineering and digital disciplines for homes, offices, and institutions across Barak Valley."
+        title="CCTV, IT Networking, Web & Solar Services in Silchar"
+        description="Six specialized engineering and digital services for homes, shops, offices, and institutions across Silchar, Cachar, and Barak Valley."
       />
 
       <StripeBand variant="hero-base" />
@@ -153,6 +167,9 @@ export default function ServicesHubPage() {
             </Button>
             <Button href="/projects" variant="secondary" compact>
               View Verified Installations
+            </Button>
+            <Button href="/blog" variant="secondary" compact>
+              Read CCTV &amp; IT Guides
             </Button>
             <Button href={SITE.address.mapsUrl} variant="secondary" compact external>
               Open Office on Google Maps ↗

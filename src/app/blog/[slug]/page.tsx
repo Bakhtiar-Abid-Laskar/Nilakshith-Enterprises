@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import '@/styles/pages.css';
 import { BlogProgressBar } from '@/components/BlogProgressBar';
 import { Reveal } from '@/components/motion/Reveal';
+import { ConvergingCta } from '@/components/ui/ConvergingCta';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/content/blog';
+import { SITE } from '@/content/site';
 import { JsonLd } from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -26,6 +28,7 @@ export async function generateMetadata({
     ogTitle: post.ogTitle,
     ogDescription: post.ogDesc,
     type: 'article',
+    imageUrl: `${SITE.url}/images/og-nilakshith.webp`,
   });
 }
 
@@ -64,13 +67,19 @@ export default async function BlogPostPage({
           }}
         >
           <span className="ds-spec-caption">ESTIMATED READING TIME · {readMins} MIN</span>
-          <span className="ds-spec-caption">Nilakshith Enterprise Technical Team</span>
+          <span className="ds-spec-caption">Nilakshith Enterprise Engineering Team</span>
         </div>
 
         <Reveal variant="up" immediate delay={0}>
           <div dangerouslySetInnerHTML={{ __html: post.mainHtml }} />
         </Reveal>
       </div>
+
+      <ConvergingCta
+        title={`Need Help With ${post.relatedServiceLabel}?`}
+        subtitle="Speak with our Rangirkhari, Silchar team for an on-site survey and itemized quotation."
+        ctaHref={`/contact?service=${post.relatedServiceSlug}`}
+      />
     </main>
   );
 }

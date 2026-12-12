@@ -1,28 +1,28 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { subscribeScroll } from '@/hooks/useScrollProgress';
 
 export function BlogProgressBar() {
-  const [pct, setPct] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - window.innerHeight;
-      if (total <= 0) return;
-      setPct(Math.min(Math.max((window.scrollY / total) * 100, 0), 100));
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const supportsScrollTimeline =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('animation-timeline', 'scroll()');
+    if (supportsScrollTimeline) return;
+
+    return subscribeScroll((snap) => {
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleX(${snap.progress})`;
+      }
+    });
   }, []);
 
   return (
     <div className="ne-reading-progress" aria-hidden="true">
-      <div
-        className="ne-reading-progress__fill"
-        style={{ transform: `scaleX(${pct / 100})` }}
-      />
+      <div ref={fillRef} className="ne-reading-progress__fill" />
     </div>
   );
 }

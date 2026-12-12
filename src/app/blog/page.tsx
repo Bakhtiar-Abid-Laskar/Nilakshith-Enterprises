@@ -101,7 +101,7 @@ export default function BlogIndexPage() {
           <Stagger alternating className="ne-grid-2">
             {BLOG_INDEX_CARDS.map((post, idx) => (
               <div key={post.href} data-stagger-item="">
-                <article className="ds-card-spec spec-frame" style={{ height: '100%' }}>
+                <article className="ds-card-spec ne-blog-card" style={{ height: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span className="ds-spec-caption" style={{ color: 'var(--blue-600)' }}>
                       0{idx + 1} · {post.tag}
@@ -117,7 +117,10 @@ export default function BlogIndexPage() {
                     {post.desc}
                   </p>
                   <Link href={post.href} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
-                    Read guide →
+                    <span>Read guide</span>
+                    <span className="ne-blog-card__arrow" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </article>
               </div>

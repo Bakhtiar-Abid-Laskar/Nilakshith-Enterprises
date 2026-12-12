@@ -9,8 +9,6 @@ import {
 } from '@/components/illustrations/IsometricIllustrations';
 import { ServiceHero } from '@/components/sections/ServiceHero';
 import { HeadingReveal } from '@/components/motion/HeadingReveal';
-import { HorizontalGallery } from '@/components/motion/HorizontalGallery';
-import { Magnetic } from '@/components/motion/Magnetic';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger } from '@/components/motion/Stagger';
 import { TimelineProcess } from '@/components/motion/TimelineProcess';
@@ -98,22 +96,18 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         description={service.heroIntro}
         actions={
           <>
-            <Magnetic>
-              <Button href={`/contact?service=${service.querySlug}`} variant="primary">
-                Get a Free {service.shortName} Quote
-              </Button>
-            </Magnetic>
-            <Magnetic>
-              <Button
-                href={SITE.whatsappDefaultUrl}
-                external
-                variant="whatsapp"
-                data-wa-cta={`service-${service.slug}`}
-              >
-                <WhatsAppIcon size={18} />
-                <span>WhatsApp Us</span>
-              </Button>
-            </Magnetic>
+            <Button href={`/contact?service=${service.querySlug}`} variant="primary">
+              Get a Free {service.shortName} Quote
+            </Button>
+            <Button
+              href={SITE.whatsappDefaultUrl}
+              external
+              variant="whatsapp"
+              data-wa-cta={`service-${service.slug}`}
+            >
+              <WhatsAppIcon size={18} />
+              <span>WhatsApp Us</span>
+            </Button>
           </>
         }
         illustration={
@@ -224,11 +218,9 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                   and Barak Valley.
                 </p>
                 <div style={{ marginTop: '18px' }}>
-                  <Magnetic>
-                    <Button href="/contact?service=cctv-security" variant="inverse" compact>
-                      Enquire About CCTV AMC
-                    </Button>
-                  </Magnetic>
+                  <Button href="/contact?service=cctv-security" variant="inverse" compact>
+                    Enquire About CCTV AMC
+                  </Button>
                 </div>
               </DashedFrame>
             </Reveal>
@@ -387,7 +379,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
             </h2>
           </HeadingReveal>
 
-          <HorizontalGallery>
+          <div className="ne-related-services-grid">
             {relatedServices.map((rel, idx) => (
               <ServiceCard
                 key={rel.slug}
@@ -399,7 +391,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 actionLabel="Explore service"
               />
             ))}
-          </HorizontalGallery>
+          </div>
         </div>
       </section>
 

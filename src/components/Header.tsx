@@ -1,12 +1,13 @@
 'use client';
 
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { hasCertificates } from '@/content/certificates';
 import { hasProjects } from '@/content/projects';
 
 const SERVICE_LINKS = [
@@ -21,7 +22,7 @@ const SERVICE_LINKS = [
 
 export function Header() {
   const pathname = usePathname() || '/';
-  const { isScrolled: scrolled, direction, scrollY } = useScrollProgress(24);
+  const { isScrolled: scrolled, direction, isPastSecondary } = useScrollProgress(24, 140);
   const reducedMotion = useReducedMotion();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [servicesExpanded, setServicesExpanded] = useState<boolean>(false);
@@ -33,7 +34,7 @@ export function Header() {
   const hiddenOnScroll =
     scrolled &&
     direction === 'down' &&
-    scrollY > 140 &&
+    isPastSecondary &&
     !menuOpen &&
     !dropdownOpen &&
     !reducedMotion;
@@ -179,15 +180,15 @@ export function Header() {
   }, [menuOpen, closeMenu]);
 
   const showProjectsLink = hasProjects();
+  const showCertificationsLink = hasCertificates();
   const hubLink = SERVICE_LINKS[0];
   const gridServices = SERVICE_LINKS.slice(1);
 
   return (
     <>
       <header
-        className={`ne-header${scrolled ? ' is-scrolled' : ''}${
-          hiddenOnScroll ? ' is-hidden' : ''
-        }`}
+        className={`ne-header${scrolled ? ' is-scrolled' : ''}${hiddenOnScroll ? ' is-hidden' : ''
+          }`}
       >
         <nav className="ne-header__inner" aria-label="Main navigation">
           <Link href="/" className="ne-header__logo">
@@ -284,6 +285,18 @@ export function Header() {
               </li>
             )}
 
+            {showCertificationsLink && (
+              <li className="ne-nav__item">
+                <Link
+                  href="/certifications"
+                  className={`ne-nav__link${isActive('/certifications') ? ' is-active' : ''}`}
+                  aria-current={isActive('/certifications') ? 'page' : undefined}
+                >
+                  Certifications
+                </Link>
+              </li>
+            )}
+
             <li className="ne-nav__item">
               <Link
                 href="/about"
@@ -330,190 +343,201 @@ export function Header() {
         </nav>
       </header>
 
-      <MotionConfig reducedMotion="user">
-        <AnimatePresence>
-          {menuOpen && (
-            <>
-              <motion.div
-                key="mobile-backdrop"
-                className="ne-mobile-backdrop"
-                aria-hidden="true"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reducedMotion ? 0.1 : 0.2, ease: [0.23, 1, 0.32, 1] }}
-                onClick={() => closeMenu(true)}
-              />
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <m.div
+              key="mobile-backdrop"
+              className="ne-mobile-backdrop"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0.1 : 0.2, ease: [0.23, 1, 0.32, 1] }}
+              onClick={() => closeMenu(true)}
+            />
 
-              <motion.div
-                key="mobile-drawer"
-                id="ne-mobile-drawer"
-                ref={drawerRef}
-                className="ne-mobile-drawer"
-                role="dialog"
-                aria-modal="true"
-                aria-label="Mobile navigation"
-                initial={reducedMotion ? { opacity: 0 } : { x: '100%' }}
-                animate={reducedMotion ? { opacity: 1 } : { x: 0 }}
-                exit={reducedMotion ? { opacity: 0 } : { x: '100%' }}
-                transition={{ duration: reducedMotion ? 0.12 : 0.24, ease: [0.23, 1, 0.32, 1] }}
-              >
-                <div className="ne-mobile-drawer__head">
-                  <span className="ne-mobile-drawer__title">Menu</span>
-                  <button
-                    ref={closeBtnRef}
-                    type="button"
-                    className="ne-mobile-drawer__close"
-                    aria-label="Close menu"
-                    onClick={() => closeMenu(true)}
+            <m.div
+              key="mobile-drawer"
+              id="ne-mobile-drawer"
+              ref={drawerRef}
+              className="ne-mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={reducedMotion ? { opacity: 0 } : { x: '100%' }}
+              animate={reducedMotion ? { opacity: 1 } : { x: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { x: '100%' }}
+              transition={{ duration: reducedMotion ? 0.12 : 0.24, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <div className="ne-mobile-drawer__head">
+                <span className="ne-mobile-drawer__title">Menu</span>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  className="ne-mobile-drawer__close"
+                  aria-label="Close menu"
+                  onClick={() => closeMenu(true)}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <nav className="ne-mobile-drawer__body" aria-label="Mobile links">
+                <ul className="ne-mobile-drawer__list" role="list">
+                  <li>
+                    <Link
+                      href="/"
+                      className={`ne-mobile-drawer__link${isActive('/') ? ' is-active' : ''}`}
+                      aria-current={isActive('/') ? 'page' : undefined}
+                      onClick={() => closeMenu(false)}
                     >
-                      <path d="M18 6 6 18" />
-                      <path d="m6 6 12 12" />
-                    </svg>
-                  </button>
-                </div>
+                      <span>Home</span>
+                    </Link>
+                  </li>
 
-                <nav className="ne-mobile-drawer__body" aria-label="Mobile links">
-                  <ul className="ne-mobile-drawer__list" role="list">
-                    <li>
-                      <Link
-                        href="/"
-                        className={`ne-mobile-drawer__link${isActive('/') ? ' is-active' : ''}`}
-                        aria-current={isActive('/') ? 'page' : undefined}
-                        onClick={() => closeMenu(false)}
-                      >
-                        <span>Home</span>
-                      </Link>
-                    </li>
+                  <li>
+                    <Link
+                      href="/about"
+                      className={`ne-mobile-drawer__link${isActive('/about') ? ' is-active' : ''}`}
+                      aria-current={isActive('/about') ? 'page' : undefined}
+                      onClick={() => closeMenu(false)}
+                    >
+                      <span>About</span>
+                    </Link>
+                  </li>
 
-                    <li>
-                      <Link
-                        href="/about"
-                        className={`ne-mobile-drawer__link${isActive('/about') ? ' is-active' : ''}`}
-                        aria-current={isActive('/about') ? 'page' : undefined}
-                        onClick={() => closeMenu(false)}
+                  <li>
+                    <button
+                      type="button"
+                      className={`ne-mobile-drawer__link ne-mobile-drawer__accordion${isServicesActive ? ' is-active' : ''}`}
+                      aria-expanded={servicesExpanded}
+                      aria-controls="ne-mobile-services-submenu"
+                      onClick={() => setServicesExpanded((prev) => !prev)}
+                    >
+                      <span>Services</span>
+                      <svg
+                        className={`ne-mobile-drawer__chevron${servicesExpanded ? ' is-open' : ''}`}
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
                       >
-                        <span>About</span>
-                      </Link>
-                    </li>
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
 
-                    <li>
-                      <button
-                        type="button"
-                        className={`ne-mobile-drawer__link ne-mobile-drawer__accordion${isServicesActive ? ' is-active' : ''}`}
-                        aria-expanded={servicesExpanded}
-                        aria-controls="ne-mobile-services-submenu"
-                        onClick={() => setServicesExpanded((prev) => !prev)}
-                      >
-                        <span>Services</span>
-                        <svg
-                          className={`ne-mobile-drawer__chevron${servicesExpanded ? ' is-open' : ''}`}
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-
-                      <div
-                        id="ne-mobile-services-submenu"
-                        className={`ne-mobile-drawer__submenu${servicesExpanded ? ' is-open' : ''}`}
-                        hidden={!servicesExpanded}
-                      >
-                        <div className="ne-mobile-drawer__services">
-                          {SERVICE_LINKS.map((item) => (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              className={`ne-mobile-drawer__sublink${isActive(item.href) ? ' is-active' : ''}`}
-                              aria-current={isActive(item.href) ? 'page' : undefined}
-                              onClick={() => closeMenu(false)}
+                    <div
+                      id="ne-mobile-services-submenu"
+                      className={`ne-mobile-drawer__submenu${servicesExpanded ? ' is-open' : ''}`}
+                      hidden={!servicesExpanded}
+                    >
+                      <div className="ne-mobile-drawer__services">
+                        {SERVICE_LINKS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`ne-mobile-drawer__sublink${isActive(item.href) ? ' is-active' : ''}`}
+                            aria-current={isActive(item.href) ? 'page' : undefined}
+                            onClick={() => closeMenu(false)}
+                          >
+                            <span
+                              className="ds-mono"
+                              style={{ color: 'var(--steel-600)', fontSize: '0.75rem' }}
                             >
-                              <span
-                                className="ds-mono"
-                                style={{ color: 'var(--steel-600)', fontSize: '0.75rem' }}
-                              >
-                                [{item.idx}]
-                              </span>
-                              <span>{item.label}</span>
-                            </Link>
-                          ))}
-                        </div>
+                              [{item.idx}]
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        ))}
                       </div>
-                    </li>
+                    </div>
+                  </li>
 
-                    {showProjectsLink && (
-                      <li>
-                        <Link
-                          href="/projects"
-                          className={`ne-mobile-drawer__link${isActive('/projects') ? ' is-active' : ''}`}
-                          aria-current={isActive('/projects') ? 'page' : undefined}
-                          onClick={() => closeMenu(false)}
-                        >
-                          <span>Projects</span>
-                        </Link>
-                      </li>
-                    )}
-
+                  {showProjectsLink && (
                     <li>
                       <Link
-                        href="/blog"
-                        className={`ne-mobile-drawer__link${isActive('/blog') ? ' is-active' : ''}`}
-                        aria-current={isActive('/blog') ? 'page' : undefined}
+                        href="/projects"
+                        className={`ne-mobile-drawer__link${isActive('/projects') ? ' is-active' : ''}`}
+                        aria-current={isActive('/projects') ? 'page' : undefined}
                         onClick={() => closeMenu(false)}
                       >
-                        <span>Blog</span>
+                        <span>Projects</span>
                       </Link>
                     </li>
+                  )}
 
+                  {showCertificationsLink && (
                     <li>
                       <Link
-                        href="/contact"
-                        className={`ne-mobile-drawer__link${isActive('/contact') ? ' is-active' : ''}`}
-                        aria-current={isActive('/contact') ? 'page' : undefined}
+                        href="/certifications"
+                        className={`ne-mobile-drawer__link${isActive('/certifications') ? ' is-active' : ''}`}
+                        aria-current={isActive('/certifications') ? 'page' : undefined}
                         onClick={() => closeMenu(false)}
                       >
-                        <span>Contact</span>
+                        <span>Certifications</span>
                       </Link>
                     </li>
-                  </ul>
-                </nav>
+                  )}
 
-                <div className="ne-mobile-drawer__footer">
-                  <Link
-                    href="/contact"
-                    className="ds-btn ds-btn--primary ds-btn--pill"
-                    style={{ width: '100%' }}
-                    onClick={() => closeMenu(false)}
-                  >
-                    Request Quote
-                  </Link>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-      </MotionConfig>
+                  <li>
+                    <Link
+                      href="/blog"
+                      className={`ne-mobile-drawer__link${isActive('/blog') ? ' is-active' : ''}`}
+                      aria-current={isActive('/blog') ? 'page' : undefined}
+                      onClick={() => closeMenu(false)}
+                    >
+                      <span>Blog</span>
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link
+                      href="/contact"
+                      className={`ne-mobile-drawer__link${isActive('/contact') ? ' is-active' : ''}`}
+                      aria-current={isActive('/contact') ? 'page' : undefined}
+                      onClick={() => closeMenu(false)}
+                    >
+                      <span>Contact</span>
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+
+              <div className="ne-mobile-drawer__footer">
+                <Link
+                  href="/contact"
+                  className="ds-btn ds-btn--primary ds-btn--pill"
+                  style={{ width: '100%' }}
+                  onClick={() => closeMenu(false)}
+                >
+                  Request Quote
+                </Link>
+              </div>
+            </m.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -6,7 +6,6 @@ import {
   type ServiceIllustrationKey,
 } from '@/components/illustrations/IsometricIllustrations';
 import { ImageReveal } from '@/components/motion/ImageReveal';
-import { Magnetic } from '@/components/motion/Magnetic';
 import { Stagger } from '@/components/motion/Stagger';
 import { ServiceHero } from '@/components/sections/ServiceHero';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
@@ -100,16 +99,12 @@ export default function ServicesHubPage() {
                       {service.cardSummary}
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
-                      <Magnetic>
-                        <Button href={`/${service.slug}`} variant="primary" compact>
-                          Explore {service.shortName} →
-                        </Button>
-                      </Magnetic>
-                      <Magnetic>
-                        <Button href={`/contact?service=${service.querySlug}`} variant="secondary" compact>
-                          Request Quote
-                        </Button>
-                      </Magnetic>
+                      <Button href={`/${service.slug}`} variant="primary" compact>
+                        Explore {service.shortName} →
+                      </Button>
+                      <Button href={`/contact?service=${service.querySlug}`} variant="secondary" compact>
+                        Request Quote
+                      </Button>
                     </div>
                   </div>
                 </DashedFrame>

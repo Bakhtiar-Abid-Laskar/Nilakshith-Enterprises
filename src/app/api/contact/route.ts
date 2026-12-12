@@ -1,5 +1,12 @@
+import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { CONTACT_FORM_FIELDS, GOOGLE_FORM_URL } from '@/content/contactFormFields';
+import {
+  buildGoogleFormParams,
+  GOOGLE_FORM_RESPONSE_URL,
+  GOOGLE_FORM_TIMEOUT_MS,
+  normalizeEnquiryBody,
+  sanitizeInput,
+} from '@/lib/googleForm';
 import { SITE } from '@/content/site';
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -22,12 +29,29 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-function sanitize(val: unknown, maxLen = 500): string {
-  if (typeof val !== 'string') return '';
-  return val.trim().slice(0, maxLen);
+async function postToGoogleFormWithRetry(
+  url: string,
+  encodedBody: string
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodedBody,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(GOOGLE_FORM_TIMEOUT_MS),
+      });
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError;
 }
 
 export async function POST(req: NextRequest) {
+  const requestId = crypto.randomUUID().slice(0, 8);
   const forwardedFor = req.headers.get('x-forwarded-for') || '';
   const clientIp = forwardedFor.split(',')[0]?.trim() || 'unknown';
 
@@ -51,7 +75,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Invalid JSON payload.' }, { status: 400 });
   }
 
-  if (sanitize(body.website_url, 100) !== '') {
+  if (sanitizeInput(body.website_url, 100) !== '') {
     return NextResponse.json({ ok: false, error: 'Invalid submission.' }, { status: 400 });
   }
 
@@ -63,34 +87,20 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const name = sanitize(body[CONTACT_FORM_FIELDS.name], 120);
-  const phone = sanitize(body[CONTACT_FORM_FIELDS.phone], 30);
-  const email = sanitize(body[CONTACT_FORM_FIELDS.email], 150);
-  const service = sanitize(body[CONTACT_FORM_FIELDS.service], 100);
-  const cctvCameras = sanitize(body[CONTACT_FORM_FIELDS.cctvCameras], 50);
-  const cctvRequirements = sanitize(body[CONTACT_FORM_FIELDS.cctvRequirements], 500);
-  const serviceDetails = sanitize(body[CONTACT_FORM_FIELDS.serviceDetails], 1000);
-  const address = sanitize(body[CONTACT_FORM_FIELDS.address], 300);
-  const area = sanitize(body[CONTACT_FORM_FIELDS.area], 120);
-  const pincode = sanitize(body[CONTACT_FORM_FIELDS.pincode], 20);
-  const district = sanitize(body[CONTACT_FORM_FIELDS.district], 80) || 'Cachar (Silchar)';
-  const state = sanitize(body[CONTACT_FORM_FIELDS.state], 40) || 'Assam';
-  const timeSlot = sanitize(body[CONTACT_FORM_FIELDS.timeSlot], 80);
-  const referral = sanitize(body[CONTACT_FORM_FIELDS.referral], 80);
-  const newCustomer = sanitize(body[CONTACT_FORM_FIELDS.newCustomer], 80);
+  const fields = normalizeEnquiryBody(body);
 
   const errors: Record<string, string> = {};
-  if (name.length < 2) {
+  if (fields.name.length < 2) {
     errors.name = 'Please enter your full name (at least 2 characters).';
   }
-  const digits = phone.replace(/\D/g, '');
+  const digits = fields.phone.replace(/\D/g, '');
   if (!(digits.length === 10 || (digits.length === 12 && digits.startsWith('91')))) {
     errors.phone = 'Please enter a valid 10-digit Indian phone number.';
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
     errors.email = 'Please enter a valid email address.';
   }
-  if (!service) {
+  if (!fields.googleServiceOption) {
     errors.service = 'Please select a service.';
   }
 
@@ -101,30 +111,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const params = new URLSearchParams();
-  params.set(CONTACT_FORM_FIELDS.name, name);
-  params.set(CONTACT_FORM_FIELDS.phone, phone);
-  if (email) params.set(CONTACT_FORM_FIELDS.email, email);
-  params.set(CONTACT_FORM_FIELDS.service, service);
-  if (cctvCameras) params.set(CONTACT_FORM_FIELDS.cctvCameras, cctvCameras);
-  if (cctvRequirements) params.set(CONTACT_FORM_FIELDS.cctvRequirements, cctvRequirements);
-  if (serviceDetails) params.set(CONTACT_FORM_FIELDS.serviceDetails, serviceDetails);
-  if (address) params.set(CONTACT_FORM_FIELDS.address, address);
-  if (area) params.set(CONTACT_FORM_FIELDS.area, area);
-  if (pincode) params.set(CONTACT_FORM_FIELDS.pincode, pincode);
-  params.set(CONTACT_FORM_FIELDS.district, district);
-  params.set(CONTACT_FORM_FIELDS.state, state);
-  if (timeSlot) params.set(CONTACT_FORM_FIELDS.timeSlot, timeSlot);
-  if (referral) params.set(CONTACT_FORM_FIELDS.referral, referral);
-  if (newCustomer) params.set(CONTACT_FORM_FIELDS.newCustomer, newCustomer);
+  const params = buildGoogleFormParams(fields);
 
   try {
-    const gfRes = await fetch(GOOGLE_FORM_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: params.toString(),
-    });
-    if (!gfRes.ok && gfRes.status >= 400) {
+    const gfRes = await postToGoogleFormWithRetry(GOOGLE_FORM_RESPONSE_URL, params.toString());
+    const accepted =
+      (gfRes.status >= 200 && gfRes.status < 400) || gfRes.type === 'opaqueredirect';
+
+    if (!accepted) {
+      console.error(`[api/contact] id=${requestId} status=${gfRes.status}`);
       return NextResponse.json(
         {
           ok: false,
@@ -133,8 +128,11 @@ export async function POST(req: NextRequest) {
         { status: 502 }
       );
     }
+
+    console.info(`[api/contact] id=${requestId} status=${gfRes.status}`);
     return NextResponse.json({ ok: true });
   } catch {
+    console.error(`[api/contact] id=${requestId} status=network_error`);
     return NextResponse.json(
       {
         ok: false,

@@ -1,23 +1,26 @@
 export const MOTION = {
   durations: {
+    press: 0.12,
     instant: 0.12,
-    fast: 0.18,
-    base: 0.28,
-    slow: 0.38,
-    wipe: 0.42,
-    counter: 0.85,
+    fast: 0.16,
+    base: 0.24,
+    wipe: 0.38,
+    slow: 0.48,
+    counter: 0.8,
   },
   ease: {
     /** Emil Kowalski crisp UI ease-out */
     out: [0.23, 1, 0.32, 1] as const,
+    drawerEase: [0.32, 0.72, 0, 1] as const,
     css: 'cubic-bezier(0.23, 1, 0.32, 1)',
     drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',
   },
   stagger: {
     tight: 0.04,
-    base: 0.06,
-    strip: 0.05,
-    item: 0.07,
+    base: 0.04,
+    strip: 0.045,
+    item: 0.04,
+    maxDelay: 0.24,
   },
   distances: {
     desktopY: 16,
@@ -26,7 +29,7 @@ export const MOTION = {
   },
   viewport: {
     once: true,
-    amount: 0.15,
+    amount: 0.12,
   },
   stripColors: [
     'var(--stripe-1)',
@@ -40,4 +43,9 @@ export const MOTION = {
 export function getStripAccentColor(index: number): string {
   const palette = MOTION.stripColors;
   return palette[Math.abs(index) % palette.length];
+}
+
+/** True during SSR and in real browsers; false in jsdom test environments lacking IO. */
+export function hasBrowserIntersectionObserver(): boolean {
+  return typeof window === 'undefined' || typeof IntersectionObserver !== 'undefined';
 }

@@ -9,7 +9,7 @@ export const SITE = {
   whatsappBaseUrl: 'https://wa.me/919706817032',
   whatsappDefaultUrl:
     'https://wa.me/919706817032?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.',
-  email: 'info@nilakshithenterprise.com',
+  email: 'nilakshithenterprise@gmail.com',
   gstin: '18AMXPD3978P1ZV',
   foundingYear: '2022',
   entitySummary:

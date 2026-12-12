@@ -22,6 +22,7 @@ import {
 } from '@/components/illustrations/IsometricIllustrations';
 import { Counter } from '@/components/motion/Counter';
 import { ImageReveal } from '@/components/motion/ImageReveal';
+import { ProcessSignalTrack } from '@/components/motion/ProcessSignalTrack';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger } from '@/components/motion/Stagger';
 import { Button } from '@/components/ui/Button';
@@ -221,7 +222,9 @@ export default function HomePage() {
             <div className="ne-hero-light__grid">
               <div className="ne-hero-light__inner">
                 <Reveal variant="up" immediate delay={0}>
-                  <Eyebrow align="left">YOUR LOCAL TECHNOLOGY PARTNER · SILCHAR, ASSAM</Eyebrow>
+                  <Eyebrow align="left" className="ne-hero-eyebrow">
+                    YOUR LOCAL TECHNOLOGY PARTNER · SILCHAR, ASSAM
+                  </Eyebrow>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.04}>
                   <h1 className="ne-hero-light__h1">
@@ -237,11 +240,17 @@ export default function HomePage() {
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.12}>
                   <div className="ne-hero-actions">
-                    <Button href="/contact" variant="primary" className="ds-btn--pill">
-                      Request a Quote
+                    <Button href="/contact" variant="primary" className="ds-btn--pill ne-hero-cta">
+                      <span>Request a Quote</span>
+                      <span className="ne-hero-cta__arrow" aria-hidden="true">
+                        →
+                      </span>
                     </Button>
-                    <Button href="#services" variant="secondary" className="ds-btn--pill">
-                      Explore Services
+                    <Button href="#services" variant="secondary" className="ds-btn--pill ne-hero-cta">
+                      <span>Explore Services</span>
+                      <span className="ne-hero-cta__arrow" aria-hidden="true">
+                        →
+                      </span>
                     </Button>
                   </div>
                 </Reveal>
@@ -413,6 +422,8 @@ export default function HomePage() {
             id="process-heading"
           />
 
+          <ProcessSignalTrack />
+
           <Stagger className="ne-process-4step">
             {PROCESS_STEPS.map((item) => (
               <article key={item.step} className="ne-process-4step__card">
@@ -509,7 +520,7 @@ export default function HomePage() {
                 </div>
               </Stagger>
 
-              <ImageReveal>
+              <ImageReveal curtain={false}>
                 <ConsentIframe
                   src={SITE.address.mapsEmbedUrl}
                   title="Nilakshith Enterprise Service Area Map"

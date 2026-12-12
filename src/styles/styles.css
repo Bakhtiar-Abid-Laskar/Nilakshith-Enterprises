@@ -79,9 +79,9 @@
   --radius-pill: 9999px;
 
   /* --- TRANSITIONS --- */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-base: 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-slow: 480ms cubic-bezier(0.23, 1, 0.32, 1);
   --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* --- LAYOUT --- */
@@ -260,7 +260,7 @@ ol {
   font-weight: 600;
   font-size: var(--text-base);
   border-radius: var(--radius-pill);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--dur-press, 120ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow var(--transition-fast);
   cursor: pointer;
   border: 2px solid transparent;
   text-align: center;
@@ -339,66 +339,6 @@ ol {
 
 .btn--full {
   width: 100%;
-}
-
-/* ============================================================
-   PRELOADER (Visually Clean Redesign)
-   ============================================================ */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 100000;
-  background-color: var(--color-bg-page);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 300ms ease;
-}
-
-.preloader.loaded {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.preloader__label {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: var(--text-xs);
-  color: var(--color-brand);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.preloader__line-track {
-  width: 160px;
-  height: 2px;
-  background-color: var(--color-border);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-
-.preloader__line {
-  height: 100%;
-  width: 100%;
-  background-color: var(--color-brand);
-  transform-origin: left;
-  animation: preloader-bar 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes preloader-bar {
-  0% {
-    transform: scaleX(0);
-  }
-
-  70% {
-    transform: scaleX(0.8);
-  }
-
-  100% {
-    transform: scaleX(1);
-  }
 }
 
 /* ============================================================
@@ -543,7 +483,7 @@ header {
   padding: 9px 18px;
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 10px rgba(37, 211, 102, 0.25);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
 }
 
 .navbar__cta-btn:hover {
@@ -673,204 +613,6 @@ header {
 
   .nav-toggle {
     display: flex;
-  }
-}
-
-/* ============================================================
-   PAGE LOAD SEQUENCES
-   ============================================================ */
-.animate-load {
-  animation-duration: 500ms;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  animation-fill-mode: both;
-}
-
-/* Nav slide down */
-.header-slide-down {
-  animation-name: nav-slide-down;
-  animation-delay: 100ms;
-}
-
-@keyframes nav-slide-down {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* Hero elements load sequence */
-.hero-eyebrow-fade-up {
-  animation-name: fade-up-anim;
-  animation-delay: 300ms;
-}
-
-.hero-title-line1-fade-up {
-  animation-name: fade-up-anim;
-  animation-delay: 450ms;
-}
-
-.hero-title-line2-fade-up {
-  animation-name: fade-up-anim;
-  animation-delay: 600ms;
-}
-
-.hero-subtext-fade-in {
-  animation-name: fade-in-anim;
-  animation-delay: 750ms;
-}
-
-.hero-cta-scale-in {
-  animation-name: scale-in-anim;
-  animation-delay: 900ms;
-}
-
-.hero-stats-fade-up {
-  animation-name: fade-up-anim;
-  animation-delay: 1050ms;
-}
-
-@keyframes fade-up-anim {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in-anim {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scale-in-anim {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* ============================================================
-   SCROLL REVEAL ANIMATIONS
-   ============================================================ */
-[data-animate] {
-  animation-duration: 500ms;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  animation-fill-mode: both;
-  opacity: 0;
-}
-
-[data-animate].is-visible {
-  opacity: 1;
-}
-
-[data-animate="fade-up"] {
-  transform: translateY(24px);
-}
-
-[data-animate="fade-up"].is-visible {
-  animation-name: fade-up-anim;
-}
-
-[data-animate="fade-in"].is-visible {
-  animation-name: fade-in-anim;
-}
-
-[data-animate="fade-left"] {
-  transform: translateX(-24px);
-}
-
-[data-animate="fade-left"].is-visible {
-  animation-name: fade-left-anim;
-}
-
-@keyframes fade-left-anim {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-[data-animate="fade-right"] {
-  transform: translateX(24px);
-}
-
-[data-animate="fade-right"].is-visible {
-  animation-name: fade-right-anim;
-}
-
-@keyframes fade-right-anim {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-[data-animate="scale-in"] {
-  transform: scale(0.96);
-}
-
-[data-animate="scale-in"].is-visible {
-  animation-name: scale-in-anim;
-}
-
-/* Delays */
-[data-animate-delay="100"] {
-  animation-delay: 100ms;
-}
-
-[data-animate-delay="200"] {
-  animation-delay: 200ms;
-}
-
-[data-animate-delay="300"] {
-  animation-delay: 300ms;
-}
-
-[data-animate-delay="400"] {
-  animation-delay: 400ms;
-}
-
-[data-animate-delay="500"] {
-  animation-delay: 500ms;
-}
-
-/* Prefers reduced motion */
-@media (prefers-reduced-motion: reduce) {
-
-  [data-animate],
-  * {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
   }
 }
 
@@ -2075,7 +1817,7 @@ header {
   border-radius: 50%;
   box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
   color: #FFFFFF;
-  transition: all var(--transition-base);
+  transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), color var(--transition-base);
 }
 
 .wa-float svg {
@@ -2134,7 +1876,7 @@ header {
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: all var(--transition-base);
+  transition: opacity var(--transition-base), visibility var(--transition-base), transform var(--transition-base), background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
   box-shadow: var(--shadow-xs);
   cursor: pointer;
 }
@@ -2732,7 +2474,7 @@ header {
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .wa-modal-option-icon {
@@ -3174,43 +2916,44 @@ header {
   background-color: #fef2f2;
 }
 
-/* Success Checkmark Animation */
-.success-checkmark {
-  width: 32px;
-  height: 32px;
-  position: relative;
+/* Success Checkmark Animation (SVG stroke draw) */
+.ne-checkmark-svg__circle {
+  stroke: var(--color-success);
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: ne-check-circle 360ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) forwards;
 }
 
-.checkmark-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid var(--color-success);
-  position: absolute;
-  top: 0;
-  left: 0;
+.ne-checkmark-svg__check {
+  stroke: var(--color-success);
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: ne-check-draw 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 140ms forwards;
 }
 
-.checkmark-stem {
-  width: 3px;
-  height: 15px;
-  background-color: var(--color-success);
-  position: absolute;
-  left: 17px;
-  top: 6px;
-  transform: rotate(45deg);
-  border-radius: 2px;
+@keyframes ne-check-circle {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.checkmark-kick {
-  width: 8px;
-  height: 3px;
-  background-color: var(--color-success);
-  position: absolute;
-  left: 10px;
-  top: 18px;
-  transform: rotate(45deg);
-  border-radius: 2px;
+@keyframes ne-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ne-checkmark-svg__circle,
+  .ne-checkmark-svg__check {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+
+  .btn-spinner {
+    animation: none !important;
+    border-right-color: var(--color-text-inverse);
+  }
 }
 
 /* ============================================================
@@ -3281,7 +3024,7 @@ header {
   box-shadow: var(--shadow-brand);
   cursor: pointer;
   font-weight: 600;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
 }
 
 .btn--cookie-accept:hover {
@@ -3326,7 +3069,7 @@ header {
 }
 
 .hero__visual .floating-illustration {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   filter: drop-shadow(0 20px 36px rgba(15, 22, 35, 0.1));
 }
 

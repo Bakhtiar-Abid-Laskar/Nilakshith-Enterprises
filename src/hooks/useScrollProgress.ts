@@ -1,78 +1,129 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export interface ScrollState {
+export interface ScrollSnapshot {
   progress: number;
   scrollY: number;
   direction: 'up' | 'down';
-  isScrolled: boolean;
-  velocity: number;
 }
 
-export function useScrollProgress(scrollThreshold = 24): ScrollState {
-  const [state, setState] = useState<ScrollState>({
-    progress: 0,
-    scrollY: 0,
+export interface ScrollFlagState {
+  direction: 'up' | 'down';
+  isScrolled: boolean;
+  isPastSecondary: boolean;
+}
+
+type ScrollSubscriber = (snap: ScrollSnapshot) => void;
+
+const subscribers = new Set<ScrollSubscriber>();
+let listening = false;
+let rafId = 0;
+let lastY = 0;
+let currentDirection: 'up' | 'down' = 'up';
+let latestSnap: ScrollSnapshot = { progress: 0, scrollY: 0, direction: 'up' };
+
+function computeSnapshot(): ScrollSnapshot {
+  if (typeof window === 'undefined') return latestSnap;
+  const y = window.scrollY;
+  const dy = y - lastY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
+
+  if (y <= 16) {
+    currentDirection = 'up';
+  } else if (dy > 4) {
+    currentDirection = 'down';
+  } else if (dy < -4) {
+    currentDirection = 'up';
+  }
+
+  lastY = y;
+  latestSnap = { progress, scrollY: y, direction: currentDirection };
+  return latestSnap;
+}
+
+function flushSubscribers() {
+  rafId = 0;
+  const snap = computeSnapshot();
+  subscribers.forEach((cb) => cb(snap));
+}
+
+function onWindowScroll() {
+  if (rafId === 0) {
+    rafId = window.requestAnimationFrame(flushSubscribers);
+  }
+}
+
+function ensureListening() {
+  if (listening || typeof window === 'undefined') return;
+  lastY = window.scrollY;
+  computeSnapshot();
+  window.addEventListener('scroll', onWindowScroll, { passive: true });
+  window.addEventListener('resize', onWindowScroll, { passive: true });
+  listening = true;
+}
+
+function maybeStopListening() {
+  if (!listening || subscribers.size > 0 || typeof window === 'undefined') return;
+  window.removeEventListener('scroll', onWindowScroll);
+  window.removeEventListener('resize', onWindowScroll);
+  if (rafId !== 0) {
+    window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  listening = false;
+}
+
+/**
+ * Subscribe directly to shared rAF-throttled scroll snapshots without triggering React re-renders.
+ */
+export function subscribeScroll(cb: ScrollSubscriber): () => void {
+  if (typeof window === 'undefined') return () => {};
+  ensureListening();
+  subscribers.add(cb);
+  cb(latestSnap);
+  return () => {
+    subscribers.delete(cb);
+    maybeStopListening();
+  };
+}
+
+/**
+ * React state hook that updates ONLY when discrete scroll thresholds or direction change.
+ */
+export function useScrollProgress(
+  scrollThreshold = 24,
+  secondaryThreshold = 140
+): ScrollFlagState {
+  const [state, setState] = useState<ScrollFlagState>({
     direction: 'up',
     isScrolled: false,
-    velocity: 0,
+    isPastSecondary: false,
   });
 
-  const lastYRef = useRef(0);
-  const lastTimeRef = useRef(0);
-  const rafRef = useRef(0);
-
   useEffect(() => {
-    lastYRef.current = window.scrollY;
-    lastTimeRef.current = performance.now();
+    return subscribeScroll((snap) => {
+      const nextScrolled = snap.scrollY > scrollThreshold;
+      const nextSecondary = snap.scrollY > secondaryThreshold;
+      const nextDirection = snap.direction;
 
-    const measure = () => {
-      rafRef.current = 0;
-      const y = window.scrollY;
-      const now = performance.now();
-      const dt = Math.max(now - lastTimeRef.current, 16);
-      const dy = y - lastYRef.current;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
-      const velocity = Math.min(Math.abs(dy / dt) * 16, 40);
-
-      let direction: 'up' | 'down' = state.direction;
-      if (dy > 4) direction = 'down';
-      else if (dy < -4) direction = 'up';
-
-      lastYRef.current = y;
-      lastTimeRef.current = now;
-
-      setState({
-        progress,
-        scrollY: y,
-        direction: y <= 16 ? 'up' : direction,
-        isScrolled: y > scrollThreshold,
-        velocity,
+      setState((prev) => {
+        if (
+          prev.isScrolled === nextScrolled &&
+          prev.isPastSecondary === nextSecondary &&
+          prev.direction === nextDirection
+        ) {
+          return prev;
+        }
+        return {
+          direction: nextDirection,
+          isScrolled: nextScrolled,
+          isPastSecondary: nextSecondary,
+        };
       });
-    };
-
-    const onScroll = () => {
-      if (rafRef.current === 0) {
-        rafRef.current = window.requestAnimationFrame(measure);
-      }
-    };
-
-    const initTimer = window.requestAnimationFrame(measure);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.cancelAnimationFrame(initTimer);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafRef.current !== 0) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scrollThreshold]);
+    });
+  }, [scrollThreshold, secondaryThreshold]);
 
   return state;
 }

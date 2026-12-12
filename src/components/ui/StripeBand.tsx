@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { StripWipe } from '@/components/motion/StripWipe';
+import { StripReveal } from '@/components/motion/StripReveal';
 
 export type StripeBandVariant = 'divider' | 'hero-base';
 
@@ -16,21 +16,23 @@ export function StripeBand({
   disabled = false,
   className = '',
 }: StripeBandProps) {
-  const bandClass = ['stripe-band', 'is-visible', className].filter(Boolean).join(' ');
+  const bandClass = ['stripe-band', className].filter(Boolean).join(' ');
 
   return (
-    <StripWipe parallax={variant === 'divider'} disabled={disabled}>
-      <div
-        className={bandClass}
-        aria-hidden="true"
-        role="presentation"
-        data-stripes=""
-        data-variant={variant}
-      >
-        {Array.from({ length: 5 }).map((_, i) => (
-          <span key={i} className="stripe" style={{ '--i': i } as CSSProperties} />
-        ))}
-      </div>
-    </StripWipe>
+    <StripReveal
+      className={bandClass}
+      direction={variant === 'divider' ? 'alternating' : 'left'}
+      stagger={0.045}
+      duration={0.38}
+      disabled={disabled}
+      aria-hidden="true"
+      role="presentation"
+      data-stripes=""
+      data-variant={variant}
+    >
+      {Array.from({ length: 5 }).map((_, i) => (
+        <span key={i} className="stripe" style={{ '--i': i } as CSSProperties} />
+      ))}
+    </StripReveal>
   );
 }

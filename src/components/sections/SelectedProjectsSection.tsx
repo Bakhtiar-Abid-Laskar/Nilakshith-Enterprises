@@ -1,4 +1,3 @@
-import { Magnetic } from '@/components/motion/Magnetic';
 import { Stagger } from '@/components/motion/Stagger';
 import { Button } from '@/components/ui/Button';
 import { ProjectCard } from '@/components/ui/ProjectCard';
@@ -28,11 +27,9 @@ export function SelectedProjectsSection() {
             align="left"
             id="projects-heading"
           />
-          <Magnetic>
-            <Button href="/projects" variant="secondary" compact>
-              Explore Full Gallery →
-            </Button>
-          </Magnetic>
+          <Button href="/projects" variant="secondary" compact>
+            Explore Full Gallery →
+          </Button>
         </div>
 
         <Stagger alternating className="ne-projects-grid">

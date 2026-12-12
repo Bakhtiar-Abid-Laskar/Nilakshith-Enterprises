@@ -1,29 +1,30 @@
 'use client';
 
-import { motion, MotionConfig } from 'motion/react';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
-import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
-import { MOTION } from '@/lib/motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const mounted = useIsMounted();
   const reducedMotion = useReducedMotion();
+  const isFirstRender = useRef(true);
+  const [sweepKey, setSweepKey] = useState(0);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const raf = requestAnimationFrame(() => setSweepKey((k) => k + 1));
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        key={pathname}
-        initial={mounted ? { opacity: 0.01, y: reducedMotion ? 0 : 8 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: reducedMotion ? 0.15 : MOTION.durations.fast,
-          ease: MOTION.ease.out,
-        }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <>
+      {sweepKey > 0 && !reducedMotion && (
+        <div key={sweepKey} className="ne-route-wipe" aria-hidden="true" />
+      )}
+      {children}
+    </>
   );
 }

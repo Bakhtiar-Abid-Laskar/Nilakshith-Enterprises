@@ -136,13 +136,16 @@
   --shadow-md: var(--elev-2);
   --shadow-lg: var(--elev-3);
 
-  /* Motion (Emil Kowalski crisp ease-out, snappy UI transitions) */
+  /* Motion (Emil Kowalski crisp ease-out, unified duration scale) */
   --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
   --ease-signal: var(--ease-out);
   --dur-press: 120ms;
   --dur-fast: 160ms;
-  --dur-base: 220ms;
-  --dur-slow: 360ms;
+  --dur-base: 240ms;
+  --dur-wipe: 380ms;
+  --dur-slow: 480ms;
+  --dur-counter: 800ms;
   --dur-signal: 420ms;
 
   /* Safe area inset for bottom floating actions */

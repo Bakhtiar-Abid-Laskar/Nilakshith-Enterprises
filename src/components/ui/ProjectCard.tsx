@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CurtainImage } from '@/components/motion/CurtainImage';
 import {
   PROJECT_CATEGORY_LABELS,
   type ProjectItem,
@@ -32,29 +33,33 @@ export function ProjectCard({
               onClick={() => onInspectPhoto(project)}
               aria-label={`Inspect photos for ${project.name}`}
             >
-              <Image
-                src={coverPhoto.cardSrc ?? coverPhoto.src}
-                alt={coverPhoto.alt}
-                fill
-                priority={priority}
-                placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
-                blurDataURL={coverPhoto.blurDataURL}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                className="ne-project-card__img"
-              />
+              <CurtainImage className="ne-curtain-fill" disabled={priority}>
+                <Image
+                  src={coverPhoto.cardSrc ?? coverPhoto.src}
+                  alt={coverPhoto.alt}
+                  fill
+                  priority={priority}
+                  placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
+                  blurDataURL={coverPhoto.blurDataURL}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="ne-project-card__img"
+                />
+              </CurtainImage>
             </button>
           ) : (
             <Link href={detailHref} className="ne-project-card__zoom-btn" aria-label={project.name}>
-              <Image
-                src={coverPhoto.cardSrc ?? coverPhoto.src}
-                alt={coverPhoto.alt}
-                fill
-                priority={priority}
-                placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
-                blurDataURL={coverPhoto.blurDataURL}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                className="ne-project-card__img"
-              />
+              <CurtainImage className="ne-curtain-fill" disabled={priority}>
+                <Image
+                  src={coverPhoto.cardSrc ?? coverPhoto.src}
+                  alt={coverPhoto.alt}
+                  fill
+                  priority={priority}
+                  placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
+                  blurDataURL={coverPhoto.blurDataURL}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="ne-project-card__img"
+                />
+              </CurtainImage>
             </Link>
           )}
           {project.photos.length > 1 && (

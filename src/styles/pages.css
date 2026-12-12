@@ -145,6 +145,14 @@
   transition: transform 80ms linear;
 }
 
+@supports (animation-timeline: scroll()) {
+  .ne-reading-progress__fill {
+    transition: none;
+    animation: ne-scroll-scale-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
 .ne-blog-shell {
   max-width: 760px;
   margin-inline: auto;
@@ -243,6 +251,8 @@
 }
 
 .ne-projects-filter-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -260,13 +270,29 @@
     border-color 160ms var(--ease-out);
 }
 
-.ne-projects-filter-btn:hover {
-  border-color: var(--blue-500);
-  background: var(--blue-50);
+.ne-projects-filter-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--blue-600);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ne-projects-filter-label {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .ne-projects-filter-btn:not(.is-active):hover {
+    border-color: var(--blue-500);
+    background: var(--blue-50);
+  }
 }
 
 .ne-projects-filter-btn.is-active {
-  background: var(--blue-600);
+  background: transparent;
   border-color: var(--blue-600);
   color: var(--surface-white);
 }

@@ -39,24 +39,20 @@
   transform-origin: 822px 24px;
   transform-box: view-box;
   animation: neHeroSunBreathe var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-sun-ray {
   animation-name: neHeroRayShimmer;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: opacity;
 }
 
 .ne-hero-solar-warmth {
   animation: neHeroSolarWarmth var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: opacity;
 }
 
 .ne-hero-solar-glint {
   animation: neHeroSolarGlint var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-solar-sparkle {
@@ -65,7 +61,6 @@
   animation-name: neHeroSparkleTwinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: transform, opacity;
 }
 
 @keyframes neHeroSunBreathe {
@@ -156,14 +151,12 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: neHeroChargeRing var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-charge-core {
   transform-box: fill-box;
   transform-origin: center;
   animation: neHeroChargeCore var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-conduit-pulse {
@@ -172,7 +165,6 @@
   animation-duration: var(--ne-hero-cycle);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: stroke-dashoffset, opacity;
 }
 
 @keyframes neHeroChargeRing {
@@ -232,66 +224,55 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: neHeroCctvRecBlink 1.5s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-cctv-rec-ring {
   transform-box: fill-box;
   transform-origin: center;
   animation: neHeroCctvRecRing 1.5s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-cctv-lens-glint {
   animation: neHeroCctvLensGlint var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-cctv-scan {
   transform-box: view-box;
   transform-origin: 571px 147px;
   animation: neHeroCctvScan var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 /* Web mockup: loading bar, shimmer, card highlight & CTA click synced to arrival */
 .ne-hero-web-progress {
   stroke-dasharray: 100;
   animation: neHeroWebProgress var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: stroke-dashoffset, opacity;
 }
 
 .ne-hero-web-shimmer {
   animation: neHeroWebShimmer var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-web-cta-pulse {
   animation: neHeroWebCtaPulse var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: opacity;
 }
 
 .ne-hero-web-card-pulse {
   animation: neHeroWebCardPulse var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: opacity;
 }
 
 .ne-hero-web-cursor {
   transform-box: fill-box;
   transform-origin: 0 0;
   animation: neHeroWebCursor var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 /* Server rack: ambient bay glow, boot sweep & crisp LEDs with clean divisors of 9s */
 .ne-hero-rack-glow {
   animation: neHeroRackGlow var(--ne-hero-cycle) ease-in-out infinite;
-  will-change: opacity;
 }
 
 .ne-hero-rack-boot {
   animation: neHeroRackBoot var(--ne-hero-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
-  will-change: transform, opacity;
 }
 
 .ne-hero-rack-led {
@@ -300,7 +281,6 @@
   animation-name: neHeroRackLedBlink;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: transform, opacity;
 }
 
 @keyframes neHeroCctvRecBlink {

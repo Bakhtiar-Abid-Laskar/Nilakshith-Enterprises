@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
+import { useViewportAnimationState } from '@/hooks/useViewportAnimationState';
 import '../../styles/hero-animation.css';
 import {
   CCTV_GEOMETRY,
@@ -67,81 +66,12 @@ function buildParticleCycleTiming(
 }
 
 export function HeroIllustrationAnimation() {
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const isMounted = useIsMounted();
-  const prefersReducedMotion = useReducedMotion();
-
-  const [imageReady, setImageReady] = useState(false);
-  const [isInView, setIsInView] = useState(true);
-  const [isTabVisible, setIsTabVisible] = useState(true);
-
-  // Wait for base hero <Image> load so LCP stays unblocked, then gate on IntersectionObserver + Page Visibility
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-
-    const container = svg.closest('.ne-hero-visual');
-    const heroImg = container?.querySelector('.ne-hero-visual__img');
-
-    let cleanupImg: (() => void) | undefined;
-    if (heroImg instanceof HTMLImageElement) {
-      if (heroImg.complete && heroImg.naturalWidth > 0) {
-        setImageReady(true);
-      } else {
-        const onLoad = () => setImageReady(true);
-        heroImg.addEventListener('load', onLoad, { once: true });
-        cleanupImg = () => heroImg.removeEventListener('load', onLoad);
-      }
-    } else {
-      setImageReady(true);
-    }
-
-    let observer: IntersectionObserver | undefined;
-    if (container && typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (entry) {
-            setIsInView(entry.isIntersecting);
-          }
-        },
-        { threshold: 0.12 },
-      );
-      observer.observe(container);
-    }
-
-    const handleVisibility = () => {
-      setIsTabVisible(!document.hidden);
-    };
-    handleVisibility();
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    return () => {
-      cleanupImg?.();
-      observer?.disconnect();
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, []);
-
-  const isPlaying = isMounted && imageReady && isInView && isTabVisible && !prefersReducedMotion;
-
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg || typeof svg.pauseAnimations !== 'function') return;
-
-    if (isPlaying) {
-      svg.unpauseAnimations();
-    } else {
-      svg.pauseAnimations();
-    }
-  }, [isPlaying]);
+  const { svgRef, isPlaying, animationStateAttr } = useViewportAnimationState({
+    containerSelector: '.ne-hero-visual',
+    waitForImageSelector: '.ne-hero-visual__img',
+  });
 
   const overlayStateClass = isPlaying ? 'ne-hero-overlay--running' : 'ne-hero-overlay--paused';
-  const animationStateAttr = prefersReducedMotion
-    ? 'reduced'
-    : isPlaying
-      ? 'running'
-      : 'paused';
 
   return (
     <svg

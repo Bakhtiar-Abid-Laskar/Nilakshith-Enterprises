@@ -1,9 +1,8 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import type { ReactNode } from 'react';
-import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
-import { MOTION } from '@/lib/motion';
+import { MOTION, hasBrowserIntersectionObserver } from '@/lib/motion';
 
 export interface HeadingRevealProps {
   children: ReactNode;
@@ -20,42 +19,31 @@ export function HeadingReveal({
   disabled = false,
   className = '',
 }: HeadingRevealProps) {
-  const mounted = useIsMounted();
-  const reducedMotion = useReducedMotion();
-
-  if (disabled || !mounted || typeof IntersectionObserver === 'undefined') {
-    return (
-      <div className={`ne-heading-reveal${className ? ` ${className}` : ''}`}>
-        <div>{children}</div>
-        <span
-          className="ne-heading-underline"
-          aria-hidden="true"
-          style={{
-            marginInline: align === 'center' ? 'auto' : undefined,
-            backgroundColor: accentColor || 'var(--section-accent, var(--stripe-2))',
-          }}
-        />
-      </div>
-    );
-  }
-
+  const active = !disabled && hasBrowserIntersectionObserver();
   return (
-    <motion.div
+    <m.div
+      data-reveal=""
       className={`ne-heading-reveal${className ? ` ${className}` : ''}`}
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0.99, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={active ? { opacity: 0.99, y: 10 } : false}
+      whileInView={active ? { opacity: 1, y: 0 } : undefined}
+      viewport={MOTION.viewport}
       transition={{ duration: MOTION.durations.base, ease: MOTION.ease.out }}
     >
       <div>{children}</div>
-      <span
+      <m.span
+        data-reveal=""
         className="ne-heading-underline"
         aria-hidden="true"
+        initial={active ? { scaleX: 0 } : false}
+        whileInView={active ? { scaleX: 1 } : undefined}
+        viewport={MOTION.viewport}
+        transition={{ duration: 0.32, delay: 0.06, ease: MOTION.ease.out }}
         style={{
+          transformOrigin: align === 'center' ? 'center center' : 'left center',
           marginInline: align === 'center' ? 'auto' : undefined,
           backgroundColor: accentColor || 'var(--section-accent, var(--stripe-2))',
         }}
       />
-    </motion.div>
+    </m.div>
   );
 }

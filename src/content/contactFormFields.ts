@@ -1,12 +1,7 @@
 /**
- * Single typed source of truth for the live Google Form entry.* field IDs.
- * Kept as-is per owner instruction; new service conditional details serialize
- * into existing text fields cleanly.
+ * Browser-to-/api/contact form field key constants.
+ * The server route maps validated payloads to the live Google Form entries in src/lib/googleForm.ts.
  */
-export const GOOGLE_FORM_URL =
-  process.env.GOOGLE_FORM_URL ||
-  'https://docs.google.com/forms/d/e/1FAIpQLSdJ38JpziOKJ7DEL5AquCv7ao8jGfxm9RF2m8leQOoaCyuNaQ/formResponse';
-
 export const CONTACT_FORM_FIELDS = {
   name: 'entry.2017955908',
   phone: 'entry.1532056414',

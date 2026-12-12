@@ -13,13 +13,6 @@ export const SERVICE_OPTIONS = [
   'Solar Energy Solutions',
 ] as const;
 
-const ONSITE_SERVICES = new Set<string>([
-  'Network Infrastructure & IT Solutions',
-  'CCTV & Security Surveillance Solutions',
-  'IT Support & Technical Services',
-  'Solar Energy Solutions',
-]);
-
 const SERVICE_QUERY_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   network: 'Network Infrastructure & IT Solutions',
   'network-infrastructure': 'Network Infrastructure & IT Solutions',
@@ -46,9 +39,6 @@ interface FieldErrors {
   name?: string;
   phone?: string;
   service?: string;
-  email?: string;
-  cctvCameras?: string;
-  pincode?: string;
 }
 
 export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
@@ -60,25 +50,14 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
   const [service, setService] = useState(defaultService);
   const [message, setMessage] = useState('');
 
-  // Optional secondary fields (collapsed under "More details (optional)")
-  const [email, setEmail] = useState('');
-  const [timeSlot, setTimeSlot] = useState('');
-  const [referral, setReferral] = useState('');
-  const [cctvCameras, setCctvCameras] = useState('');
-  const [address, setAddress] = useState('');
-  const [area, setArea] = useState('');
-  const [pincode, setPincode] = useState('');
-  const [district, setDistrict] = useState('Cachar (Silchar)');
-
   // Honeypot spam protection
   const [websiteUrl, setWebsiteUrl] = useState('');
 
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [shaking, setShaking] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState<'idle' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState('');
-
-  const isOnsiteService = ONSITE_SERVICES.has(service);
 
   useEffect(() => {
     formLoadedAtRef.current = Date.now();
@@ -110,18 +89,6 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
     if (!service) {
       next.service = 'Please select a service';
     }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please enter a valid email address';
-    }
-    if (service === 'CCTV & Security Surveillance Solutions' && cctvCameras.trim()) {
-      const camCount = Number(cctvCameras);
-      if (Number.isNaN(camCount) || camCount < 1 || camCount > 100) {
-        next.cctvCameras = 'Please enter a camera count between 1 and 100';
-      }
-    }
-    if (pincode.trim() && !/^[0-9]{6}$/.test(pincode.trim())) {
-      next.pincode = 'Please enter a valid 6-digit Pincode';
-    }
     return next;
   };
 
@@ -131,7 +98,15 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    if (Object.keys(validationErrors).length > 0) {
+      setShaking(false);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => setShaking(true));
+      } else {
+        setShaking(true);
+      }
+      return;
+    }
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       setServerError(
@@ -152,18 +127,17 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
       [CONTACT_FORM_FIELDS.phone]: phone.trim(),
       [CONTACT_FORM_FIELDS.service]: service,
       [CONTACT_FORM_FIELDS.serviceDetails]: trimmedMessage,
-      [CONTACT_FORM_FIELDS.cctvCameras]:
-        service === 'CCTV & Security Surveillance Solutions' ? cctvCameras.trim() : '',
+      [CONTACT_FORM_FIELDS.cctvCameras]: '',
       [CONTACT_FORM_FIELDS.cctvRequirements]:
         service === 'CCTV & Security Surveillance Solutions' ? trimmedMessage : '',
-      [CONTACT_FORM_FIELDS.email]: email.trim(),
-      [CONTACT_FORM_FIELDS.address]: isOnsiteService ? address.trim() : '',
-      [CONTACT_FORM_FIELDS.area]: isOnsiteService ? area.trim() : '',
-      [CONTACT_FORM_FIELDS.pincode]: isOnsiteService ? pincode.trim() : '',
-      [CONTACT_FORM_FIELDS.district]: isOnsiteService && district ? district : 'Cachar (Silchar)',
+      [CONTACT_FORM_FIELDS.email]: '',
+      [CONTACT_FORM_FIELDS.address]: '',
+      [CONTACT_FORM_FIELDS.area]: '',
+      [CONTACT_FORM_FIELDS.pincode]: '',
+      [CONTACT_FORM_FIELDS.district]: 'Cachar (Silchar)',
       [CONTACT_FORM_FIELDS.state]: 'Assam',
-      [CONTACT_FORM_FIELDS.timeSlot]: timeSlot,
-      [CONTACT_FORM_FIELDS.referral]: referral,
+      [CONTACT_FORM_FIELDS.timeSlot]: '',
+      [CONTACT_FORM_FIELDS.referral]: '',
     };
 
     try {
@@ -200,11 +174,30 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
     return (
       <div id="form-success-card" className="form-result-card" role="status" aria-live="polite">
         <div className="success-icon-wrapper">
-          <div className="success-checkmark">
-            <div className="checkmark-circle" />
-            <div className="checkmark-stem" />
-            <div className="checkmark-kick" />
-          </div>
+          <svg
+            className="ne-checkmark-svg"
+            viewBox="0 0 52 52"
+            width="42"
+            height="42"
+            aria-hidden="true"
+          >
+            <circle
+              className="ne-checkmark-svg__circle"
+              cx="26"
+              cy="26"
+              r="22"
+              fill="none"
+              strokeWidth="3"
+            />
+            <path
+              className="ne-checkmark-svg__check"
+              fill="none"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M16 26.5 22.8 33 36.5 19.5"
+            />
+          </svg>
         </div>
         <h3 className="result-title">Enquiry Sent Successfully!</h3>
         <p className="result-desc">
@@ -219,7 +212,13 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
   }
 
   return (
-    <form id="enquiry-form" className="enquiry-form" noValidate onSubmit={handleSubmit}>
+    <form
+      id="enquiry-form"
+      className={`enquiry-form${shaking ? ' is-shaking' : ''}`}
+      noValidate
+      onSubmit={handleSubmit}
+      onAnimationEnd={() => setShaking(false)}
+    >
       <h3 className="ne-form-heading">Let&apos;s discuss your project</h3>
 
       <input
@@ -332,182 +331,6 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         </div>
       </div>
 
-      {/* Optional More Details Disclosure */}
-      <details id="form-more-details" className="ne-form-disclosure">
-        <summary className="ne-form-disclosure__summary">
-          More details (optional)
-        </summary>
-        <div className="ne-form-disclosure__body">
-          <div className={`form-group${errors.email ? ' has-error' : ''}`}>
-            <label htmlFor="form-email" className="form-label">
-              Email <span className="optional">(Optional)</span>
-            </label>
-            <input
-              type="email"
-              id="form-email"
-              name={CONTACT_FORM_FIELDS.email}
-              className="form-input"
-              placeholder="you@example.com"
-              autoComplete="email"
-              inputMode="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? 'err-email' : undefined}
-            />
-            {errors.email && (
-              <span id="err-email" className="form-error-msg" role="alert">
-                {errors.email}
-              </span>
-            )}
-          </div>
-
-          <div className="form-row-two">
-            <div className="form-group">
-              <label htmlFor="form-timeslot" className="form-label">
-                Preferred time slot <span className="optional">(Optional)</span>
-              </label>
-              <select
-                id="form-timeslot"
-                name={CONTACT_FORM_FIELDS.timeSlot}
-                className="form-select"
-                value={timeSlot}
-                onChange={(e) => setTimeSlot(e.target.value)}
-              >
-                <option value="">Anytime</option>
-                <option value="Morning (9am - 12pm)">Morning (9 AM - 12 PM)</option>
-                <option value="Afternoon (12pm - 4pm)">Afternoon (12 PM - 4 PM)</option>
-                <option value="Evening (4pm - 7pm)">Evening (4 PM - 7 PM)</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label htmlFor="form-referral" className="form-label">
-                Referral source <span className="optional">(Optional)</span>
-              </label>
-              <select
-                id="form-referral"
-                name={CONTACT_FORM_FIELDS.referral}
-                className="form-select"
-                value={referral}
-                onChange={(e) => setReferral(e.target.value)}
-              >
-                <option value="">Select (optional)</option>
-                <option value="Google Search">Google Search</option>
-                <option value="Social Media">Social Media</option>
-                <option value="Friend/Referral">Friend/Referral</option>
-                <option value="Local Advertisement">Local Advertisement</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-          </div>
-
-          {service === 'CCTV & Security Surveillance Solutions' && (
-            <div className={`form-group${errors.cctvCameras ? ' has-error' : ''}`}>
-              <label htmlFor="form-cctv-cameras" className="form-label">
-                Approximate CCTV cameras <span className="optional">(Optional)</span>
-              </label>
-              <input
-                type="number"
-                id="form-cctv-cameras"
-                name={CONTACT_FORM_FIELDS.cctvCameras}
-                className="form-input"
-                min={1}
-                max={100}
-                inputMode="numeric"
-                placeholder="e.g. 4"
-                value={cctvCameras}
-                onChange={(e) => setCctvCameras(e.target.value)}
-                aria-invalid={Boolean(errors.cctvCameras)}
-                aria-describedby={errors.cctvCameras ? 'err-cctv-cameras' : undefined}
-              />
-              {errors.cctvCameras && (
-                <span id="err-cctv-cameras" className="form-error-msg" role="alert">
-                  {errors.cctvCameras}
-                </span>
-              )}
-            </div>
-          )}
-
-          {isOnsiteService && (
-            <div id="form-onsite-address" className="ne-form-disclosure__onsite">
-              <div className="form-group">
-                <label htmlFor="form-address" className="form-label">
-                  Site address <span className="optional">(Optional)</span>
-                </label>
-                <textarea
-                  id="form-address"
-                  name={CONTACT_FORM_FIELDS.address}
-                  className="form-textarea"
-                  rows={2}
-                  placeholder="Building, Street, Landmark, Town/City"
-                  autoComplete="street-address"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                />
-              </div>
-
-              <div className="form-row-two">
-                <div className="form-group">
-                  <label htmlFor="form-area" className="form-label">
-                    Area / Locality <span className="optional">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="form-area"
-                    name={CONTACT_FORM_FIELDS.area}
-                    className="form-input"
-                    placeholder="e.g. Rangirkhari"
-                    value={area}
-                    onChange={(e) => setArea(e.target.value)}
-                  />
-                </div>
-                <div className={`form-group${errors.pincode ? ' has-error' : ''}`}>
-                  <label htmlFor="form-pincode" className="form-label">
-                    Pincode <span className="optional">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="form-pincode"
-                    name={CONTACT_FORM_FIELDS.pincode}
-                    className="form-input"
-                    placeholder="788005"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    maxLength={6}
-                    value={pincode}
-                    onChange={(e) => setPincode(e.target.value)}
-                    aria-invalid={Boolean(errors.pincode)}
-                    aria-describedby={errors.pincode ? 'err-pincode' : undefined}
-                  />
-                  {errors.pincode && (
-                    <span id="err-pincode" className="form-error-msg" role="alert">
-                      {errors.pincode}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="form-district" className="form-label">
-                  District <span className="optional">(Optional)</span>
-                </label>
-                <select
-                  id="form-district"
-                  name={CONTACT_FORM_FIELDS.district}
-                  className="form-select"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                >
-                  <option value="Cachar (Silchar)">Cachar (Silchar)</option>
-                  <option value="Hailakandi">Hailakandi</option>
-                  <option value="Karimganj (Sribhumi)">Karimganj (Sribhumi)</option>
-                </select>
-              </div>
-            </div>
-          )}
-        </div>
-      </details>
-
       {submitState === 'error' && serverError && (
         <div
           className="form-error-banner"
@@ -525,6 +348,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         disabled={submitting}
         aria-busy={submitting || undefined}
       >
+        {submitting && <span className="btn-spinner" aria-hidden="true" />}
         <span className="btn-text">{submitting ? 'Submitting…' : 'Submit Enquiry'}</span>
       </button>
     </form>

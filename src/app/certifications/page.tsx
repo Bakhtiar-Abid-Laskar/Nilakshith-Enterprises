@@ -5,7 +5,7 @@ import { CertificatesShowcase } from '@/components/CertificatesShowcase';
 import { ServiceHero } from '@/components/sections/ServiceHero';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ConvergingCta } from '@/components/ui/ConvergingCta';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { CERTIFICATES } from '@/content/certificates';
 import { SITE } from '@/content/site';
@@ -81,17 +81,14 @@ export default function CertificationsPage() {
         aria-labelledby="certs-grid-heading"
       >
         <div className="ds-container">
-          <div style={{ maxWidth: '68ch', marginBottom: '28px' }}>
-            <Eyebrow align="left">VERIFIED DOCUMENTATION</Eyebrow>
-            <h2 id="certs-grid-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-              Brand Partnerships &amp; Engineering Training
-            </h2>
-            <p className="ds-body" style={{ marginTop: '10px' }}>
-              Each document below is labeled accurately by scope — distinguishing company-level
-              distributor/partner appointments from individual course and training completions. Click
-              any credential to inspect it closely. (Personal student IDs, signatures, and QR codes
-              are masked for security.)
-            </p>
+          <div style={{ marginBottom: 'clamp(28px, 4vw, 36px)' }}>
+            <SectionHeading
+              eyebrow="VERIFIED CREDENTIALS"
+              title="Brand Partnerships & Training"
+              subtitle="Company partner appointments and engineering certifications. Click any card to inspect the document."
+              align="center"
+              id="certs-grid-heading"
+            />
           </div>
 
           <CertificatesShowcase certificates={CERTIFICATES} />

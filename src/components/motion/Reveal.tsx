@@ -1,11 +1,10 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { type ReactNode } from 'react';
-import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
-import { MOTION } from '@/lib/motion';
+import { MOTION, hasBrowserIntersectionObserver } from '@/lib/motion';
 
-export type MotionRevealVariant = 'up' | 'left' | 'right' | 'mask' | 'scale' | 'fade';
+export type MotionRevealVariant = 'up' | 'scale' | 'fade' | 'mask' | 'left' | 'right';
 
 export interface MotionRevealProps {
   children: ReactNode;
@@ -28,49 +27,59 @@ export function Reveal({
   disabled = false,
   className = '',
 }: MotionRevealProps) {
-  const mounted = useIsMounted();
-  const reducedMotion = useReducedMotion();
-
-  if (disabled || !mounted || typeof IntersectionObserver === 'undefined') {
-    return <div className={className || undefined}>{children}</div>;
+  if (disabled) {
+    return <m.div className={className || undefined}>{children}</m.div>;
   }
 
-  // Never hide hero / above-fold LCP content or move under reduced-motion
-  if (immediate || reducedMotion) {
+  // Never hide hero / above-fold LCP content
+  if (immediate) {
     const initialTransform =
-      !reducedMotion && variant === 'up' ? { y: 8 } : !reducedMotion && variant === 'scale' ? { scale: 0.98 } : {};
+      variant === 'up' || variant === 'mask'
+        ? { y: 8 }
+        : variant === 'scale'
+          ? { scale: 0.98 }
+          : {};
 
     return (
-      <motion.div
+      <m.div
         className={className || undefined}
         initial={{ opacity: 1, ...initialTransform }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: Math.min(duration, 0.24), delay, ease: MOTION.ease.out }}
+        transition={{
+          duration: Math.min(duration, MOTION.durations.base),
+          delay,
+          ease: MOTION.ease.out,
+        }}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 
-  const dist = distance ?? MOTION.distances.mobileY;
-  const initialState: Record<string, number | string> = { opacity: 1 };
+  const canObserve = hasBrowserIntersectionObserver();
+  const dist = distance ?? 12;
+  const initialState: Record<string, number | string> = {
+    opacity: variant === 'fade' ? 0.9 : 0.99,
+  };
+
   if (variant === 'up' || variant === 'mask') initialState.y = dist;
   else if (variant === 'left') initialState.x = -MOTION.distances.x;
   else if (variant === 'right') initialState.x = MOTION.distances.x;
   else if (variant === 'scale') {
     initialState.scale = 0.97;
-    initialState.y = 6;
+    initialState.y = 8;
   }
 
   return (
-    <motion.div
+    <m.div
+      data-reveal=""
       className={className || undefined}
-      initial={initialState}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={canObserve ? initialState : false}
+      whileInView={canObserve ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
+      viewport={MOTION.viewport}
       transition={{ duration, delay, ease: MOTION.ease.out }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

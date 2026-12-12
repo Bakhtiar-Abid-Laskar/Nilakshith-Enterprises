@@ -1,25 +1,34 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { useSmoothScroll } from '@/components/motion/SmoothScrollProvider';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { subscribeScroll, useScrollProgress } from '@/hooks/useScrollProgress';
 import { MOTION } from '@/lib/motion';
 
 const RING_RADIUS = 19;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function ScrollToTop() {
-  const { scrollY, progress } = useScrollProgress(400);
+  const { isScrolled: visible } = useScrollProgress(400, 400);
   const { scrollTo } = useSmoothScroll();
   const reducedMotion = useReducedMotion();
-  const visible = scrollY > 400;
-  const dashOffset = RING_CIRCUMFERENCE * (1 - progress);
+  const arcRef = useRef<SVGCircleElement>(null);
+
+  useEffect(() => {
+    if (!visible) return;
+    return subscribeScroll((snap) => {
+      if (arcRef.current) {
+        arcRef.current.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - snap.progress));
+      }
+    });
+  }, [visible]);
 
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           type="button"
           className="ne-scroll-top is-visible"
           aria-label="Scroll to top"
@@ -40,12 +49,13 @@ export function ScrollToTop() {
           >
             <circle className="ne-scroll-top__track" cx="23" cy="23" r={RING_RADIUS} />
             <circle
+              ref={arcRef}
               className="ne-scroll-top__arc"
               cx="23"
               cy="23"
               r={RING_RADIUS}
               strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={dashOffset}
+              strokeDashoffset={RING_CIRCUMFERENCE}
             />
           </svg>
           <svg
@@ -62,7 +72,7 @@ export function ScrollToTop() {
           >
             <path d="m18 15-6-6-6 6" />
           </svg>
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

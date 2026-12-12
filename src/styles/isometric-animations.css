@@ -1,0 +1,428 @@
+/* ==========================================================================
+   SITE-WIDE ISOMETRIC VECTOR & SIGNAL ANIMATIONS
+   Matches the HeroIllustrationAnimation visual grammar across Homepage (#why-choose,
+   #process), /services Hub, and all 6 Service Hero & Process pages.
+   GPU-composited only (transform, opacity, stroke-dashoffset); strict containment.
+   ========================================================================== */
+
+.ne-iso-diagram {
+  --ne-iso-cycle: 5.4s;
+  contain: layout style paint;
+}
+
+.ne-iso-diagram--paused,
+.ne-iso-diagram--paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 1. Network Infrastructure ---------- */
+
+.ne-iso-fiber-pulse {
+  stroke-dasharray: 18 82;
+  animation: neIsoDashFlow 3.2s linear infinite;
+}
+
+.ne-iso-wifi-wave-1 {
+  animation: neIsoWifiWave 2.4s ease-in-out infinite;
+}
+
+.ne-iso-wifi-wave-2 {
+  animation: neIsoWifiWave 2.4s ease-in-out 0.35s infinite;
+}
+
+.ne-iso-rack-led {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: neIsoLedBlink;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes neIsoDashFlow {
+  0% {
+    stroke-dashoffset: 118;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -18;
+    opacity: 0;
+  }
+}
+
+@keyframes neIsoWifiWave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes neIsoLedBlink {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* ---------- 2. CCTV & Security ---------- */
+
+.ne-iso-cctv-rec-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neIsoRecDot 1.5s ease-in-out infinite;
+}
+
+.ne-iso-cctv-rec-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neIsoRecRing 1.5s ease-in-out infinite;
+}
+
+.ne-iso-cctv-glint {
+  animation: neIsoLensSweep var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.ne-iso-shield-gleam {
+  animation: neIsoDiagonalSweep var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) 0.4s infinite;
+}
+
+@keyframes neIsoRecDot {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.44;
+  }
+  45% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes neIsoRecRing {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.16;
+  }
+  48% {
+    transform: scale(1.45);
+    opacity: 0.84;
+  }
+}
+
+@keyframes neIsoLensSweep {
+  0%,
+  20% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.88;
+  }
+  56% {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes neIsoDiagonalSweep {
+  0%,
+  14% {
+    transform: translate3d(-90px, -60px, 0);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.72;
+  }
+  52% {
+    transform: translate3d(110px, 70px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(110px, 70px, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------- 3. Website Design & Performance Gauge ---------- */
+
+.ne-iso-web-progress {
+  stroke-dasharray: 100;
+  animation: neIsoWebBar var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.ne-iso-web-shimmer {
+  animation: neIsoDiagonalSweep var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) 0.25s infinite;
+}
+
+.ne-iso-gauge-arc {
+  stroke-dasharray: 100;
+  animation: neIsoGaugeArc var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.ne-iso-gauge-needle {
+  transform-box: view-box;
+  transform-origin: 222px 186px;
+  animation: neIsoGaugeNeedle var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes neIsoWebBar {
+  0%,
+  8% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.95;
+  }
+  52% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  68%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes neIsoGaugeArc {
+  0%,
+  15% {
+    stroke-dashoffset: 48;
+    opacity: 0.35;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 18;
+    opacity: 0.55;
+  }
+}
+
+@keyframes neIsoGaugeNeedle {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  52% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+/* ---------- 4. Mobile App & API Nodes ---------- */
+
+.ne-iso-api-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neIsoRecRing 2.6s ease-in-out infinite;
+}
+
+.ne-iso-phone-shimmer {
+  animation: neIsoDiagonalSweep 4.8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+/* ---------- 5. IT Support Diagnostic Telemetry ---------- */
+
+.ne-iso-ecg-trace {
+  stroke-dasharray: 34 66;
+  animation: neIsoDashFlow 3.4s linear infinite;
+}
+
+.ne-iso-wrench-badge {
+  transform-box: view-box;
+  transform-origin: 222px 170px;
+  animation: neIsoWrenchTick 4.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes neIsoWrenchTick {
+  0%,
+  65%,
+  100% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(-9deg);
+  }
+  86% {
+    transform: rotate(6deg);
+  }
+}
+
+/* ---------- 6. Solar Energy ---------- */
+
+.ne-iso-solar-sun {
+  transform-box: view-box;
+  transform-origin: 274px 66px;
+  animation: neIsoSunPulse var(--ne-iso-cycle) ease-in-out infinite;
+}
+
+.ne-iso-solar-warmth {
+  animation: neIsoSolarGlow var(--ne-iso-cycle) ease-in-out infinite;
+}
+
+.ne-iso-solar-glint {
+  animation: neIsoDiagonalSweep var(--ne-iso-cycle) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes neIsoSunPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+  48% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes neIsoSolarGlow {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  45% {
+    opacity: 0.28;
+  }
+}
+
+/* ---------- Desktop Subtle Hover Clarifier ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ne-why-choose-card:hover .ne-iso-diagram,
+  .ne-hub-row:hover .ne-iso-diagram,
+  .ne-svc-hero__visual:hover .ne-iso-diagram {
+    transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Shared Timeline & 4-Step Process Signal Track ---------- */
+
+.ne-process-signal-track {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .ne-process-signal-track {
+    display: block;
+    width: 100%;
+    height: 26px;
+    margin-top: clamp(20px, 3vw, 28px);
+    margin-bottom: -14px;
+    contain: layout style paint;
+  }
+
+  .ne-process-signal-track svg {
+    width: 100%;
+    height: 26px;
+    display: block;
+  }
+}
+
+.ne-process-signal-track--paused,
+.ne-process-signal-track--paused * {
+  animation-play-state: paused !important;
+}
+
+.ne-process-signal-line {
+  stroke-dasharray: 18 82;
+  animation: neIsoDashFlow 4.2s linear infinite;
+}
+
+/* Subtle energy sheen across ServicePageTemplate Consult -> Install -> Support bar */
+.ne-timeline-rail {
+  position: relative;
+}
+
+.ne-timeline-rail__fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.ne-timeline-rail__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+  animation: neTimelineSheen 4.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes neTimelineSheen {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  58%,
+  100% {
+    transform: translate3d(340%, 0, 0);
+  }
+}
+
+/* ---------- Reduced Motion Safety Across All Diagrams & Signals ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ne-iso-diagram *,
+  .ne-process-signal-track *,
+  .ne-timeline-rail__fill::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ne-iso-particles,
+  .ne-iso-fiber-pulse,
+  .ne-iso-cctv-glint,
+  .ne-iso-shield-gleam,
+  .ne-iso-web-progress,
+  .ne-iso-web-shimmer,
+  .ne-iso-phone-shimmer,
+  .ne-iso-ecg-trace,
+  .ne-iso-solar-glint,
+  .ne-process-signal-line,
+  .ne-timeline-rail__fill::after {
+    display: none;
+  }
+
+  .ne-iso-cctv-rec-dot,
+  .ne-iso-rack-led {
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .ne-iso-cctv-rec-ring,
+  .ne-iso-api-ring {
+    opacity: 0.24;
+    transform: none;
+  }
+
+  .ne-iso-solar-sun {
+    opacity: 0.84;
+    transform: none;
+  }
+
+  .ne-iso-solar-warmth {
+    opacity: 0.14;
+  }
+}

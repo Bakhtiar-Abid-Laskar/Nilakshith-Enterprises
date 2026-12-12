@@ -1,8 +1,10 @@
 'use client';
 
+import { m } from 'motion/react';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { MOTION } from '@/lib/motion';
 
 export interface LightboxSlide {
   readonly src: string;
@@ -181,17 +183,24 @@ export function LightboxModal({
           )}
 
           <div className="ne-lightbox__media">
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              width={slide.width || 1200}
-              height={slide.height || 900}
-              placeholder={slide.blurDataURL ? 'blur' : 'empty'}
-              blurDataURL={slide.blurDataURL}
-              sizes="95vw"
-              className="ne-lightbox__img"
-              priority
-            />
+            <m.div
+              key={slide.src}
+              initial={reducedMotion ? false : { opacity: 0.45, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: reducedMotion ? 0 : MOTION.durations.fast, ease: MOTION.ease.out }}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                width={slide.width || 1200}
+                height={slide.height || 900}
+                placeholder={slide.blurDataURL ? 'blur' : 'empty'}
+                blurDataURL={slide.blurDataURL}
+                sizes="95vw"
+                className="ne-lightbox__img"
+                priority
+              />
+            </m.div>
           </div>
 
           {total > 1 && (

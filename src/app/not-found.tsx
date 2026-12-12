@@ -29,6 +29,7 @@ export default function NotFound() {
               stroke="var(--dusty-400)"
               strokeWidth="2.5"
               strokeDasharray="6 6"
+              className="ne-broken-signal-dash"
             />
             <line x1="212" y1="18" x2="352" y2="18" stroke="var(--steel-600)" strokeWidth="2.5" />
             <circle cx="148" cy="18" r="5" fill="var(--navy-950)" />

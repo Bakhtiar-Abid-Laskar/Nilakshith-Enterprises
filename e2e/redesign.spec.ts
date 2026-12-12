@@ -17,7 +17,7 @@ test.describe('Premium Navy redesign verification', () => {
     }
   });
 
-  test('Simplified enquiry form keeps primary fields concise and nests optional address inside More details', async ({
+  test('Simplified enquiry form shows only primary fields without More details toggle', async ({
     page,
   }) => {
     await page.goto('/contact');
@@ -28,27 +28,10 @@ test.describe('Premium Navy redesign verification', () => {
     await expect(page.locator('#form-message')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Submit Enquiry' })).toBeVisible();
 
-    // New/Existing customer toggle removed from UI
+    // New/Existing customer toggle and More details disclosure removed from UI
     await expect(page.getByText('New Customer')).toHaveCount(0);
     await expect(page.getByText('Existing Customer')).toHaveCount(0);
-
-    // Optional More details is collapsed by default
-    await expect(page.locator('#form-more-details')).not.toHaveAttribute('open', '');
-    await page.locator('#form-more-details > summary').click();
-    await expect(page.locator('#form-more-details')).toHaveAttribute('open', '');
-    await expect(page.locator('#form-onsite-address')).toHaveCount(0);
-
-    await page.locator('#form-service').selectOption('Website Design & Development');
-    await expect(page.locator('#form-onsite-address')).toHaveCount(0);
-
-    await page.locator('#form-service').selectOption('Mobile App Development');
-    await expect(page.locator('#form-onsite-address')).toHaveCount(0);
-
-    await page.locator('#form-service').selectOption('CCTV & Security Surveillance Solutions');
-    await expect(page.locator('#form-onsite-address')).toBeVisible();
-
-    await page.locator('#form-service').selectOption('Solar Energy Solutions');
-    await expect(page.locator('#form-onsite-address')).toBeVisible();
+    await expect(page.locator('#form-more-details')).toHaveCount(0);
   });
 
   test('Dark dashed frame has solid navy background, mobile FAQ accordion works, mobile typography matches target scale, and sticky bar hides near form', async ({

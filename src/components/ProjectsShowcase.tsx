@@ -1,15 +1,19 @@
 'use client';
 
+import { m } from 'motion/react';
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import {
   PROJECT_CATEGORY_LABELS,
   type ProjectCategory,
   type ProjectItem,
 } from '@/content/projects';
+import { StaggerGroup } from '@/components/motion/Stagger';
 import { Button } from '@/components/ui/Button';
 import { DashedFrame } from '@/components/ui/DashedFrame';
 import { LightboxModal, type LightboxSlide } from '@/components/ui/LightboxModal';
 import { ProjectCard } from '@/components/ui/ProjectCard';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { MOTION } from '@/lib/motion';
 import { SITE } from '@/content/site';
 
 const FILTER_OPTIONS: ReadonlyArray<{ id: ProjectCategory | 'all'; label: string }> = [
@@ -57,6 +61,7 @@ export function ProjectsShowcase({
   projects,
   syncWithUrl = false,
 }: ProjectsShowcaseProps) {
+  const reducedMotion = useReducedMotion();
   const [localCategory, setLocalCategory] = useState<ProjectCategory | 'all'>('all');
   const [visiblePage, setVisiblePage] = useState(1);
   const [lightboxSlides, setLightboxSlides] = useState<readonly LightboxSlide[]>([]);
@@ -164,7 +169,15 @@ export function ProjectsShowcase({
                 aria-pressed={active}
                 onClick={() => handleSelectCategory(opt.id)}
               >
-                {opt.label}
+                {active && (
+                  <m.span
+                    layoutId="project-filter-pill"
+                    className="ne-projects-filter-pill"
+                    aria-hidden="true"
+                    transition={{ duration: MOTION.durations.fast, ease: MOTION.ease.out }}
+                  />
+                )}
+                <span className="ne-projects-filter-label">{opt.label}</span>
               </button>
             );
           }
@@ -198,17 +211,24 @@ export function ProjectsShowcase({
         </DashedFrame>
       ) : (
         <>
-          <div className="ne-projects-grid">
+          <StaggerGroup className="ne-projects-grid">
             {paginated.map((project, idx) => (
-              <div key={project.slug} className="ne-projects-grid__item">
+              <m.div
+                key={project.slug}
+                layout={reducedMotion ? false : 'position'}
+                initial={reducedMotion ? false : { opacity: 0.96, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: MOTION.durations.fast, ease: MOTION.ease.out }}
+                className="ne-projects-grid__item"
+              >
                 <ProjectCard
                   project={project}
                   priority={idx === 0}
                   onInspectPhoto={openProjectLightbox}
                 />
-              </div>
+              </m.div>
             ))}
-          </div>
+          </StaggerGroup>
 
           {paginated.length < filtered.length && (
             <div className="ne-section-cta">

@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -156,30 +156,29 @@ export function CookieConsent() {
         </div>
       )}
 
-      <MotionConfig reducedMotion="user">
-        <AnimatePresence>
-          {modalOpen && (
-            <motion.div
-              id="cookie-prefs-modal"
-              className="ne-cookie-modal-backdrop"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="cookie-modal-title"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={(e) => {
-                if (e.target === e.currentTarget) setModalOpen(false);
-              }}
+      <AnimatePresence>
+        {modalOpen && (
+          <m.div
+            id="cookie-prefs-modal"
+            className="ne-cookie-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setModalOpen(false);
+            }}
+          >
+            <m.div
+              className="ne-cookie-modal"
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ type: 'spring', visualDuration: 0.28, bounce: 0 }}
             >
-              <motion.div
-                className="ne-cookie-modal"
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97, y: 8 }}
-                transition={{ type: 'spring', visualDuration: 0.28, bounce: 0 }}
-              >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
               <h2 id="cookie-modal-title" className="ds-h3" style={{ margin: 0 }}>
                 Cookie &amp; Privacy Preferences
@@ -306,11 +305,10 @@ export function CookieConsent() {
                 Accept All
               </button>
             </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </MotionConfig>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

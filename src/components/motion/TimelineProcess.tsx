@@ -1,9 +1,8 @@
 'use client';
 
-import { motion } from 'motion/react';
-import type { ReactNode } from 'react';
-import { useIsMounted, useReducedMotion } from '@/hooks/useReducedMotion';
-import { MOTION } from '@/lib/motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { hasBrowserIntersectionObserver } from '@/lib/motion';
+import '@/styles/isometric-animations.css';
 
 export interface TimelineProcessProps {
   children: ReactNode;
@@ -16,26 +15,52 @@ export function TimelineProcess({
   disabled = false,
   className = '',
 }: TimelineProcessProps) {
-  const mounted = useIsMounted();
-  const reducedMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const immediate = disabled || !hasBrowserIntersectionObserver();
+  const [inView, setInView] = useState(immediate);
+
+  useEffect(() => {
+    if (immediate || inView) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      el.classList.add('is-inview');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate, inView]);
+
+  const shellClasses = [
+    'ne-timeline-shell',
+    inView || immediate ? 'is-inview' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={`ne-timeline-shell${className ? ` ${className}` : ''}`}>
+    <div ref={ref} className={shellClasses}>
       <div className="ne-timeline-rail" aria-hidden="true">
         <div className="ne-timeline-rail__fill" />
       </div>
-      {disabled || !mounted || reducedMotion || typeof IntersectionObserver === 'undefined' ? (
-        children
-      ) : (
-        <motion.div
-          initial={{ opacity: 0.99, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: MOTION.durations.base, ease: MOTION.ease.out }}
-        >
-          {children}
-        </motion.div>
-      )}
+      <div>{children}</div>
     </div>
   );
 }

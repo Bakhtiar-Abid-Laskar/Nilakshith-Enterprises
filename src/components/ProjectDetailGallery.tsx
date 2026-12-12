@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import type { ProjectPhoto } from '@/content/projects';
+import { CurtainImage } from '@/components/motion/CurtainImage';
 import { LightboxModal, type LightboxSlide } from '@/components/ui/LightboxModal';
 
 interface ProjectDetailGalleryProps {
@@ -44,15 +45,17 @@ export function ProjectDetailGallery({
               onClick={() => setActiveIndex(idx)}
               aria-label={`View full size photo: ${photo.alt}`}
             >
-              <Image
-                src={photo.cardSrc ?? photo.src}
-                alt={photo.alt}
-                fill
-                placeholder={photo.blurDataURL ? 'blur' : 'empty'}
-                blurDataURL={photo.blurDataURL}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 45vw"
-                className="ne-project-card__img"
-              />
+              <CurtainImage className="ne-curtain-fill">
+                <Image
+                  src={photo.cardSrc ?? photo.src}
+                  alt={photo.alt}
+                  fill
+                  placeholder={photo.blurDataURL ? 'blur' : 'empty'}
+                  blurDataURL={photo.blurDataURL}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 45vw"
+                  className="ne-project-card__img"
+                />
+              </CurtainImage>
             </button>
             {photo.caption && (
               <figcaption className="ne-project-gallery-item__caption">{photo.caption}</figcaption>

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Parallax } from '@/components/motion/Parallax';
 import { Reveal } from '@/components/motion/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 
@@ -48,9 +47,9 @@ export function ServiceHero({
               )}
             </div>
 
-            <Parallax speed={12} scaleFrom={1.03} className="ne-svc-hero__visual">
+            <div className="ne-svc-hero__visual">
               {illustration}
-            </Parallax>
+            </div>
           </div>
         ) : (
           <div className="ne-svc-hero__single">

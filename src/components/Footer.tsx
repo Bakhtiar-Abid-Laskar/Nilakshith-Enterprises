@@ -3,7 +3,6 @@ import path from 'node:path';
 import Link from 'next/link';
 import { BusinessHoursBadge } from './BusinessHoursBadge';
 import { CookieConsent } from './CookieConsent';
-import { Parallax } from './motion/Parallax';
 import { Stagger } from './motion/Stagger';
 import { ScrollToTop } from './ScrollToTop';
 import { StripeBand } from './ui/StripeBand';
@@ -39,9 +38,7 @@ export function Footer() {
           <div className="ne-footer__grid">
             {/* Brand + Frozen Refrens Badge */}
             <div>
-              <Parallax speed={10}>
-                <div className="ne-footer__brand-title">{SITE.name}</div>
-              </Parallax>
+              <div className="ne-footer__brand-title">{SITE.name}</div>
               <div className="ne-footer__brand-sub">{SITE.tagline}</div>
               <p className="ne-footer__tagline">
                 Providing network infrastructure, CCTV surveillance, website &amp; mobile app

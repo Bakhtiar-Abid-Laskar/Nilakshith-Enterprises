@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CurtainImage } from '@/components/motion/CurtainImage';
 import { IndexLabel } from '@/components/ui/IndexLabel';
 
 export interface ServiceCardProps {
@@ -38,13 +39,15 @@ export function ServiceCard({
     >
       {imageSrc ? (
         <div className="ne-service-card__media">
-          <Image
-            src={imageSrc}
-            alt={imageAlt || title}
-            fill
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            className="ne-service-card__img"
-          />
+          <CurtainImage className="ne-curtain-fill">
+            <Image
+              src={imageSrc}
+              alt={imageAlt || title}
+              fill
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              className="ne-service-card__img"
+            />
+          </CurtainImage>
         </div>
       ) : (
         <div className="ne-service-card__head">

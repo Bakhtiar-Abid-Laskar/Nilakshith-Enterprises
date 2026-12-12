@@ -11,7 +11,7 @@ Copy and paste **verbatim** into Google Business Profile, Bing Places, Apple Bus
 - **Business Name:** `Nilakshith Enterprise`
 - **Primary Phone / WhatsApp / 24/7 Emergency Line:** `+91 97068 17032`
 - **Website:** `https://www.nilakshithenterprise.com/`
-- **Email:** `info@nilakshithenterprise.com`
+- **Email:** `nilakshithenterprise@gmail.com`
 - **Address:** `Kathal Road, Near Maharishi Vidyamandir, Rangirkhari, Silchar, Assam 788005`
 - **Regular Office Hours (IST):** Mon–Sat `09:00 AM – 07:00 PM` · Sun `Closed`
 - **Service Area:** `Silchar, Cachar District, Barak Valley (Assam)` (note in descriptions: *Based in Silchar, expanding across Barak Valley*)

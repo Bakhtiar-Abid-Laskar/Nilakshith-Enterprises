@@ -8,8 +8,7 @@ import '@/styles/shell.css';
 import '@/styles/footer-refrens.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { Preloader } from '@/components/Preloader';
-import { FaqBinder } from '@/components/FaqBinder';
+import { MotionRoot } from '@/components/motion/MotionRoot';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
@@ -92,21 +91,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <noscript>
-          <style>{'[data-reveal]{opacity:1!important;transform:none!important}.stripe-band .stripe{transform:none!important}'}</style>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}.stripe-band .stripe,[data-strip-bar],.ne-timeline-rail__fill,.ne-stepped-process__bar{transform:none!important}.ne-curtain-wrap__curtain{display:none!important}'}</style>
         </noscript>
       </head>
       <body>
-        <Preloader />
-        <FaqBinder />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <SmoothScrollProvider>
-          <ScrollProgress />
-          <Header />
-          <PageTransition>{children}</PageTransition>
-          <Footer />
-        </SmoothScrollProvider>
+        <MotionRoot>
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <Header />
+            <PageTransition>{children}</PageTransition>
+            <Footer />
+          </SmoothScrollProvider>
+        </MotionRoot>
       </body>
     </html>
   );

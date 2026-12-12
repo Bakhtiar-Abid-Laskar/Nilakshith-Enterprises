@@ -292,7 +292,15 @@ export function Header() {
                   className={`ne-nav__link${isActive('/certifications') ? ' is-active' : ''}`}
                   aria-current={isActive('/certifications') ? 'page' : undefined}
                 >
-                  Certifications
+                  <span>Certifications</span>
+                  {isActive('/certifications') && (
+                    <m.span
+                      layoutId="header-active-underline"
+                      className="ne-nav__active-bar"
+                      aria-hidden="true"
+                      transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                    />
+                  )}
                 </Link>
               </li>
             )}
@@ -474,19 +482,6 @@ export function Header() {
                     </div>
                   </li>
 
-                  {showProjectsLink && (
-                    <li>
-                      <Link
-                        href="/projects"
-                        className={`ne-mobile-drawer__link${isActive('/projects') ? ' is-active' : ''}`}
-                        aria-current={isActive('/projects') ? 'page' : undefined}
-                        onClick={() => closeMenu(false)}
-                      >
-                        <span>Projects</span>
-                      </Link>
-                    </li>
-                  )}
-
                   {showCertificationsLink && (
                     <li>
                       <Link
@@ -496,6 +491,19 @@ export function Header() {
                         onClick={() => closeMenu(false)}
                       >
                         <span>Certifications</span>
+                      </Link>
+                    </li>
+                  )}
+
+                  {showProjectsLink && (
+                    <li>
+                      <Link
+                        href="/projects"
+                        className={`ne-mobile-drawer__link${isActive('/projects') ? ' is-active' : ''}`}
+                        aria-current={isActive('/projects') ? 'page' : undefined}
+                        onClick={() => closeMenu(false)}
+                      >
+                        <span>Projects</span>
                       </Link>
                     </li>
                   )}

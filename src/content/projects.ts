@@ -47,59 +47,59 @@ interface ProjectCopyMeta {
 
 const PROJECT_COPY_BY_GROUP: Record<string, ProjectCopyMeta> = {
   'proj-rooftop-solar-bos': {
-    name: 'Rooftop Solar PV Array & K Solare Grid-Tie Inverter Setup',
+    name: 'Rooftop solar array and grid-tied inverter',
     problem:
-      'Need for a clean rooftop solar generation system with protected AC/DC isolation, net metering, and fire safety compliance.',
+      'The site needed a rooftop solar system with electrical protection, net metering, and fire-safety equipment.',
     solution:
-      'Mounted elevated mono-PERC solar PV arrays with weather-sealed conduit routing, a K Solare grid-tie inverter, slotted trunking across ACDB/DCDB protection boxes, digital net meter, and fire extinguisher.',
+      'Installed elevated mono-PERC panels, a K Solare grid-tied inverter, weather-sealed conduit, ACDB/DCDB protection, a digital net meter, and a fire extinguisher.',
     featured: true,
   },
   'proj-campus-network-wifi': {
-    name: 'Commercial Wireless Access Points & Surface Conduit Cabling',
+    name: 'Commercial Wi-Fi access points and cabling',
     problem:
-      'Dead Wi-Fi zones along building corridors requiring concealed, damage-resistant Cat6 runs and tidy RJ45 wall terminations.',
+      'Wi-Fi coverage was needed along building corridors, with cabling protected and wall connections finished neatly.',
     solution:
-      'Deployed ceiling and wall-mounted commercial access points routed inside heavy-duty PVC conduit and dual-channel casing with clean RJ45 keystones.',
+      'Installed ceiling- and wall-mounted access points, with Cat6 routed through PVC conduit and finished at RJ45 outlets.',
     featured: true,
   },
   'proj-enterprise-server-room': {
-    name: 'Enterprise Server Room & Dressed 42U Rack Infrastructure',
+    name: 'Server room and 42U equipment racks',
     problem:
-      'High-density server, storage, and fiber distribution equipment needing organized airflow, labeled patch management, and fire-safe rack layout.',
+      'Server, storage, and fiber equipment needed organized cabling, airflow, and a planned rack layout.',
     solution:
-      'Integrated dual 42U cabinets housing EMC storage arrays, D-Link Cat6 patch panels, horizontal cable organizers, single-mode fiber patch cords, overhead suppression, and dual console monitors.',
+      'Set up two 42U cabinets with EMC storage, D-Link Cat6 patch panels, cable organizers, single-mode fiber patch cords, overhead fire suppression, and two console monitors.',
     featured: true,
   },
   'proj-structured-rack-cctv': {
-    name: 'Structured Network Rack & Live Multi-Camera CCTV Monitoring',
+    name: 'Network rack and CCTV monitoring setup',
     problem:
-      'Centralizing workstation network drops alongside multi-channel security surveillance monitoring inside one locked equipment rack.',
+      'Network connections and CCTV recording equipment needed to be organized in a secure central location.',
     solution:
-      'Dressed bundled grey Cat6 patch looms neatly inside a floor-standing rack paired with a dedicated live multi-camera CCTV monitoring station.',
+      'Organized Cat6 patch cables in a floor-standing rack and installed a dedicated multi-camera monitoring station.',
     featured: true,
   },
   'proj-warehouse-rack-cabinet': {
-    name: 'Dual Wall-Mount Network Rack Enclosures (Valrack & President)',
+    name: 'Dual wall-mounted network rack enclosures',
     problem:
-      'Expanding multi-zone Ethernet switching and ceiling conduits while keeping network patch panels locked and protected from dust.',
+      'The network needed additional switching and ceiling cabling, with patch panels kept enclosed and protected.',
     solution:
-      'Installed adjacent lockable glass-door wall-mount racks fitted with numbered patch panels, managed Gigabit switches, and overhead PVC risers.',
+      'Installed two lockable, glass-door wall racks with numbered patch panels, managed Gigabit switches, and overhead PVC cable risers.',
     featured: true,
   },
   'proj-enterprise-rack-setup': {
-    name: 'Wall-Mount Redundant Router, Aruba Switch & Fiber Rack',
+    name: 'Wall-mounted router, switch, and fiber rack',
     problem:
-      'Combining dual WAN routers, Aruba PoE/L2 switches, fiber media conversion, and PDU power neatly inside a compact wall enclosure.',
+      'Routers, Aruba PoE switches, fiber conversion equipment, and power distribution needed to fit in a compact enclosure.',
     solution:
-      'Configured dual redundant routers with Aruba managed switches, Proscend fiber media converter, structured patch jumpers, and rackmount PDU.',
+      'Installed two routers, Aruba managed switches, a Proscend fiber media converter, patch cables, and a rack-mounted PDU.',
     featured: false,
   },
   'proj-enterprise-wifi-lab': {
-    name: 'Multi-AP Wireless & Managed Gigabit Switch Commissioning',
+    name: 'Wireless access points and managed switch setup',
     problem:
-      'Pre-staging firmware, SSID policies, and VLAN tagging on multiple ceiling access points and a D-Link switch prior to site mounting.',
+      'Multiple access points and a managed switch needed configuration and testing before installation.',
     solution:
-      'Provisioned and bench-tested three commercial wireless access points across a D-Link Gigabit rackmount switch for zero-downtime site cutover.',
+      'Configured and tested three wireless access points with a D-Link Gigabit rack-mounted switch before deployment.',
     featured: true,
   },
 };

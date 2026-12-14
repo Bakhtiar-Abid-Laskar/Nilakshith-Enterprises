@@ -44,15 +44,15 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
     slug: 'how-many-cctv-cameras-home-shop-silchar',
     title: 'How Many CCTV Cameras Does a Home or Shop Need? | Nilakshith',
     description:
-      'Practical CCTV camera count, blind-spot checklist, and DVR/NVR hard-disk storage sizing for homes and retail shops in Silchar, Assam.',
+      'A practical guide to camera placement, recorder capacity, and storage planning for homes and shops in Silchar.',
     ogTitle: 'How Many CCTV Cameras Does a Home or Shop Need in Silchar?',
     ogDesc:
-      'Practical CCTV camera count, blind-spot checklist, and storage sizing for Silchar homes and shops.',
-    headline: 'How Many CCTV Cameras Does a Home or Shop in Silchar Actually Need?',
+      'Plan camera placement and recording storage for a home or shop in Silchar.',
+    headline: 'How Many CCTV Cameras Does a Home or Shop Need?',
     breadcrumbName: 'CCTV Camera Count Guide',
     cardTag: 'CCTV · DEC 2026',
     cardTitle: 'How Many CCTV Cameras Does a Home or Shop Need?',
-    cardDesc: 'Practical blind-spot checklist, camera placement, and recording storage sizing.',
+    cardDesc: 'Plan camera positions, recorder capacity, and storage for your property.',
     readTime: '4 min read',
     publishedDate: '2026-12-06',
     modifiedDate: '2026-12-12',
@@ -63,24 +63,24 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">CCTV Camera Count Guide</span>
         </nav>
-        <span class="eyebrow">Surveillance Guide · Silchar, Assam</span>
-        <h1 style="margin-bottom:var(--space-2);">How Many CCTV Cameras Does a Home or Shop in Silchar Actually Need?</h1>
+        <span class="eyebrow">CCTV planning · Silchar</span>
+        <h1 style="margin-bottom:var(--space-2);">How Many CCTV Cameras Does a Home or Shop Need?</h1>
         <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5);">
-          Published: December 6, 2026 · Updated: December 12, 2026 · Author: Nilakshith Enterprise Engineering Team
+          Published: December 6, 2026 · Updated: December 12, 2026 · Nilakshith Enterprise
         </p>
 
         <p style="margin-bottom:var(--space-4); font-weight:500;">
-          <strong>Short answer:</strong> Most 2–3 BHK homes in Silchar are covered effectively with <strong>4 cameras</strong> (main gate, parking/verandah, rear entry, and living-room corridor), while a typical retail shop needs <strong>4–8 cameras</strong> covering the entrance, cash counter, aisles, and godown/back door.
+          <strong>Starting point:</strong> A 2–3 BHK home may need around <strong>four cameras</strong> to cover key entrances and shared areas. A shop may need <strong>four to eight</strong>, depending on its layout. These are examples only; a site assessment is needed to plan coverage.
         </p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Start With Entry &amp; Chokepoints, Not Room Count</h2>
-        <p style="margin-bottom:var(--space-4);">Over-buying cameras creates unnecessary conduit wiring cost and hard-drive load. Place weatherproof bullet cameras at exterior gates and wide-angle dome cameras at indoor chokepoints like stairs, hallways, and billing counters.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Plan for entrances and shared areas</h2>
+        <p style="margin-bottom:var(--space-4);">Start with the areas you need to monitor: entrances, parking, corridors, counters, or stock rooms. Camera type and placement depend on lighting, distance, mounting points, and the level of detail required.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Choosing DVR/NVR Channels &amp; Storage</h2>
-        <p style="margin-bottom:var(--space-4);">If you need 4 cameras today but plan to add a terrace or side-gate camera later, choose an 8-channel DVR or NVR from day one. A 1 TB surveillance-grade hard drive typically stores roughly 15–20 days of 1080p H.265 footage across 4 cameras, depending on motion activity and frame rate.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Allow room to expand</h2>
+        <p style="margin-bottom:var(--space-4);">Choose a recorder with enough channels for the cameras you need now and any likely additions. Storage depends on camera resolution, frame rate, compression, and recording settings, so confirm the expected retention period when specifying the hard drive.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Compare Recorder &amp; Brand Options</h2>
-        <p style="margin-bottom:var(--space-4);">Not sure whether analog HD or PoE IP fits your building layout? Read our <a href="/blog/dvr-vs-nvr-cctv-system-guide-silchar">DVR vs NVR CCTV System Guide</a> or compare weatherproofing in <a href="/blog/hikvision-vs-dahua-vs-cp-plus-assam">Hikvision vs. Dahua vs. CP Plus in Assam</a>.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Select a recorder and camera system</h2>
+        <p style="margin-bottom:var(--space-4);">DVR and NVR systems use different camera and cabling setups. Compare the options in our <a href="/blog/dvr-vs-nvr-cctv-system-guide-silchar">DVR vs NVR guide</a>, then consider weather protection and low-light performance in our <a href="/blog/hikvision-vs-dahua-vs-cp-plus-assam">camera brand comparison</a>.</p>
 
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
@@ -89,9 +89,9 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         </ul>
 
         <div style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5);">
-          <h3 style="margin-bottom:var(--space-2);">Book an On-Site CCTV Survey in Silchar</h3>
-          <p style="margin-bottom:var(--space-3);">Explore our <a href="/cctv-security">CCTV &amp; security solutions</a> or schedule a site walk-through for an itemized quote.</p>
-          <a href="/contact?service=cctv-security" class="btn btn--primary">Book Site Survey</a>
+          <h3 style="margin-bottom:var(--space-2);">Plan a CCTV system for your property</h3>
+          <p style="margin-bottom:var(--space-3);">Learn about our <a href="/cctv-security">CCTV installation and maintenance services</a>, or contact us to discuss a site assessment.</p>
+          <a href="/contact?service=cctv-security" class="btn btn--primary">Discuss your requirements</a>
         </div>
       </div>
     </article>`,
@@ -100,16 +100,15 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
     slug: 'hikvision-vs-dahua-vs-cp-plus-assam',
     title: 'Hikvision vs. Dahua vs. CP Plus in Assam | Nilakshith',
     description:
-      'Compare Hikvision, Dahua, and CP Plus CCTV cameras for Assam monsoon humidity, night vision, mobile apps, and surge protection.',
+      'Compare CCTV cameras from Hikvision, Dahua, and CP Plus by weather rating, low-light performance, app features, and power protection.',
     ogTitle: 'Hikvision vs. Dahua vs. CP Plus in Assam',
     ogDesc:
-      'Compare Hikvision, Dahua, and CP Plus CCTV cameras for Assam monsoon and power conditions.',
-    headline:
-      'Hikvision vs. Dahua vs. CP Plus: Which CCTV System Suits Assam’s Monsoon & Power Conditions?',
+      'Factors to compare when choosing a CCTV camera system for local weather and power conditions.',
+    headline: 'Choosing Between Hikvision, Dahua, and CP Plus CCTV Systems',
     breadcrumbName: 'Hikvision vs. Dahua vs. CP Plus',
     cardTag: 'CCTV HARDWARE · DEC 2026',
     cardTitle: 'Hikvision vs. Dahua vs. CP Plus in Assam',
-    cardDesc: 'How weatherproofing, night vision, and surge protection compare in Assam.',
+    cardDesc: 'Compare weather ratings, low-light performance, and power requirements.',
     readTime: '5 min read',
     publishedDate: '2026-12-06',
     modifiedDate: '2026-12-12',
@@ -120,24 +119,24 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Hikvision vs. Dahua vs. CP Plus</span>
         </nav>
-        <span class="eyebrow">CCTV Comparison · Silchar &amp; Cachar</span>
-        <h1 style="margin-bottom:var(--space-2);">Hikvision vs. Dahua vs. CP Plus: Which CCTV System Suits Assam&apos;s Climate?</h1>
+        <span class="eyebrow">CCTV systems · Silchar</span>
+        <h1 style="margin-bottom:var(--space-2);">Choosing Between Hikvision, Dahua, and CP Plus</h1>
         <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5);">
-          Published: December 6, 2026 · Updated: December 12, 2026 · Author: Nilakshith Enterprise Engineering Team
+          Published: December 6, 2026 · Updated: December 12, 2026 · Nilakshith Enterprise
         </p>
 
         <p style="margin-bottom:var(--space-4); font-weight:500;">
-          <strong>Short answer:</strong> Hikvision, Dahua, and CP Plus all offer reliable 2MP–5MP systems, so the deciding factors in Silchar are <strong>IP67 weatherproof housings</strong> for heavy Barak Valley rain, sealed PVC junction boxes at cable joints, and a clean UPS-backed power supply to prevent voltage-surge failures.
+          <strong>There is no single best choice for every site.</strong> Compare the specific camera models, weather rating, low-light performance, recording equipment, app features, warranty, and available support. For outdoor cameras in rainy conditions, check the manufacturer’s ingress-protection rating and installation requirements.
         </p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Weatherproofing (IP66 vs. IP67)</h2>
-        <p style="margin-bottom:var(--space-4);">For outdoor gates and boundary walls exposed to Barak Valley monsoons, insist on IP67-rated cameras and weatherproof PVC junction boxes so moisture cannot corrode BNC or RJ45 connectors.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Check the weather rating</h2>
+        <p style="margin-bottom:var(--space-4);">For cameras installed outdoors, review the model’s ingress-protection rating and follow the manufacturer’s mounting instructions. Properly sealed junction boxes and cable entries also help protect connections from moisture.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Night Vision &amp; Low-Light Clarity</h2>
-        <p style="margin-bottom:var(--space-4);">Full-colour low-light sensors capture clothing and vehicle colours under streetlamps, whereas standard infrared (IR) cameras switch to black-and-white in total darkness. Pair outdoor perimeter cameras with proper mounting height to avoid rain glare.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Compare low-light performance</h2>
+        <p style="margin-bottom:var(--space-4);">Check sample footage and the camera’s night-vision specifications for the lighting conditions at your site. Infrared models and colour-at-night models work differently; the best fit depends on available light and the level of detail you need.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Power Protection &amp; Ongoing Maintenance</h2>
-        <p style="margin-bottom:var(--space-4);">Voltage fluctuations and monsoon surges commonly damage unprotected SMPS adapters before the camera itself fails. Connect the NVR/DVR and camera power supply to a dedicated UPS, and review our <a href="/blog/what-to-check-before-signing-amc-barak-valley">AMC checklist</a> for ongoing preventive care.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Plan power and maintenance</h2>
+        <p style="margin-bottom:var(--space-4);">Ask whether a UPS or surge protection is appropriate for your recorder and power supply. Also clarify warranty coverage and maintenance terms before purchase. Our <a href="/blog/what-to-check-before-signing-amc-barak-valley">AMC checklist</a> outlines questions to ask about ongoing service.</p>
 
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
@@ -146,9 +145,9 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         </ul>
 
         <div style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5);">
-          <h3 style="margin-bottom:var(--space-2);">Get a Brand-Neutral Recommendation</h3>
-          <p style="margin-bottom:var(--space-3);">We install Hikvision, Dahua, and CP Plus across Silchar and Cachar. Compare options on our <a href="/cctv-security">CCTV &amp; Security page</a>.</p>
-          <a href="/contact?service=cctv-security" class="btn btn--primary">Request a Quote</a>
+          <h3 style="margin-bottom:var(--space-2);">Discuss your CCTV requirements</h3>
+          <p style="margin-bottom:var(--space-3);">Review our <a href="/cctv-security">CCTV services</a> or contact our team to discuss suitable options for your site.</p>
+          <a href="/contact?service=cctv-security" class="btn btn--primary">Contact our team</a>
         </div>
       </div>
     </article>`,
@@ -157,15 +156,15 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
     slug: 'dvr-vs-nvr-cctv-system-guide-silchar',
     title: 'DVR vs NVR: Which CCTV System Fits Your Property? | Nilakshith',
     description:
-      'Understand the difference between DVR (HD coaxial) and NVR (IP PoE) CCTV systems for homes, shops, and offices in Silchar and Barak Valley.',
+      'Learn how DVR and NVR systems differ in camera type, cabling, recording, and expansion for homes and businesses.',
     ogTitle: 'DVR vs NVR: Choosing a CCTV System in Silchar',
     ogDesc:
-      'Compare HD DVR coaxial setups and PoE IP NVR systems for homes, shops, and commercial buildings in Silchar.',
+      'Compare DVR and NVR systems by cabling, camera compatibility, and project requirements.',
     headline: 'DVR vs NVR: Which CCTV System Should You Choose in Silchar?',
     breadcrumbName: 'DVR vs NVR Guide',
     cardTag: 'CCTV ARCHITECTURE · DEC 2026',
     cardTitle: 'DVR vs NVR: Which CCTV System Should You Choose?',
-    cardDesc: 'Key differences in cabling, image clarity, PoE power, and expandability.',
+    cardDesc: 'Compare camera compatibility, cabling, power, and expansion options.',
     readTime: '4 min read',
     publishedDate: '2026-12-12',
     modifiedDate: '2026-12-12',
@@ -176,24 +175,24 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">DVR vs NVR Guide</span>
         </nav>
-        <span class="eyebrow">CCTV Planning · Silchar &amp; Barak Valley</span>
-        <h1 style="margin-bottom:var(--space-2);">DVR vs NVR: Which CCTV System Should You Choose in Silchar?</h1>
+        <span class="eyebrow">CCTV planning</span>
+        <h1 style="margin-bottom:var(--space-2);">DVR vs NVR: How to Choose a CCTV Recorder</h1>
         <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5);">
-          Published: December 12, 2026 · Updated: December 12, 2026 · Author: Nilakshith Enterprise Engineering Team
+          Published: December 12, 2026 · Updated: December 12, 2026 · Nilakshith Enterprise
         </p>
 
         <p style="margin-bottom:var(--space-4); font-weight:500;">
-          <strong>Short answer:</strong> Choose a <strong>DVR (Digital Video Recorder)</strong> with coaxial cable if you are upgrading existing analog wiring on a tight budget, and choose an <strong>NVR (Network Video Recorder)</strong> with PoE IP cameras and Cat6 cabling for new commercial buildings, clearer digital zoom, and easier multi-floor expansion.
+          A <strong>DVR (Digital Video Recorder)</strong> is commonly used with HD analogue cameras and coaxial cabling. An <strong>NVR (Network Video Recorder)</strong> records video from IP cameras over a network. The right option depends on your existing wiring, site layout, and expansion plans.
         </p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Cabling &amp; Power Differences</h2>
-        <p style="margin-bottom:var(--space-4);">HD analog DVR cameras use 3+1 coaxial cable (carrying video plus DC power separately to each camera). IP NVR systems run over Cat6 Ethernet cable using Power over Ethernet (PoE), carrying both data and power over a single cable from a PoE switch or NVR port.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Cabling and power</h2>
+        <p style="margin-bottom:var(--space-4);">DVR installations commonly use coaxial cable for video, with power supplied separately. IP cameras can use Ethernet cabling; Power over Ethernet (PoE) can carry data and power on one cable when supported by the camera and switch or recorder.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Image Detail &amp; Multi-Floor Expansion</h2>
-        <p style="margin-bottom:var(--space-4);">Because IP cameras encode digital video inside the camera body, NVR setups scale cleanly across large campuses or multi-floor buildings via <a href="/network-infrastructure">structured Cat6/fiber uplinks and PoE switches</a>. For smaller 4-camera retail shops or single-storey homes, modern 2MP/5MP HD DVR systems remain practical and cost-effective.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Image quality and expansion</h2>
+        <p style="margin-bottom:var(--space-4);">Image quality depends on the camera and recorder specifications, not only the recorder type. Larger sites may benefit from network cabling and managed switching. Existing analogue cabling may make a compatible DVR a practical option for an upgrade.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Remote Viewing &amp; Storage</h2>
-        <p style="margin-bottom:var(--space-4);">Both DVR and NVR systems support smartphone live view and playback when connected to your site network. Always size surveillance-grade hard drives (e.g., 1 TB to 4 TB+) for your desired retention window.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Remote viewing and storage</h2>
+        <p style="margin-bottom:var(--space-4);">Both recorder types may support remote viewing when configured and connected to the internet. Storage needs depend on the number of cameras, resolution, recording settings, and how long footage must be retained.</p>
 
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
@@ -202,26 +201,26 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         </ul>
 
         <div style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5);">
-          <h3 style="margin-bottom:var(--space-2);">Compare DVR &amp; NVR Quotes for Your Site</h3>
-          <p style="margin-bottom:var(--space-3);">Schedule a site survey in Silchar or Cachar to compare HD DVR and PoE IP NVR options side by side.</p>
-          <a href="/contact?service=cctv-security" class="btn btn--primary">Request a CCTV Quote</a>
+          <h3 style="margin-bottom:var(--space-2);">Choose a system for your site</h3>
+          <p style="margin-bottom:var(--space-3);">Contact us to discuss your current wiring, camera requirements, and recording needs.</p>
+          <a href="/contact?service=cctv-security" class="btn btn--primary">Discuss CCTV options</a>
         </div>
       </div>
     </article>`,
   },
   {
     slug: 'why-office-wifi-drops-vlan-access-points',
-    title: 'Why Office Wireless Drops & How VLANs Fix It | Nilakshith',
+    title: 'Why Office Wi-Fi Drops and How to Improve It | Nilakshith',
     description:
-      'Learn why commercial office wireless networks drop under load and how wired PoE access points, managed switches, and VLAN segmentation fix congestion.',
-    ogTitle: 'Why Office Wireless Drops Under Load & How VLANs Fix It',
+      'Common causes of unreliable office Wi-Fi, from access point placement and interference to network capacity and configuration.',
+    ogTitle: 'Common Causes of Office Wi-Fi Problems',
     ogDesc:
-      'Learn why office wireless networks drop under load and how access points and VLAN segmentation fix congestion.',
-    headline: 'Why Office Wireless Drops Under Load — And How VLANs & Access Points Fix It',
+      'Review access point placement, interference, capacity, and network configuration when troubleshooting office Wi-Fi.',
+    headline: 'Why Office Wi-Fi Drops and What to Check',
     breadcrumbName: 'Office Wireless & VLANs',
     cardTag: 'IT NETWORKING · DEC 2026',
-    cardTitle: 'Why Office Wireless Drops Under Load — And How VLANs Fix It',
-    cardDesc: 'Resolving dead zones and LAN congestion with PoE access points and VLANs.',
+    cardTitle: 'Why Office Wi-Fi Drops and What to Check',
+    cardDesc: 'Check access point placement, interference, capacity, and configuration.',
     readTime: '4 min read',
     publishedDate: '2026-12-06',
     modifiedDate: '2026-12-12',
@@ -232,26 +231,26 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Office Wireless &amp; VLANs</span>
         </nav>
-        <span class="eyebrow">IT Networking · Silchar &amp; Barak Valley</span>
-        <h1 style="margin-bottom:var(--space-3);">Why Office Wireless Drops Under Load — And How VLANs &amp; Access Points Fix It</h1>
+        <span class="eyebrow">Office networking</span>
+        <h1 style="margin-bottom:var(--space-3);">Why Office Wi-Fi Drops and What to Check</h1>
         <div class="blog-meta" style="display:flex; flex-wrap:wrap; gap:var(--space-3); font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5); padding-bottom:var(--space-4); border-bottom:1px solid var(--color-border);">
-          <span>By Nilakshith Enterprise Engineering Team</span>
+          <span>Nilakshith Enterprise</span>
           <span>·</span>
           <span>Updated: Dec 12, 2026</span>
         </div>
-        <p style="font-size:var(--text-lg); line-height:1.75; margin-bottom:var(--space-5);"><strong>Short answer:</strong> Most office disconnections happen inside the building rather than on the external line — a single consumer router cannot handle 25–40 devices across concrete partitions. Replacing repeaters with wired PoE access points and VLAN segmentation fixes roaming drops and traffic congestion.</p>
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Why a Single Wireless Device Fails in Commercial Spaces</h2>
-        <p style="margin-bottom:var(--space-4);">Reinforced concrete walls, glass partitions, and simultaneous staff phones, laptops, and POS terminals overwhelm basic single-unit setups. Devices cling to weak signals instead of roaming cleanly.</p>
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Wired Access Points Over Structured Cabling</h2>
-        <p style="margin-bottom:var(--space-4);">Deploying ceiling-mounted Power-over-Ethernet (PoE) access points connected via Cat6 structured cabling distributes client load evenly across rooms and floors without wireless repeater bottlenecks.</p>
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. VLAN Segmentation for Security and Stability</h2>
-        <p style="margin-bottom:var(--space-4);">Separating Staff, Guest, and CCTV/IoT traffic onto dedicated IEEE 802.1Q VLANs on a managed L2/L3 switch prevents broadcast storms and keeps internal servers and cameras isolated from visitor devices. See also our <a href="/blog/office-lan-wan-vlan-network-setup-guide">Office Networking Setup Guide</a>.</p>
+        <p style="font-size:var(--text-lg); line-height:1.75; margin-bottom:var(--space-5);">Office Wi-Fi problems can come from weak coverage, interference, too many devices for the equipment, or incorrect network settings. Check the wireless environment and wired network before replacing hardware.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Check coverage and interference</h2>
+        <p style="margin-bottom:var(--space-4);">Walls, floors, equipment, and nearby wireless networks can affect signal strength. Map where the connection drops and check whether access points are positioned to cover those areas.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Review access points and cabling</h2>
+        <p style="margin-bottom:var(--space-4);">For larger offices, multiple wired access points may provide more consistent coverage than a single router or wireless repeaters. Site layout and the number of connected devices should guide their placement.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Check network configuration</h2>
+        <p style="margin-bottom:var(--space-4);">Review access point settings, switch capacity, and network traffic. VLANs can separate staff, guest, and camera devices when the equipment and network design support them. See our <a href="/blog/office-lan-wan-vlan-network-setup-guide">office networking guide</a>.</p>
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
           <li>IEEE 802.1Q Virtual LAN (VLAN) &amp; IEEE 802.11 Wireless Roaming Standards</li>
           <li>Nilakshith Enterprise <a href="/network-infrastructure">IT Networking &amp; LAN/WAN Infrastructure</a></li>
         </ul>
-        <p style="margin-top:var(--space-6);"><a href="/network-infrastructure" class="btn btn--primary">Explore IT Networking Services</a> <a href="/contact?service=network-infrastructure" class="btn btn--outline">Request a Site Assessment</a></p>
+        <p style="margin-top:var(--space-6);"><a href="/network-infrastructure" class="btn btn--primary">View networking services</a> <a href="/contact?service=network-infrastructure" class="btn btn--outline">Discuss your network</a></p>
       </div>
     </article>`,
   },
@@ -259,15 +258,15 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
     slug: 'office-lan-wan-vlan-network-setup-guide',
     title: 'Office Networking Setup Guide: LAN, WAN & Cabling | Nilakshith',
     description:
-      'Complete office networking setup guide for Silchar businesses: LAN vs WAN, Cat6 structured cabling, managed switches, routers, and server racks.',
+      'A guide to office network planning, including LAN and WAN connections, structured cabling, switches, routers, and equipment racks.',
     ogTitle: 'Office Networking Setup Guide: LAN, WAN & Structured Cabling',
     ogDesc:
-      'How to plan LAN/WAN cabling, PoE switches, routers, and wall-mount racks for offices and schools in Silchar.',
-    headline: 'Office Networking Setup Guide: LAN, WAN, Switches & Structured Cabling in Silchar',
+      'Understand the main components of an office network and what to consider during planning.',
+    headline: 'Planning an Office Network: LAN, WAN, Cabling, and Equipment',
     breadcrumbName: 'Office Networking Guide',
     cardTag: 'LAN / WAN · DEC 2026',
     cardTitle: 'Office Networking Setup Guide: LAN, WAN & Cabling',
-    cardDesc: 'Understanding LAN vs WAN, Cat6 cabling, rack design, and troubleshooting.',
+    cardDesc: 'A practical overview of LAN, WAN, cabling, switches, and racks.',
     readTime: '5 min read',
     publishedDate: '2026-12-12',
     modifiedDate: '2026-12-12',
@@ -278,28 +277,28 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Office Networking Guide</span>
         </nav>
-        <span class="eyebrow">IT Infrastructure · Silchar &amp; Cachar</span>
-        <h1 style="margin-bottom:var(--space-2);">Office Networking Setup Guide: LAN, WAN, Switches &amp; Structured Cabling</h1>
+        <span class="eyebrow">Office networking</span>
+        <h1 style="margin-bottom:var(--space-2);">Planning an Office Network</h1>
         <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5);">
-          Published: December 12, 2026 · Updated: December 12, 2026 · Author: Nilakshith Enterprise Engineering Team
+          Published: December 12, 2026 · Updated: December 12, 2026 · Nilakshith Enterprise
         </p>
 
         <p style="margin-bottom:var(--space-4); font-weight:500;">
-          <strong>Short answer:</strong> A dependable office network separates internal <strong>LAN</strong> cabling (Cat6 drops, patch panels, managed switches, and PoE access points) from <strong>WAN</strong> perimeter routing and firewall security — mounted inside a labeled, lockable rack so faults can be isolated in minutes.
+          An office network connects users and equipment within a site and provides a route to external networks or other branches. Planning should account for the building, users, devices, security requirements, and future changes.
         </p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Difference Between LAN and WAN Networking</h2>
-        <p style="margin-bottom:var(--space-4);">Your <strong>LAN (Local Area Network)</strong> connects workstations, printers, billing terminals, IP cameras, and servers within your office or campus at Gigabit speeds. Your <strong>WAN (Wide Area Network)</strong> links your internal LAN to external telecom circuits or branch offices via an enterprise router and firewall.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Separate local and external connections</h2>
+        <p style="margin-bottom:var(--space-4);">A <strong>LAN (Local Area Network)</strong> connects devices within an office or campus. A <strong>WAN (Wide Area Network)</strong> connects separate sites or links the local network to external services through a router and, where needed, a firewall.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Essential Components for a Small or Mid-Sized Office</h2>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Choose equipment for the site</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-4);">
-          <li><strong>Structured Cat6/Cat6A Cabling:</strong> Terminated cleanly into keystone jacks and numbered patch panels inside PVC trunking.</li>
-          <li><strong>Managed Gigabit / PoE Switch:</strong> Powers IP phones, ceiling wireless access points, and PoE CCTV cameras while supporting VLAN isolation.</li>
-          <li><strong>Lockable Wall-Mount or 42U Rack:</strong> Protects switches, fiber media converters, and UPS backup from dust and accidental unplugging.</li>
+          <li><strong>Structured cabling:</strong> Cat6 or Cat6A runs, wall outlets, and patch panels planned around desks and equipment.</li>
+          <li><strong>Switches:</strong> Port count, speed, PoE support, and management features should match connected devices.</li>
+          <li><strong>Equipment rack:</strong> A suitable enclosure helps organize and protect network equipment.</li>
         </ul>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. How Businesses Troubleshoot Network Connectivity Problems</h2>
-        <p style="margin-bottom:var(--space-4);">When office connectivity drops, structured port labeling lets technicians test layer-by-layer: verify patch-cord and wall-jack continuity, check switch PoE/link LEDs, isolate VLAN broadcast loops, and separate internal LAN issues from WAN gateway faults.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">3. Make troubleshooting easier</h2>
+        <p style="margin-bottom:var(--space-4);">Label ports and cabling, keep a simple network diagram, and record key equipment settings. These records help identify whether a problem is with a device, cable, switch, router, or external connection.</p>
 
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
@@ -308,9 +307,9 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         </ul>
 
         <div style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5);">
-          <h3 style="margin-bottom:var(--space-2);">Plan Your Office Network With Local Engineers</h3>
-          <p style="margin-bottom:var(--space-3);">See our <a href="/projects">dressed 42U &amp; wall-mount rack builds</a> or book an office network survey in Silchar.</p>
-          <a href="/contact?service=network-infrastructure" class="btn btn--primary">Request Network Survey</a>
+          <h3 style="margin-bottom:var(--space-2);">Discuss your office network</h3>
+          <p style="margin-bottom:var(--space-3);">View examples in our <a href="/projects">project gallery</a> or contact us about a site assessment.</p>
+          <a href="/contact?service=network-infrastructure" class="btn btn--primary">Contact our team</a>
         </div>
       </div>
     </article>`,
@@ -319,15 +318,15 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
     slug: 'what-to-check-before-signing-amc-barak-valley',
     title: 'What to Check Before Signing an AMC Contract | Nilakshith',
     description:
-      'A practical checklist of response terms, preventive maintenance visits, and spare-part exclusions before signing an IT or CCTV AMC contract in Barak Valley.',
+      'Questions to ask about service response, scheduled maintenance, parts, and exclusions before agreeing to an IT or CCTV AMC.',
     ogTitle: 'What to Check Before Signing an IT or CCTV AMC',
     ogDesc:
-      'Response terms, preventive visits, and exclusions to verify before signing an IT or CCTV AMC.',
-    headline: 'What to Check Before Signing an IT or CCTV AMC Contract in Barak Valley',
+      'Review service visits, response terms, parts, and exclusions in an IT or CCTV maintenance contract.',
+    headline: 'What to Check Before Signing an IT or CCTV AMC',
     breadcrumbName: 'AMC Contract Checklist',
     cardTag: 'AMC & SUPPORT · DEC 2026',
     cardTitle: 'What to Check Before Signing an IT or CCTV AMC',
-    cardDesc: 'Preventive visits, spare-part terms, and coverage checks before signing.',
+    cardDesc: 'Review visit schedules, response terms, parts, and coverage.',
     readTime: '4 min read',
     publishedDate: '2026-12-06',
     modifiedDate: '2026-12-12',
@@ -338,21 +337,21 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">AMC Contract Checklist</span>
         </nav>
-        <span class="eyebrow">AMC &amp; Maintenance · Silchar &amp; Barak Valley</span>
-        <h1 style="margin-bottom:var(--space-2);">What to Check Before Signing an IT or CCTV AMC Contract</h1>
+        <span class="eyebrow">Maintenance agreements</span>
+        <h1 style="margin-bottom:var(--space-2);">What to Check Before Signing an IT or CCTV AMC</h1>
         <p style="font-size:var(--text-sm); color:var(--color-text-secondary); margin-bottom:var(--space-5);">
-          Published: December 6, 2026 · Updated: December 12, 2026 · Author: Nilakshith Enterprise Engineering Team
+          Published: December 6, 2026 · Updated: December 12, 2026 · Nilakshith Enterprise
         </p>
 
         <p style="margin-bottom:var(--space-4); font-weight:500;">
-          <strong>Short answer:</strong> Before signing any Annual Maintenance Contract (AMC) in Silchar or Barak Valley, confirm four specifics in writing: (1) on-site visit turnaround expectations, (2) scheduled preventive visits per year, (3) whether consumables and spares (BNCs, power adapters, hard drives) are included or billed separately, and (4) local technician availability.
+          Before signing an Annual Maintenance Contract (AMC), check what equipment is covered, how often visits are scheduled, how support requests are handled, and whether parts are included or charged separately. Ask for these terms in writing.
         </p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Comprehensive vs. Non-Comprehensive AMC</h2>
-        <p style="margin-bottom:var(--space-4);">A non-comprehensive AMC covers technician visits, lens cleaning, NVR health checks, and minor connector fixes, while spare hardware (hard drives, damaged cameras, PSUs) is billed on approval. A comprehensive AMC bundles specified spare replacements.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">1. Confirm what the plan covers</h2>
+        <p style="margin-bottom:var(--space-4);">Some plans cover labour and scheduled checks, while replacement equipment and consumables may be charged separately. If parts are included, confirm which items and limits are covered.</p>
 
-        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Preventive Checks Prevent Silent Recording Failures</h2>
-        <p style="margin-bottom:var(--space-4);">Many shops discover a failed surveillance hard drive or loose power adapter only after an incident. Scheduled preventive visits verify recording retention, time sync, camera angles, and rack ventilation.</p>
+        <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">2. Agree on maintenance visits</h2>
+        <p style="margin-bottom:var(--space-4);">Ask how many preventive visits are included and what each visit covers. For CCTV, this may include checking recording, camera condition, connections, and equipment ventilation.</p>
 
         <h2 style="margin-top:var(--space-6); margin-bottom:var(--space-2);">Sources &amp; References</h2>
         <ul style="list-style:disc; padding-left:var(--space-5); margin-bottom:var(--space-5);">
@@ -362,9 +361,9 @@ const POST_SEEDS: readonly BlogPostSeed[] = [
         </ul>
 
         <div style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5);">
-          <h3 style="margin-bottom:var(--space-2);">Need an AMC Quote for Your Premises?</h3>
-          <p style="margin-bottom:var(--space-3);">Review our <a href="/cctv-security#amc">CCTV AMC</a> and <a href="/it-support">IT AMC</a> options or request a tailored quote.</p>
-          <a href="/contact?service=cctv-security" class="btn btn--primary">Request AMC Quote</a>
+          <h3 style="margin-bottom:var(--space-2);">Need maintenance support?</h3>
+          <p style="margin-bottom:var(--space-3);">Read about our <a href="/cctv-security#amc">CCTV maintenance</a> and <a href="/it-support">IT support</a>, or contact us to discuss your requirements.</p>
+          <a href="/contact?service=cctv-security" class="btn btn--primary">Discuss an AMC</a>
         </div>
       </div>
     </article>`,
@@ -405,7 +404,9 @@ export const BLOG_POSTS: readonly BlogPost[] = POST_SEEDS.map((seed) => {
             inLanguage: 'en-IN',
             author: {
               '@type': 'Organization',
-              name: `${SITE.name} Engineering Team`,
+              '@id': `${SITE.url}/#business`,
+              name: SITE.name,
+              url: `${SITE.url}/about`,
             },
             publisher: { '@id': `${SITE.url}/#business` },
             mainEntityOfPage: canonical,

@@ -15,7 +15,7 @@ export function CertifiedTrustStrip({ compact = false }: { compact?: boolean }) 
       <div className="ds-container">
         <div className="ne-cert-strip__inner">
           <div>
-            <Eyebrow align="left">CERTIFIED &amp; TRUSTED</Eyebrow>
+            <Eyebrow align="left">CREDENTIALS</Eyebrow>
             <h2 id="certified-trust-heading" className="ne-cert-strip__title">
               Official Partner Appointments &amp; Engineering Credentials
             </h2>

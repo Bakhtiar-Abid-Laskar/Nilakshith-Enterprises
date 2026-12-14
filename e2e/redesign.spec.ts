@@ -245,6 +245,8 @@ test('Mobile drawer navigation, search removal, and single circular WhatsApp FAB
   // 2. Single circular floating WhatsApp FAB at bottom-right
   const waBtn = page.locator('a[data-wa-cta="floating-button"]');
   await expect(waBtn).toHaveCount(1);
+  await expect(waBtn).toBeHidden();
+  await page.locator('#services').scrollIntoViewIfNeeded();
   await expect(waBtn).toBeVisible();
   await expect(waBtn).toHaveAttribute('aria-label', 'Chat with us on WhatsApp');
   await expect(waBtn).toHaveAttribute(

@@ -907,6 +907,12 @@
   gap: 10px;
 }
 
+@media (max-width: 767px) {
+  .ne-wa-float-wrap[data-home-hero-visible='true'] {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .ne-wa-float-wrap {
     right: 24px;

@@ -16,13 +16,25 @@ describe('Google Form mapping & sanitization (src/lib/googleForm.ts)', () => {
       'CCTV & Security Surveillance Solutions'
     );
     expect(mapServiceToGoogleOption('Website Design & Development')).toBe(
-      'Website Design & DevelopmentWebsite Design & Development'
+      'Website Design & Development'
     );
     expect(mapServiceToGoogleOption('Mobile App Development')).toBe('Mobile App Development');
     expect(mapServiceToGoogleOption('IT Support & Technical Services')).toBe(
       'IT Support & Technical Services'
     );
     expect(mapServiceToGoogleOption('Solar Energy Solutions')).toBe('Solar Energy Solutions');
+  });
+
+  it('submits the exact website service choice expected by Google Forms', () => {
+    const fields = normalizeEnquiryBody({
+      [CONTACT_FORM_FIELDS.name]: 'Rajesh Das',
+      [CONTACT_FORM_FIELDS.phone]: '9706817032',
+      [CONTACT_FORM_FIELDS.service]: 'Website Design & Development',
+    });
+
+    expect(buildGoogleFormParams(fields).get(GOOGLE_FORM_ENTRIES.service)).toBe(
+      'Website Design & Development'
+    );
   });
 
   it('rejects unknown service strings', () => {

@@ -17,20 +17,12 @@ export const GOOGLE_FORM_ENTRIES = {
 } as const;
 
 /**
- * Exact lookup mapping from site Service dropdown labels (plus legacy live value)
- * to the exact option strings configured in the live Google Form dropdown.
- * Note: Option 3 in the live Google Form currently has the value pasted twice
- * ("Website Design & DevelopmentWebsite Design & Development").
+ * Maps the site's service labels to the matching choices in the live Google Form.
  */
 export const GOOGLE_FORM_SERVICE_MAP: Record<string, string> = {
   'Network Infrastructure & IT Solutions': 'Network Infrastructure & IT Solutions',
   'CCTV & Security Surveillance Solutions': 'CCTV & Security Surveillance Solutions',
-  'Website Design & Development':
-    process.env.GOOGLE_FORM_OPTION_WEBSITE ||
-    'Website Design & DevelopmentWebsite Design & Development',
-  'Website Design & DevelopmentWebsite Design & Development':
-    process.env.GOOGLE_FORM_OPTION_WEBSITE ||
-    'Website Design & DevelopmentWebsite Design & Development',
+  'Website Design & Development': 'Website Design & Development',
   'Mobile App Development': 'Mobile App Development',
   'IT Support & Technical Services': 'IT Support & Technical Services',
   'Solar Energy Solutions': 'Solar Energy Solutions',

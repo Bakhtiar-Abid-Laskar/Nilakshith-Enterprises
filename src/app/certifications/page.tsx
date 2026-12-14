@@ -21,11 +21,11 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Certifications & Engineering Credentials | Nilakshith',
   description:
-    'Official partner appointments & training credentials of Nilakshith Enterprise in Silchar: Bharti Airtel Partner, APN Solar, Cisco Networking Academy, TGM.',
+    'View partner appointments and technical training credentials held by Nilakshith Enterprise and its team.',
   path: '/certifications',
   ogTitle: 'Certifications & Partner Recognition | Nilakshith Enterprise',
   ogDescription:
-    'Official manufacturer partnerships and networking/firewall engineering credentials backing our Silchar & Barak Valley installations.',
+    'Partner appointments and technical training credentials for the Silchar-based Nilakshith Enterprise team.',
 });
 
 export default function CertificationsPage() {
@@ -71,9 +71,9 @@ export default function CertificationsPage() {
             ]}
           />
         }
-        eyebrow="CREDENTIALS & PARTNERSHIPS"
-        title="Certifications & Partner Recognition"
-        description="Official brand appointments and technical engineering training credentials held by Nilakshith Enterprise and our team."
+        eyebrow="CREDENTIALS"
+        title="Certifications and partner appointments"
+        description="Review the partner appointments and technical training credentials held by Nilakshith Enterprise and its team."
       />
 
       <StripeBand variant="hero-base" />
@@ -86,9 +86,9 @@ export default function CertificationsPage() {
         <div className="ds-container">
           <div style={{ marginBottom: 'clamp(28px, 4vw, 36px)' }}>
             <SectionHeading
-              eyebrow="VERIFIED CREDENTIALS"
-              title="Brand Partnerships & Training"
-              subtitle="Company partner appointments and engineering certifications. Click any card to inspect the document."
+              eyebrow="DOCUMENTS"
+              title="Partner appointments and training"
+              subtitle="Select a card to view the corresponding credential."
               align="center"
               id="certs-grid-heading"
             />
@@ -99,8 +99,8 @@ export default function CertificationsPage() {
       </section>
 
       <ConvergingCta
-        title="Work With a Certified Local Engineering Team"
-        subtitle="Reach out to our Silchar office for structured networking, CCTV security, or solar installation quotes."
+        title="Discuss a project with our team"
+        subtitle="Contact our Silchar office about networking, CCTV, or solar installation."
       />
     </main>
   );

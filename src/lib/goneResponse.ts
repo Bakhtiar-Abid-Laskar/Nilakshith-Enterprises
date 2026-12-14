@@ -25,7 +25,7 @@ export function buildGoneResponse(): Response {
   <main>
     <h1>410 Gone — Page Permanently Removed</h1>
     <p>This requested page has been permanently removed because that legacy service is discontinued.</p>
-    <p>Our engineering team in Silchar focuses on:</p>
+    <p>Our current services include:</p>
     <ul>
       <li><a href="${SITE.url}/cctv-security">CCTV Camera Installation &amp; AMC Maintenance</a></li>
       <li><a href="${SITE.url}/network-infrastructure">IT Networking &amp; Structured LAN/WAN Infrastructure</a></li>

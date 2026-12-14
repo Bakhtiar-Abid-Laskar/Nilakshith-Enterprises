@@ -29,10 +29,10 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith',
   description:
-    'Explore 6 verified services in Silchar & Barak Valley: CCTV installation & AMC, IT networking (LAN/WAN), IT support, website design, mobile apps & solar energy.',
+    'Explore CCTV installation, network infrastructure, IT support, website and app development, and solar services in Silchar and Barak Valley.',
   ogTitle: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith Enterprise',
   ogDescription:
-    'CCTV camera installation & AMC, IT network infrastructure, IT support, website & mobile app development, and solar energy solutions in Silchar and Barak Valley.',
+    'CCTV, IT networking, IT support, website and app development, and solar services in Silchar and Barak Valley.',
   path: '/services',
 });
 
@@ -46,7 +46,7 @@ export default function ServicesHubPage() {
         url: `${SITE.url}/services`,
         name: 'CCTV, IT Networking, Web & Solar Services in Silchar | Nilakshith',
         description:
-          'Explore 6 verified services in Silchar & Barak Valley: CCTV installation & AMC, IT networking (LAN/WAN), IT support, website design, mobile apps & solar energy.',
+          'Explore CCTV, network infrastructure, IT support, website and app development, and solar services in Silchar and Barak Valley.',
         type: 'CollectionPage',
       }),
       buildBreadcrumbNode([
@@ -79,9 +79,9 @@ export default function ServicesHubPage() {
             ]}
           />
         }
-        eyebrow="ALL SOLUTIONS · 01–06"
-        title="CCTV, IT Networking, Web & Solar Services in Silchar"
-        description="Six specialized engineering and digital services for homes, shops, offices, and institutions across Silchar, Cachar, and Barak Valley."
+        eyebrow="OUR SERVICES"
+        title="Technology services in Silchar"
+        description="CCTV, network infrastructure, IT support, website and app development, and solar services for homes, businesses, and institutions."
       />
 
       <StripeBand variant="hero-base" />
@@ -140,12 +140,11 @@ export default function ServicesHubPage() {
             className="ds-h2"
             style={{ marginTop: '8px', marginBottom: '10px' }}
           >
-            Based in Silchar, Expanding Across Barak Valley
+            Based in Silchar, serving Barak Valley
           </h2>
           <p className="ds-body" style={{ maxWidth: '680px', marginBottom: '24px' }}>
-            All six engineering verticals are dispatched directly from our Rangirkhari office at{' '}
-            {SITE.address.fullAddress}. We provide same-day local response during{' '}
-            {SITE.hours.officeDisplay.toLowerCase()}, backed by 24/7 emergency support on{' '}
+            Our office is at {SITE.address.fullAddress}. Office hours are{' '}
+            {SITE.hours.officeDisplay}; the office is closed on Sundays. For urgent support, call{' '}
             <a href={`tel:${SITE.phone}`} style={{ color: 'var(--blue-600)', fontWeight: 600 }}>
               {SITE.phoneDisplay}
             </a>
@@ -166,7 +165,7 @@ export default function ServicesHubPage() {
               Schedule a Site Survey →
             </Button>
             <Button href="/projects" variant="secondary" compact>
-              View Verified Installations
+              View project examples
             </Button>
             <Button href="/blog" variant="secondary" compact>
               Read CCTV &amp; IT Guides

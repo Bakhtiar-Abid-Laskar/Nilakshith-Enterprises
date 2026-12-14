@@ -35,18 +35,16 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ServiceCard } from '@/components/ui/ServiceCard';
 import { StripeBand } from '@/components/ui/StripeBand';
 import { SERVICES_LIST } from '@/content/services';
-import { SITE } from '@/content/site';
+import { SITE, SITE_HOME_DESCRIPTION, SITE_HOME_TITLE } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
-  description:
-    'Looking for CCTV installation, AMC maintenance, or IT networking in Silchar? Contact Nilakshith Enterprise for security, LAN/WAN, web & solar solutions.',
+  title: SITE_HOME_TITLE,
+  description: SITE_HOME_DESCRIPTION,
   alternates: { canonical: `${SITE.url}/` },
   openGraph: {
     type: 'website',
-    title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
-    description:
-      'CCTV camera installation & AMC, IT networking, LAN/WAN cabling, web & app development, IT support & solar solutions in Silchar & Barak Valley. 500+ customers.',
+    title: SITE_HOME_TITLE,
+    description: SITE_HOME_DESCRIPTION,
     url: `${SITE.url}/`,
     siteName: SITE.name,
     locale: 'en_IN',
@@ -61,43 +59,42 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
-    description:
-      'CCTV installation & AMC, IT networking, web & app development, IT support & solar solutions in Silchar, Cachar & Barak Valley.',
+    title: SITE_HOME_TITLE,
+    description: SITE_HOME_DESCRIPTION,
     images: [`${SITE.url}/images/og-nilakshith.webp`],
   },
 };
 
 const HOME_FAQS = [
   {
-    question: 'Who provides professional CCTV installation and IT networking in Silchar?',
+    question: 'Which services does Nilakshith Enterprise provide in Silchar?',
     answer:
-      'Nilakshith Enterprise, located on Kathal Road in Rangirkhari, Silchar (Assam 788005), provides IP/HD CCTV camera installation, CCTV Annual Maintenance Contracts (AMC), LAN/WAN IT networking, IT support, web & app development, and rooftop solar installations across Silchar, Cachar, and Barak Valley.',
+      'From our office in Rangirkhari, Silchar, we provide CCTV installation and maintenance, network infrastructure, IT support, website and mobile app development, and solar installations across Silchar, Cachar, and Barak Valley.',
   },
   {
-    question: 'What areas does Nilakshith Enterprise cover from Silchar?',
+    question: 'Where do you provide on-site service?',
     answer:
-      'We are based on Kathal Road, Rangirkhari in Silchar and serve Silchar, Cachar district, and expanding areas across Barak Valley for on-site surveys, installations, and Annual Maintenance Contracts.',
+      'We are based in Rangirkhari, Silchar, and serve Silchar and Cachar. Contact us to confirm availability for your location elsewhere in Barak Valley.',
   },
   {
-    question: 'How much does CCTV installation or office networking cost in Silchar?',
+    question: 'How do you price CCTV or office network projects?',
     answer:
-      'Pricing depends on camera count, IP PoE vs. HD analog hardware, NVR/DVR storage capacity, Cat6/fiber cable run length, and switch count. We provide transparent itemized quotes after a site assessment rather than guessing fixed rates.',
+      'The estimate depends on your site, equipment, cabling, and installation requirements. After reviewing the scope, we provide an itemized quotation before work begins.',
   },
   {
-    question: 'What is included in your CCTV and IT Annual Maintenance Contracts (AMC)?',
+    question: 'What can an Annual Maintenance Contract include?',
     answer:
-      'Both CCTV and IT AMC plans include scheduled preventive visits, lens and connector checks, NVR/DVR recording health verification, workstation/LAN diagnostics, and priority on-site fault resolution backed by our 24/7 emergency line.',
+      'Coverage depends on the agreed plan. It may include scheduled inspections, equipment checks, troubleshooting, and on-site support. The quotation or AMC will set out the included visits and response terms.',
   },
   {
-    question: 'What networking setup does a small office or school in Silchar need?',
+    question: 'What network setup might a small office need?',
     answer:
-      'Most offices and schools benefit from labeled Cat6 structured cabling, a managed Gigabit or PoE switch inside a wall-mount rack, enterprise router/firewall rules with VLAN isolation, and wired ceiling access points.',
+      'It depends on the building and the number of users and devices. A typical setup may include structured cabling, a managed switch, a router, and access points. We can assess your site and recommend a suitable design.',
   },
   {
-    question: 'What are your support and emergency response hours?',
+    question: 'When is your team available?',
     answer:
-      'Regular office hours are Mon–Sat, 9:00 AM – 7:00 PM IST (Sunday closed) with same-day local response. A 24/7 emergency support line is available at +91 97068 17032.',
+      'Our office is open Monday to Saturday, 9 AM–7 PM IST, and closed on Sunday. For urgent support, call +91 97068 17032.',
   },
 ] as const;
 
@@ -114,22 +111,22 @@ const PROTECTED_BRANDS = [
 const WHY_CHOOSE = [
   {
     index: '1',
-    title: '1. Professional Installation',
-    body: 'Neat structured cabling, labelled hardware racks, and documented handover testing carried out directly by our Silchar team.',
+    title: 'Careful installation',
+    body: 'Our Silchar team labels cabling, organizes equipment, and tests the installation before handover.',
     href: '/about',
     visual: 'network' as const,
   },
   {
     index: '2',
-    title: '2. Customer-Focused Service',
-    body: 'Same-day local support during office hours (Mon–Sat, 9 AM – 7 PM IST), plus a 24/7 emergency support line.',
+    title: 'Local support',
+    body: 'Speak directly with our team in Silchar during office hours. Call our support line for urgent issues.',
     href: '/contact',
     visual: 'support' as const,
   },
   {
     index: '3',
-    title: '3. Reliable Technology Solutions',
-    body: 'Founded in 2022 and backed by 10+ years of field engineering experience serving 500+ customers across Silchar.',
+    title: 'Experience across services',
+    body: 'Established in 2022, with more than 10 years of field engineering experience and over 500 customers served.',
     href: '/services',
     visual: 'solar' as const,
   },
@@ -138,23 +135,23 @@ const WHY_CHOOSE = [
 const PROCESS_STEPS = [
   {
     step: 1,
-    title: 'Share Your Requirements',
-    body: 'Call, WhatsApp, or submit the quick enquiry form with your requirement and site location.',
+    title: 'Tell us what you need',
+    body: 'Call, message us on WhatsApp, or send an enquiry with a few details about your project.',
   },
   {
     step: 2,
-    title: 'Get a Consultation',
-    body: 'Our Silchar team conducts an on-site survey or scope review for accurate equipment sizing.',
+    title: 'Review the scope',
+    body: 'We discuss your requirements and, where needed, arrange a site visit in Silchar or the surrounding area.',
   },
   {
     step: 3,
-    title: 'Receive Your Solution',
-    body: 'Review a transparent, itemized proposal tailored to your site layout and budget.',
+    title: 'Receive a quotation',
+    body: 'We prepare an itemized quotation based on the agreed scope and site requirements.',
   },
   {
     step: 4,
-    title: 'Installation & Support',
-    body: 'Clean deployment, complete testing, and optional AMC preventive support after handover.',
+    title: 'Installation and support',
+    body: 'We install and test the agreed solution, then provide support as set out in your quotation or AMC.',
   },
 ] as const;
 
@@ -200,10 +197,8 @@ export default function HomePage() {
       buildWebsiteNode(),
       buildWebPageNode({
         url: `${SITE.url}/`,
-        name: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
-        description:
-          'CCTV camera installation & AMC, IT networking, LAN/WAN infrastructure, website & app development, IT support & solar solutions in Silchar, Cachar & Barak Valley.',
-        speakableSelectors: ['h1', '.ne-hero-light__sub', '.ne-service-card__title'],
+        name: SITE_HOME_TITLE,
+        description: SITE_HOME_DESCRIPTION,
       }),
       {
         '@type': 'ImageGallery',
@@ -227,19 +222,19 @@ export default function HomePage() {
               <div className="ne-hero-light__inner">
                 <Reveal variant="up" immediate delay={0}>
                   <Eyebrow align="left" className="ne-hero-eyebrow">
-                    CCTV &amp; IT NETWORKING PARTNER · SILCHAR, ASSAM
+                    TECHNOLOGY SERVICES · SILCHAR, ASSAM
                   </Eyebrow>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.04}>
                   <h1 className="ne-hero-light__h1">
-                    CCTV, IT Networking &amp; Tech Solutions.{' '}
-                    <span className="ne-hero-light__accent">Silchar, Assam.</span>
+                    CCTV, IT, web and solar services in{' '}
+                    <span className="ne-hero-light__accent">Silchar.</span>
                   </h1>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.08}>
                   <p className="ne-hero-light__sub">
-                    Professional CCTV camera installation &amp; AMC, LAN/WAN IT networking, web &amp;
-                    mobile apps, IT support, and solar systems from our Rangirkhari, Silchar team.
+                    CCTV, network infrastructure, IT support, website and app development, and solar
+                    services from our team in Rangirkhari.
                   </p>
                 </Reveal>
                 <Reveal variant="up" immediate delay={0.12}>
@@ -268,7 +263,7 @@ export default function HomePage() {
                     </div>
                     <div className="ne-hero-stat">
                       <span className="ne-hero-stat__val">6</span>
-                      <span className="ne-hero-stat__lbl">Service areas</span>
+                      <span className="ne-hero-stat__lbl">Services</span>
                     </div>
                     <div className="ne-hero-stat">
                       <span className="ne-hero-stat__val">Local</span>
@@ -291,7 +286,7 @@ export default function HomePage() {
       {/* 2. Client Logo Trust Band (Calm original-colour grid, zero ticker motion) */}
       <section className="ne-clients-band" data-strip-accent="4" aria-label="Clients we have served">
         <div className="ds-container">
-          <p className="ne-clients-band__label">TRUSTED BY BUSINESSES ACROSS INDUSTRIES</p>
+          <p className="ne-clients-band__label">ORGANIZATIONS WE HAVE WORKED WITH</p>
           <ul className="ne-clients-band__list" role="list">
             {PROTECTED_BRANDS.map((b) => (
               <li key={b.alt} className="ne-clients-band__item">
@@ -306,6 +301,11 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <p style={{ marginTop: '16px', textAlign: 'center' }}>
+            <Link href="/projects" className="ds-link-arrow">
+              View selected installations →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -319,8 +319,8 @@ export default function HomePage() {
         <div className="ds-container">
           <SectionHeading
             eyebrow="OUR SERVICES"
-            title="Technology & Infrastructure Solutions for Modern Businesses"
-            subtitle="Explore six specialized disciplines designed, installed, and supported by our Silchar team."
+            title="Services for businesses and institutions"
+            subtitle="Explore CCTV, networking, IT support, web and app development, and solar services from our Silchar team."
             align="center"
             id="services-heading"
           />
@@ -336,7 +336,7 @@ export default function HomePage() {
                   imageSrc={service.imageSrc}
                   imageAlt={service.imageAlt}
                   href={`/${service.slug}`}
-                  actionLabel="Learn More"
+                  actionLabel={`Explore ${service.shortName}`}
                 />
               </div>
             ))}
@@ -369,8 +369,8 @@ export default function HomePage() {
         <div className="ds-container">
           <SectionHeading
             eyebrow="WHY CHOOSE US"
-            title="Why Choose Nilakshith Enterprise"
-            subtitle="Local accountability, clean installation craftsmanship, and dependable post-handover support."
+            title="Working with Nilakshith Enterprise"
+            subtitle="A local team for project planning, installation, and ongoing technical support."
             align="center"
             id="why-choose-heading"
           />
@@ -394,7 +394,7 @@ export default function HomePage() {
                   <p className="ne-why-choose-card__body">{card.body}</p>
                   <div className="ne-why-choose-card__action">
                     <Link href={card.href} className="ne-service-card__link">
-                      <span>Learn more</span>
+                      <span>Explore</span>
                       <span className="ne-service-card__arrow" aria-hidden="true">
                         →
                       </span>
@@ -423,8 +423,8 @@ export default function HomePage() {
         <div className="ds-container">
           <SectionHeading
             eyebrow="HOW IT WORKS"
-            title="Simple Process from Enquiry to Handover"
-            subtitle="Clear assessment, itemized pricing, clean installation, and long-term local support."
+            title="From first conversation to handover"
+            subtitle="We review your requirements, agree on the scope, and test the completed installation."
             align="center"
             id="process-heading"
           />
@@ -461,8 +461,8 @@ export default function HomePage() {
         <div className="ds-container" style={{ maxWidth: '880px' }}>
           <SectionHeading
             eyebrow="FAQS"
-            title="Common Questions"
-            subtitle="Quick answers on Silchar service coverage, installation timelines, support hours, and AMC plans."
+            title="Frequently asked questions"
+            subtitle="Find answers about service coverage, project estimates, support hours, and maintenance plans."
             align="center"
             id="faq-heading"
           />
@@ -494,7 +494,7 @@ export default function HomePage() {
               <SectionHeading
                 eyebrow="GET IN TOUCH"
                 title="Request a Free Quote"
-                subtitle="Same-day local response during business hours. Send your project details or call our Silchar office directly."
+                subtitle="Tell us what you need, or contact our Silchar office by phone or WhatsApp."
                 align="left"
                 id="contact-heading"
               />

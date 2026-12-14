@@ -1,3 +1,7 @@
+export const SITE_HOME_TITLE = 'CCTV, IT & Solar in Silchar | Nilakshith Enterprise';
+export const SITE_HOME_DESCRIPTION =
+  'CCTV installation, networking, IT support, website and app development, and solar services for homes and businesses in Silchar, Cachar, and Barak Valley.';
+
 export const SITE = {
   name: 'Nilakshith Enterprise',
   shortName: 'Nilakshith',
@@ -13,7 +17,7 @@ export const SITE = {
   gstin: '18AMXPD3978P1ZV',
   foundingYear: '2022',
   entitySummary:
-    'Founded in 2022 and backed by 10+ years of field engineering experience, Nilakshith Enterprise (Rangirkhari, Silchar, Assam 788005) serves 500+ customers across CCTV camera installation & AMC, IT network infrastructure (LAN/WAN, fiber & enterprise Wi-Fi), IT support, website & mobile app development, and solar energy solutions in Silchar, Cachar, and Barak Valley.',
+    'Established in 2022, Nilakshith Enterprise is based in Rangirkhari, Silchar. The team has more than 10 years of field engineering experience and has served over 500 customers. Services include CCTV, network infrastructure, IT support, website and mobile app development, and solar energy. On-site availability in Cachar and other Barak Valley locations is confirmed based on project location.',
   address: {
     street: 'Kathal Road, Near Maharishi Vidyamandir, Rangirkhari',
     shortStreet: 'Kathal Road, Rangirkhari, Silchar, Assam 788005',
@@ -36,16 +40,17 @@ export const SITE = {
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350000!2d92.54!3d24.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x374e4bf68d1d8b05%3A0xfc15cedc07960658!2sNILAKSHITH%20ENTERPRISE!5e0!3m2!1sen!2sin!4v1718500000000',
   },
   hours: {
-    display: 'Office hours: Mon–Sat 9 AM–7 PM · Sun: Closed',
-    officeDisplay: 'Office hours: Mon–Sat 9 AM–7 PM',
-    emergencyDisplay: 'Emergency support: 24/7',
+    display: 'Mon–Sat 9 AM–7 PM · Sunday closed',
+    officeDisplay: 'Mon–Sat 9 AM–7 PM',
+    emergencyDisplay: '24/7 emergency support',
     opens: '09:00',
     closes: '19:00',
   },
-  serviceArea: 'Based in Silchar, expanding across Barak Valley',
+  serviceArea:
+    'Based in Silchar, serving Cachar; on-site availability in other Barak Valley locations is confirmed by location.',
   serviceAreas: [
     'Silchar (Rangirkhari Headquarters)',
     'Cachar District',
-    'Barak Valley (Expanding — On-site surveys available)',
+    'Other Barak Valley locations (availability confirmed by location)',
   ],
 } as const;

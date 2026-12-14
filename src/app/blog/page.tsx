@@ -17,13 +17,12 @@ import {
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'CCTV, IT Networking & AMC Guides in Silchar | Nilakshith Blog',
+  title: 'CCTV and IT Guides | Nilakshith Enterprise',
   description:
-    'Practical engineering guides on CCTV camera sizing, DVR vs NVR, AMC contracts, and office LAN/VLAN networking in Silchar, Assam by Nilakshith Enterprise.',
+    'Guides to CCTV planning, recorder systems, maintenance agreements, and office networking.',
   path: '/blog',
-  ogTitle: 'CCTV, IT Networking & AMC Guides | Nilakshith Enterprise Blog',
-  ogDescription:
-    'Practical guides on CCTV camera planning, DVR vs NVR, AMC contracts, and office LAN/WAN networking in Silchar, Assam.',
+  ogTitle: 'CCTV and IT Guides | Nilakshith Enterprise',
+  ogDescription: 'Guides to CCTV systems, maintenance, and office networking.',
 });
 
 export default function BlogIndexPage() {
@@ -66,17 +65,16 @@ export default function BlogIndexPage() {
           <div className="ne-page-hero__inner">
             <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
             <Reveal variant="up" immediate delay={0}>
-              <span className="ds-spec-caption">GUIDES &amp; LOCAL TIPS</span>
+              <span className="ds-spec-caption">GUIDES</span>
             </Reveal>
             <Reveal variant="mask" immediate delay={0}>
               <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-                CCTV, IT Networking &amp; AMC Guides for Silchar
+                CCTV and IT guides
               </h1>
             </Reveal>
             <Reveal variant="up" immediate delay={0.06}>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                Practical, field-tested advice for homes, shops, schools, and offices in Silchar,
-                Cachar, and Barak Valley.
+                Clear explanations to help plan CCTV systems, office networks, and maintenance.
               </p>
             </Reveal>
           </div>
@@ -111,7 +109,7 @@ export default function BlogIndexPage() {
                     className="ds-link-arrow"
                     style={{ marginTop: 'auto' }}
                   >
-                    <span>Read guide</span>
+                    <span>Read this guide</span>
                     <span className="ne-blog-card__arrow" aria-hidden="true">
                       →
                     </span>

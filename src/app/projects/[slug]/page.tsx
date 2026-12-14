@@ -15,7 +15,13 @@ import { StripeBand } from '@/components/ui/StripeBand';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { PROJECT_CATEGORY_LABELS, PROJECTS, getProjectBySlug } from '@/content/projects';
 import { SITE } from '@/content/site';
-import { JsonLd, buildBreadcrumbNode, buildLocalBusinessNode } from '@/lib/jsonld';
+import {
+  JsonLd,
+  buildBreadcrumbNode,
+  buildLocalBusinessNode,
+  buildWebPageNode,
+  buildWebsiteNode,
+} from '@/lib/jsonld';
 import { buildPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -71,11 +77,29 @@ export default async function ProjectDetailPage({
     '@context': 'https://schema.org',
     '@graph': [
       buildLocalBusinessNode(),
+      buildWebsiteNode(),
+      buildWebPageNode({
+        url: canonicalUrl,
+        name: project.name,
+        description: project.solution,
+        mainEntityId: `${canonicalUrl}#project`,
+      }),
       buildBreadcrumbNode([
         { name: 'Home', url: `${SITE.url}/` },
         { name: 'Projects', url: `${SITE.url}/projects` },
         { name: project.name, url: canonicalUrl },
       ]),
+      {
+        '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#project`,
+        name: project.name,
+        description: project.solution,
+        url: canonicalUrl,
+        creator: { '@id': `${SITE.url}/#business` },
+        about: { '@id': `${SITE.url}/${project.category}#service` },
+        image: project.photos.map((photo) => `${SITE.url}${photo.src}`),
+        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      },
       {
         '@type': 'ImageGallery',
         '@id': `${canonicalUrl}#gallery`,
@@ -202,8 +226,8 @@ export default async function ProjectDetailPage({
       </section>
 
       <ConvergingCta
-        title={`Need ${categoryName}?`}
-        subtitle="Schedule an on-site evaluation with our Silchar engineering team."
+        title="Discuss a similar project"
+        subtitle="Contact our Silchar team to discuss your requirements or arrange an on-site assessment."
         ctaHref={`/contact?service=${project.category}`}
       />
     </main>

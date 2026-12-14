@@ -27,13 +27,13 @@ import { buildPageMetadata } from '@/lib/seo';
 import { SITE } from '@/content/site';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Nilakshith Enterprise | CCTV & IT Team in Silchar',
+  title: 'About Nilakshith Enterprise | Silchar',
   description:
-    'Founded in 2022 with 10+ years of field engineering experience in Rangirkhari, Silchar. CCTV installation & AMC, IT networking, web, IT support & solar for 500+ clients.',
+    'Learn about Nilakshith Enterprise, a Silchar-based team providing CCTV, networking, IT support, website and app development, and solar services.',
   path: '/about',
-  ogTitle: "About Nilakshith Enterprise — Silchar's CCTV, IT & Solar Team",
+  ogTitle: 'About Nilakshith Enterprise in Silchar',
   ogDescription:
-    'Founded in 2022 with 10+ years of field engineering experience. Serving Silchar, Cachar & Barak Valley with local engineers for 500+ customers.',
+    'Meet the Silchar-based team behind Nilakshith Enterprise’s CCTV, network, IT, web, app, and solar services.',
 });
 
 const CAPABILITIES = [
@@ -61,20 +61,20 @@ const CAPABILITIES = [
 
 const WHY_ITEMS = [
   {
-    title: 'Founded 2022 · 10+ Years Experience',
-    desc: 'Founded in 2022, backed by 10+ years of field engineering experience across homes, schools, clinics, and commercial offices.',
+    title: 'Established in 2022',
+    desc: 'Our team brings more than 10 years of field engineering experience across homes, schools, clinics, and commercial sites.',
   },
   {
-    title: 'Same-Day Local Response',
-    desc: 'Direct engineer dispatch from Rangirkhari, Silchar during business hours (Mon–Sat, 9 AM – 7 PM IST).',
+    title: 'Based in Silchar',
+    desc: 'Our Rangirkhari office supports projects in Silchar and surrounding areas during business hours, Monday to Saturday.',
   },
   {
-    title: 'Certified & Clean Execution',
-    desc: 'Warranty-backed hardware and documented cabling installed to specification.',
+    title: 'Documented installations',
+    desc: 'We label cabling and record the completed setup so equipment is easier to manage and maintain.',
   },
   {
-    title: '500+ Customers',
-    desc: 'Accountable post-installation support relied upon across Silchar and Barak Valley.',
+    title: 'More than 500 customers',
+    desc: 'We have served residential, commercial, and institutional customers across the region.',
   },
 ] as const;
 
@@ -90,9 +90,9 @@ export default function AboutPage() {
             buildWebsiteNode(),
             buildWebPageNode({
               url: `${SITE.url}/about`,
-              name: 'About Nilakshith Enterprise | CCTV & IT Team in Silchar',
+              name: 'About Nilakshith Enterprise | Silchar',
               description:
-                'Founded in 2022 with 10+ years of field engineering experience in Rangirkhari, Silchar. CCTV installation & AMC, IT networking, web, IT support & solar for 500+ clients.',
+                'Learn about Nilakshith Enterprise, a Silchar-based team providing CCTV, networking, IT support, website and app development, and solar services.',
               type: 'AboutPage',
             }),
             buildBreadcrumbNode([
@@ -112,14 +112,13 @@ export default function AboutPage() {
             </Reveal>
             <Reveal variant="mask" immediate delay={0}>
               <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-                IT, Security, Web &amp; Solar Solutions for Silchar
+                Technology services based in Silchar
               </h1>
             </Reveal>
             <Reveal variant="up" immediate delay={0.06}>
               <p className="ds-body" style={{ marginTop: '10px' }}>
-                Founded in 2022, backed by 10+ years of field engineering experience. Your local
-                Silchar engineering partner for networking, CCTV, websites, IT support, and solar
-                energy.
+                Established in 2022, Nilakshith Enterprise provides CCTV, networking, IT support,
+                web and app development, and solar services from Rangirkhari.
               </p>
             </Reveal>
           </div>
@@ -160,9 +159,9 @@ export default function AboutPage() {
             </div>
             <div style={{ borderLeft: '2px solid var(--blue-600)', paddingLeft: '16px' }}>
               <div className="ds-h2" style={{ color: 'var(--white)' }}>
-                Same-Day
+                Local
               </div>
-              <div className="ds-spec-caption">Local Response</div>
+              <div className="ds-spec-caption">On-site support</div>
             </div>
           </div>
         </div>
@@ -209,14 +208,14 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <span className="ds-spec-caption">OUR STORY &amp; CAPABILITY INDEX</span>
+              <span className="ds-spec-caption">ABOUT US</span>
               <h2 id="story-heading" className="ds-h2" style={{ marginTop: '8px' }}>
                 About Nilakshith Enterprise
               </h2>
               <p className="ds-body" style={{ marginTop: '12px' }}>
-                Founded in 2022, backed by 10+ years of field engineering experience. Based in
-                Silchar and expanding across Barak Valley, Nilakshith Enterprise builds and
-                maintains reliable technical systems with direct local AMC accountability.
+                We started in 2022 and are based in Rangirkhari, Silchar. Our team brings more than
+                10 years of field engineering experience and works across CCTV, networking, IT
+                support, web and app development, and solar projects.
               </p>
 
               <ul
@@ -251,7 +250,7 @@ export default function AboutPage() {
               </ul>
 
               <p className="ds-body" style={{ marginTop: '8px', fontWeight: 700, color: 'var(--ink-950)' }}>
-                Strong Network. Strong Support. Strong Relationships.
+                Practical technology services, delivered by a local team.
               </p>
             </div>
           </div>
@@ -267,7 +266,7 @@ export default function AboutPage() {
             </h2>
           </HeadingReveal>
           <p className="ds-body" style={{ marginTop: '8px', marginBottom: '22px' }}>
-            Local accountability, rapid response, and proven field reliability.
+            A local team, clear project scopes, and support after installation.
           </p>
 
           <Stagger alternating className="ne-grid-2">
@@ -292,42 +291,12 @@ export default function AboutPage() {
         <div className="ds-container" style={{ maxWidth: '800px' }}>
           <span className="ds-spec-caption">OUR MISSION</span>
           <h2 id="mission-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-            Securing &amp; Connecting Your World
+            Technology for homes and businesses
           </h2>
           <p className="ds-body" style={{ marginTop: '14px' }}>
-            Our mission is to bring dependable network infrastructure, security surveillance, web
-            solutions, IT support, and solar energy within reach of every home and business in
-            Barak Valley — delivered with the reliability, speed, and personal care that only a
-            truly local team can provide.
+            We help homes, businesses, and institutions choose, install, and maintain the technology
+            they need—from CCTV and networks to websites, IT support, and solar systems.
           </p>
-          <blockquote
-            style={{
-              margin: '24px 0 0',
-              border: '1px solid var(--hairline-strong)',
-              background: 'var(--paper)',
-              padding: '20px 24px',
-              borderRadius: 'var(--r-md)',
-            }}
-          >
-            <p className="ds-h3" style={{ fontStyle: 'italic', margin: 0 }}>
-              &quot;We exist to make enterprise-grade technology accessible, affordable, and
-              dependable — for everyone in Assam.&quot;
-            </p>
-            <cite
-              style={{
-                display: 'block',
-                marginTop: '10px',
-                fontFamily: 'var(--font-body)',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                fontSize: '0.75rem',
-                color: 'var(--blue-600)',
-                fontStyle: 'normal',
-              }}
-            >
-              — NILAKSHITH ENTERPRISE TEAM
-            </cite>
-          </blockquote>
         </div>
       </section>
 
@@ -337,7 +306,7 @@ export default function AboutPage() {
             <div>
               <span className="ds-spec-caption">CREDENTIALS &amp; FIELD WORK</span>
               <h2 id="about-certs-heading" className="ds-h2" style={{ marginTop: '8px' }}>
-                Verified Partnerships &amp; Field Installations
+                Credentials &amp; Project Work
               </h2>
             </div>
             <Button href="/certifications" variant="secondary" compact>
@@ -349,7 +318,7 @@ export default function AboutPage() {
 
           <div style={{ marginTop: '40px' }}>
             <div className="ne-projects-head">
-              <h3 className="ds-h3">Recent Engineering Installations</h3>
+              <h3 className="ds-h3">Selected installations</h3>
               <Button href="/projects" variant="text" compact>
                 View All Projects →
               </Button>
@@ -374,8 +343,7 @@ export default function AboutPage() {
                 Service Area
               </h2>
               <p className="ds-body" style={{ marginTop: '10px', marginBottom: '20px' }}>
-                {SITE.serviceArea}, with on-site site surveys and responsive local engineer
-                dispatch from {SITE.address.street}, {SITE.address.locality}.
+                {SITE.serviceArea}. Contact us to confirm on-site availability for your project.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '22px' }}>
                 <span className="ds-card-spec" style={{ padding: '8px 14px', fontSize: '0.875rem' }}>
@@ -411,7 +379,7 @@ export default function AboutPage() {
 
       <ConvergingCta
         title="Ready to Get Started?"
-        subtitle="Contact us today to discuss your network infrastructure, CCTV, website, IT support, or solar needs. We'll get back to you the same day."
+        subtitle="Contact our Silchar team to discuss CCTV, networking, website development, IT support, or solar services."
       />
     </main>
   );

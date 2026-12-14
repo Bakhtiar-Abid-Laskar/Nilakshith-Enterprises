@@ -21,9 +21,9 @@ export function SelectedProjectsSection() {
       <div className="ds-container">
         <div className="ne-projects-head">
           <SectionHeading
-            eyebrow="OUR WORK · FIELD PORTFOLIO"
-            title="Selected Projects & Installations"
-            subtitle="Verified installations spanning structured networking, server racks, CCTV monitoring, and rooftop solar energy."
+            eyebrow="PROJECTS"
+            title="Selected installations"
+            subtitle="Examples of network, server rack, CCTV, and solar work completed by our team."
             align="left"
             id="projects-heading"
           />

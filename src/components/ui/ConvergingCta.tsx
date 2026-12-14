@@ -13,10 +13,10 @@ interface ConvergingCtaProps {
 }
 
 export function ConvergingCta({
-  title = 'Ready to Start Your Project?',
-  subtitle = 'Request a free consultation or site survey from our Rangirkhari, Silchar team.',
+  title = 'Discuss your project with our team',
+  subtitle = 'Contact our Silchar office to discuss your requirements or arrange a site visit.',
   ctaHref = '/contact',
-  ctaLabel = 'Get a Free Quote',
+  ctaLabel = 'Request a quote',
 }: ConvergingCtaProps) {
   return (
     <section

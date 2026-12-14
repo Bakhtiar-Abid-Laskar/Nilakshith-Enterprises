@@ -51,10 +51,10 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       answer: offer.description,
     })),
     {
-      question: `Technical Specifications & Applications (${service.offers.length} covered items)`,
-      answer: `${service.overviewText} Full deployment coverage includes: ${service.offers
+      question: 'Technical specifications and applications',
+      answer: `${service.overviewText} Services may include: ${service.offers
         .map((o) => o.title)
-        .join(', ')}. Based in Silchar, Assam — site surveys, installation, and ongoing technical support are handled directly by our engineering team.`,
+        .join(', ')}. Our Silchar team can arrange a site assessment, installation, and ongoing technical support.`,
     },
   ];
 
@@ -68,7 +68,6 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
         name: service.metaTitle,
         description: service.metaDescription,
         mainEntityId: `${canonicalUrl}#service`,
-        speakableSelectors: ['h1', '.ds-card-spec .ds-body'],
       }),
       buildBreadcrumbNode([
         { name: 'Home', url: `${SITE.url}/` },
@@ -220,7 +219,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
           <div className="ne-svc-specs" aria-labelledby="tech-specs-heading">
             <HeadingReveal align="left">
               <h3 id="tech-specs-heading" className="ds-h3" style={{ marginBottom: '16px' }}>
-                Technical Details, Specifications &amp; Full Scope ({service.offers.length} items)
+                Services and technical details
               </h3>
             </HeadingReveal>
             <Reveal variant="up" delay={0.06}>
@@ -273,11 +272,11 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       >
         <div className="ds-container">
           <Reveal variant="up" delay={0}>
-            <Eyebrow align="left">PROCESS</Eyebrow>
+            <Eyebrow align="left">HOW WE WORK</Eyebrow>
           </Reveal>
           <HeadingReveal align="left">
             <h2 id="how-it-works-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-              Consult → Install → Support
+              Plan, install, and support
             </h2>
           </HeadingReveal>
           <TimelineProcess>
@@ -287,11 +286,10 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <div className="ne-stepped-process__body">
                   <IndexLabel index={1} />
                   <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                    Consult &amp; Survey
+                    Discuss and assess
                   </h3>
                   <p className="ds-body" style={{ marginTop: '8px' }}>
-                    Share your requirements and schedule a local site inspection in Silchar or Barak
-                    Valley.
+                    Tell us what you need. If required, we’ll arrange a site assessment.
                   </p>
                 </div>
               </article>
@@ -300,10 +298,10 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <div className="ne-stepped-process__body">
                   <IndexLabel index={2} />
                   <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                    Install &amp; Deliver
+                    Install and test
                   </h3>
                   <p className="ds-body" style={{ marginTop: '8px' }}>
-                    Clean installation, configuration, testing, and full handover by our local team.
+                    We install and configure the agreed equipment, test it, and explain the setup.
                   </p>
                 </div>
               </article>
@@ -312,11 +310,11 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                 <div className="ne-stepped-process__body">
                   <IndexLabel index={3} />
                   <h3 className="ds-h3" style={{ marginTop: '8px' }}>
-                    Ongoing Support
+                    Ongoing support
                   </h3>
                   <p className="ds-body" style={{ marginTop: '8px' }}>
-                    Prompt local support during business hours and optional Annual Maintenance
-                    Contracts (AMC).
+                    Support is available during office hours. Maintenance plans are available for
+                    eligible services.
                   </p>
                 </div>
               </article>
@@ -342,13 +340,13 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
                     </Reveal>
                     <HeadingReveal align="left">
                       <h2 id="service-projects-heading" className="ds-h2" style={{ marginTop: '10px' }}>
-                        Related {service.shortName} Projects
+                        {service.shortName} projects
                       </h2>
                     </HeadingReveal>
                   </div>
                   {hasAnyProjects && (
                     <Button href={`/projects?category=${service.slug}`} variant="secondary" compact>
-                      View All {service.shortName} Work →
+                      View all {service.shortName} projects →
                     </Button>
                   )}
                 </div>
@@ -460,7 +458,7 @@ export function ServicePageTemplate({ service }: { service: ServiceDefinition })
       {/* 5c. Shared Converging Final CTA */}
       <ConvergingCta
         title={`Ready to Discuss ${service.shortName}?`}
-        subtitle={`Request a free quote from our Silchar team and we will pre-select ${service.name} for you.`}
+        subtitle="Contact our Silchar team to discuss your requirements. The enquiry form will be set to this service."
         ctaHref={`/contact?service=${service.querySlug}`}
       />
     </main>

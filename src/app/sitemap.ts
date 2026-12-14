@@ -5,13 +5,12 @@ import { PROJECTS, hasProjects } from '@/content/projects';
 import { SERVICES_LIST } from '@/content/services';
 import { SITE } from '@/content/site';
 
-function getBlogLastModified(post: BlogPost, fallback: Date): Date {
+function getBlogLastModified(post: BlogPost): Date | undefined {
   const parsed = new Date(post.modifiedDate);
-  return Number.isNaN(parsed.getTime()) ? fallback : parsed;
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const buildDate = new Date();
   const allProjectImages = Array.from(
     new Set(PROJECTS.flatMap((p) => p.photos.map((photo) => `${SITE.url}${photo.src}`)))
   );
@@ -19,14 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: Array<{
     path: string;
-    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
-    priority: number;
     images?: string[];
   }> = [
     {
       path: '/',
-      changeFrequency: 'weekly',
-      priority: 1.0,
       images: [
         `${SITE.url}/images/og-nilakshith.webp`,
         `${SITE.url}/assets/img/hero-solutions.webp`,
@@ -35,29 +30,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       path: '/services',
-      changeFrequency: 'weekly',
-      priority: 0.9,
       images: SERVICES_LIST.map((s) => `${SITE.url}${s.imageSrc}`),
     },
     ...SERVICES_LIST.map((s) => ({
       path: `/${s.slug}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
       images: [s.photoSrc ? `${SITE.url}${s.photoSrc}` : `${SITE.url}${s.imageSrc}`],
     })),
-    { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/contact' },
     ...(hasProjects()
       ? [
           {
             path: '/projects',
-            changeFrequency: 'weekly' as const,
-            priority: 0.85,
             images: allProjectImages,
           },
           ...PROJECTS.map((p) => ({
             path: `/projects/${p.slug}`,
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
             images: p.photos.map((photo) => `${SITE.url}${photo.src}`),
           })),
         ]
@@ -66,37 +53,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             path: '/certifications',
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
             images: allCertImages,
           },
         ]
       : []),
     {
       path: '/about',
-      changeFrequency: 'monthly',
-      priority: 0.8,
       images: [...allCertImages.slice(0, 3), ...allProjectImages.slice(0, 3)],
     },
-    { path: '/blog', changeFrequency: 'weekly', priority: 0.8 },
-    { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
-    { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
+    { path: '/blog' },
+    { path: '/privacy' },
+    { path: '/terms' },
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: route.path === '/' ? `${SITE.url}/` : `${SITE.url}${route.path}`,
-    lastModified: buildDate,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
     ...(route.images && route.images.length > 0 ? { images: route.images } : {}),
   }));
 
   for (const post of BLOG_POSTS) {
+    const lastModified = getBlogLastModified(post);
     entries.push({
       url: `${SITE.url}/blog/${post.slug}`,
-      lastModified: getBlogLastModified(post, buildDate),
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      ...(lastModified ? { lastModified } : {}),
     });
   }
 

@@ -9,19 +9,18 @@ describe('EnquiryForm simplified UI & submission', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders only essential primary fields, heading, and Submit Enquiry button without More details', () => {
+  it('renders the essential fields, privacy note, and send button without extra disclosures', () => {
     render(<EnquiryForm />);
 
-    expect(
-      screen.getByRole('heading', { name: "Let's discuss your project" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tell us about your project' })).toBeInTheDocument();
     expect(screen.getByLabelText(/Full name/i)).toBeInTheDocument();
-    const phoneInput = screen.getByLabelText(/^Phone/i);
+    const phoneInput = screen.getByLabelText(/^Mobile number/i);
     expect(phoneInput).toHaveAttribute('inputmode', 'tel');
     expect(phoneInput).toHaveAttribute('autocomplete', 'tel');
     expect(screen.getByLabelText(/Service needed/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Message/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Submit Enquiry' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Send enquiry' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
 
     expect(screen.queryByText(/New Customer/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Existing Customer/i)).not.toBeInTheDocument();
@@ -31,7 +30,7 @@ describe('EnquiryForm simplified UI & submission', () => {
 
   it('shows accessible inline errors when primary fields are invalid', () => {
     render(<EnquiryForm />);
-    fireEvent.click(screen.getByRole('button', { name: 'Submit Enquiry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }));
 
     expect(screen.getByText('Please enter your full name')).toBeInTheDocument();
     expect(
@@ -49,7 +48,7 @@ describe('EnquiryForm simplified UI & submission', () => {
     fireEvent.change(screen.getByLabelText(/Full name/i), {
       target: { value: 'Rajesh Das' },
     });
-    fireEvent.change(screen.getByLabelText(/^Phone/i), {
+    fireEvent.change(screen.getByLabelText(/^Mobile number/i), {
       target: { value: '9706817032' },
     });
     fireEvent.change(screen.getByLabelText(/Service needed/i), {
@@ -59,7 +58,7 @@ describe('EnquiryForm simplified UI & submission', () => {
       target: { value: 'Need a business site' },
     });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Submit Enquiry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }));
 
     await waitFor(() => {
       expect(screen.getByText('Enquiry Sent Successfully!')).toBeInTheDocument();
@@ -89,17 +88,17 @@ describe('EnquiryForm simplified UI & submission', () => {
 
     render(<EnquiryForm />);
     fireEvent.change(screen.getByLabelText(/Full name/i), { target: { value: 'Rajesh Das' } });
-    fireEvent.change(screen.getByLabelText(/^Phone/i), { target: { value: '9706817032' } });
+    fireEvent.change(screen.getByLabelText(/^Mobile number/i), { target: { value: '9706817032' } });
     fireEvent.change(screen.getByLabelText(/Service needed/i), {
       target: { value: 'Solar Energy Solutions' },
     });
 
-    const btn = screen.getByRole('button', { name: 'Submit Enquiry' });
+    const btn = screen.getByRole('button', { name: 'Send enquiry' });
     fireEvent.click(btn);
-    fireEvent.click(screen.getByRole('button', { name: /Submitting/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Sending/i }));
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('button', { name: /Submitting/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Sending/i })).toBeDisabled();
 
     resolveFetch(
       new Response(JSON.stringify({ ok: false, error: 'Could not reach our form service.' }), {

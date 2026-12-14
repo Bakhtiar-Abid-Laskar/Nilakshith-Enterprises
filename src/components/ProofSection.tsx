@@ -35,7 +35,7 @@ export function ProofSection({
           <div>
             <SectionHeading
               eyebrow="GOOGLE REVIEWS"
-              title="Trusted Across Silchar"
+              title="Customer feedback"
               subtitle={
                 showVerifiedSummary && summary
                   ? `Rated ${summary.rating.toFixed(1)} out of 5 across ${summary.reviewCount} verified Google reviews.`

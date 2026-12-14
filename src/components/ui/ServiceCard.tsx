@@ -27,7 +27,7 @@ export function ServiceCard({
   imageAlt,
   icon,
   href,
-  actionLabel = 'Learn More',
+  actionLabel = 'Explore service',
   action,
   className = '',
 }: ServiceCardProps) {

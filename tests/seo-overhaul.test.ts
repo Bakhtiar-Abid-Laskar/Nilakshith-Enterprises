@@ -7,7 +7,7 @@ import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { BLOG_POSTS } from '@/content/blog';
 import { SERVICES_LIST } from '@/content/services';
-import { SITE } from '@/content/site';
+import { SITE, SITE_HOME_DESCRIPTION, SITE_HOME_TITLE } from '@/content/site';
 import { buildLocalBusinessNode } from '@/lib/jsonld';
 
 const DISCONTINUED_BROADBAND_PATTERN =
@@ -16,17 +16,31 @@ const DISCONTINUED_BROADBAND_PATTERN =
 describe('SEO, GEO & Discontinued Broadband Guards', () => {
   it('uses canonical apex domain without www everywhere', () => {
     expect(SITE.url).toBe('https://nilakshithenterprise.com');
+    expect(SITE_HOME_TITLE.length).toBeLessThanOrEqual(60);
+    expect(SITE_HOME_DESCRIPTION.length).toBeLessThanOrEqual(160);
     const rb = robots();
     expect(rb.sitemap).toBe('https://nilakshithenterprise.com/sitemap.xml');
 
     const entries = sitemap();
     expect(entries.length).toBeGreaterThanOrEqual(20);
+    expect(entries.find((entry) => entry.url === `${SITE.url}/`)?.lastModified).toBeUndefined();
     for (const entry of entries) {
       expect(entry.url.startsWith('https://nilakshithenterprise.com')).toBe(true);
       expect(entry.url).not.toContain('www.');
       expect(entry.url).not.toContain('broadband');
       expect(entry.url).not.toContain('/design');
       expect(entry.url).not.toContain('/3d-lab');
+    }
+
+    for (const post of BLOG_POSTS) {
+      const entry = entries.find((candidate) => candidate.url === post.canonical);
+      const lastModified = entry?.lastModified;
+      expect(lastModified).toBeDefined();
+      if (lastModified) {
+        const sitemapDate =
+          lastModified instanceof Date ? lastModified : new Date(lastModified);
+        expect(sitemapDate.toISOString()).toBe(new Date(post.modifiedDate).toISOString());
+      }
     }
   });
 
@@ -53,6 +67,8 @@ describe('SEO, GEO & Discontinued Broadband Guards', () => {
     for (const svc of SERVICES_LIST) {
       expect(titles.has(svc.metaTitle)).toBe(false);
       expect(descriptions.has(svc.metaDescription)).toBe(false);
+      expect(svc.metaTitle.length).toBeLessThanOrEqual(60);
+      expect(svc.metaDescription.length).toBeLessThanOrEqual(160);
       titles.add(svc.metaTitle);
       descriptions.add(svc.metaDescription);
 
@@ -75,6 +91,8 @@ describe('SEO, GEO & Discontinued Broadband Guards', () => {
     for (const post of BLOG_POSTS) {
       expect(titles.has(post.title)).toBe(false);
       expect(descriptions.has(post.description)).toBe(false);
+      expect(post.title.length).toBeLessThanOrEqual(70);
+      expect(post.description.length).toBeLessThanOrEqual(160);
       titles.add(post.title);
       descriptions.add(post.description);
 
@@ -89,6 +107,9 @@ describe('SEO, GEO & Discontinued Broadband Guards', () => {
     expect(llmsRes.status).toBe(200);
     const llmsText = await llmsRes.text();
     expect(llmsText).toContain('https://nilakshithenterprise.com/cctv-security');
+    expect(llmsText).toContain('Office hours (IST):** Mon–Sat 9 AM–7 PM · Sunday closed');
+    expect(llmsText).not.toContain('Verified Projects');
+    expect(llmsText).not.toContain('6-vertical');
     expect(llmsText).not.toContain('www.nilakshithenterprise.com');
     expect(llmsText).not.toMatch(DISCONTINUED_BROADBAND_PATTERN);
 
@@ -97,10 +118,15 @@ describe('SEO, GEO & Discontinued Broadband Guards', () => {
     const llmsFullText = await llmsFullRes.text();
     expect(llmsFullText).not.toContain('www.nilakshithenterprise.com');
     expect(llmsFullText).not.toMatch(DISCONTINUED_BROADBAND_PATTERN);
+    expect(llmsFullText).not.toContain('Office hours: Office hours:');
 
     const lb = buildLocalBusinessNode();
     expect(lb['@id']).toBe('https://nilakshithenterprise.com/#business');
     expect(lb.url).toBe('https://nilakshithenterprise.com/');
+    expect(lb['@type']).toBe('LocalBusiness');
+    expect(lb.alternateName).toBe(SITE.shortName);
+    expect(lb.taxID).toBe(SITE.gstin);
+    expect('priceRange' in lb).toBe(false);
     expect(JSON.stringify(lb)).not.toMatch(DISCONTINUED_BROADBAND_PATTERN);
   });
 });

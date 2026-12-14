@@ -12,7 +12,7 @@ import { MotionRoot } from '@/components/motion/MotionRoot';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
-import { SITE } from '@/content/site';
+import { SITE, SITE_HOME_DESCRIPTION, SITE_HOME_TITLE } from '@/content/site';
 
 const dmSerifDisplay = DM_Serif_Display({
   subsets: ['latin'],
@@ -44,11 +44,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Nilakshith Enterprise | CCTV & IT Networking Services in Silchar',
+    default: SITE_HOME_TITLE,
     template: '%s',
   },
   description:
-    'Professional CCTV camera installation, AMC maintenance, IT networking, web & app development, IT support, and solar solutions in Silchar, Cachar & Barak Valley.',
+    SITE_HOME_DESCRIPTION,
   openGraph: {
     type: 'website',
     siteName: 'Nilakshith Enterprise',

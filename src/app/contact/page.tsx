@@ -25,13 +25,13 @@ import {
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Nilakshith Enterprise Silchar | Call or Request Quote',
+  title: 'Contact Nilakshith Enterprise in Silchar',
   description:
-    'Call +91 97068 17032 or visit Rangirkhari, Silchar for CCTV installation, AMC, IT networking, web design & solar quotes. Same-day local response (Mon–Sat 9–7).',
+    'Contact our Silchar team about CCTV, network infrastructure, IT support, web development, or solar services.',
   path: '/contact',
-  ogTitle: 'Contact Nilakshith Enterprise — Silchar, Assam',
+  ogTitle: 'Contact Nilakshith Enterprise in Silchar',
   ogDescription:
-    'Contact Nilakshith Enterprise in Silchar for CCTV surveillance & AMC, IT networking, website & mobile app development, IT support & solar energy.',
+    'Speak with our Silchar team about CCTV, networking, website and app development, IT support, or solar services.',
 });
 
 export default function ContactPage() {
@@ -46,9 +46,9 @@ export default function ContactPage() {
             buildWebsiteNode(),
             buildWebPageNode({
               url: `${SITE.url}/contact`,
-              name: 'Contact Nilakshith Enterprise — Silchar, Assam',
+              name: 'Contact Nilakshith Enterprise in Silchar',
               description:
-                'Call +91 97068 17032 or visit Rangirkhari, Silchar for CCTV installation, AMC, IT networking, web design & solar quotes.',
+                'Contact our Silchar team about CCTV, network infrastructure, IT support, web development, or solar services.',
               type: 'ContactPage',
             }),
             buildBreadcrumbNode([
@@ -68,12 +68,12 @@ export default function ContactPage() {
             </Reveal>
             <Reveal variant="mask" immediate delay={0}>
               <h1 className="ds-h1" style={{ marginTop: '8px' }}>
-                Get IT, Security, Web &amp; Solar Support in Barak Valley
+                Contact our Silchar team
               </h1>
             </Reveal>
             <Reveal variant="up" immediate delay={0.06}>
               <p className="ds-body" style={{ marginTop: '10px' }}>
-                Request a site survey or free quote in Silchar and Barak Valley.
+                Tell us about your project or call us directly. We’ll help you plan the next step.
               </p>
             </Reveal>
           </div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 Contact Information
               </h2>
               <p className="ds-body" style={{ fontSize: '0.9375rem', marginTop: '6px' }}>
-                Same-day local response during office hours.
+                Our team is based in Rangirkhari, Silchar.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '18px' }}>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <span className="ds-spec-caption">WHATSAPP (FASTEST RESPONSE)</span>
+                  <span className="ds-spec-caption">WHATSAPP</span>
                   <div>
                     <a
                       href={SITE.whatsappDefaultUrl}
@@ -126,7 +126,7 @@ export default function ContactPage() {
                       data-wa-cta="contact-page-sidebar"
                       style={{ fontWeight: 600, color: 'var(--blue-600)' }}
                     >
-                      {SITE.phoneDisplay}
+                      Message us
                     </a>
                   </div>
                 </div>
@@ -156,7 +156,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <span className="ds-spec-caption">OFFICE &amp; EMERGENCY HOURS (IST)</span>
+                  <span className="ds-spec-caption">OFFICE HOURS &amp; URGENT SUPPORT (IST)</span>
                   <div style={{ fontSize: '0.9rem', color: 'var(--ink-700)' }}>
                     {SITE.hours.display}
                   </div>
@@ -180,7 +180,7 @@ export default function ContactPage() {
                   data-wa-cta="contact-page-main"
                 >
                   <WhatsAppIcon size={16} />
-                  <span>Chat Instantly on WhatsApp</span>
+                  <span>Message us on WhatsApp</span>
                 </a>
                 <a
                   href={SITE.address.mapsUrl}
@@ -231,7 +231,7 @@ export default function ContactPage() {
           <span className="ds-spec-caption">EXPLORE OUR SERVICES</span>
           <HeadingReveal align="left">
             <h2 id="quick-links-heading" className="ds-h2" style={{ marginTop: '6px', marginBottom: '24px' }}>
-              What Can We Help You With?
+              Choose a service
             </h2>
           </HeadingReveal>
           <Stagger alternating className="ne-grid-3">
@@ -246,7 +246,7 @@ export default function ContactPage() {
                     {svc.metaDescription}
                   </p>
                   <Link href={`/${svc.slug}`} className="ds-link-arrow" style={{ marginTop: 'auto' }}>
-                    Learn More →
+                    Explore service →
                   </Link>
                 </article>
               </div>

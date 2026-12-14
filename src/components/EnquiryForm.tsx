@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { CONTACT_FORM_FIELDS } from '@/content/contactFormFields';
 import { SITE } from '@/content/site';
 
@@ -201,11 +202,11 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         </div>
         <h3 className="result-title">Enquiry Sent Successfully!</h3>
         <p className="result-desc">
-          Thank you for reaching out. Our Silchar team will call you back shortly during business
-          hours (Mon–Sat, 9 AM – 7 PM).
+          Thank you. Our Silchar team will review your enquiry and contact you during office hours
+          (Monday to Saturday, 9 AM–7 PM IST).
         </p>
         <button type="button" className="ds-btn ds-btn--secondary ds-btn--compact" onClick={resetForm}>
-          Send Another Enquiry
+          Send another enquiry
         </button>
       </div>
     );
@@ -219,7 +220,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
       onSubmit={handleSubmit}
       onAnimationEnd={() => setShaking(false)}
     >
-      <h3 className="ne-form-heading">Let&apos;s discuss your project</h3>
+      <h3 className="ne-form-heading">Tell us about your project</h3>
 
       <input
         type="text"
@@ -261,14 +262,14 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
 
           <div className={`form-group${errors.phone ? ' has-error' : ''}`}>
             <label htmlFor="form-phone" className="form-label">
-              Phone <span className="required">*</span>
+              Mobile number <span className="required">*</span>
             </label>
             <input
               type="tel"
               id="form-phone"
               name={CONTACT_FORM_FIELDS.phone}
               className="form-input"
-              placeholder="10-digit mobile number"
+              placeholder="Enter your 10-digit number"
               required
               autoComplete="tel"
               inputMode="tel"
@@ -300,7 +301,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
             aria-describedby={errors.service ? 'err-service' : undefined}
           >
             <option value="" disabled>
-              Choose a service...
+              Select a service
             </option>
             {SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -324,7 +325,7 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
             name={CONTACT_FORM_FIELDS.serviceDetails}
             className="form-textarea"
             rows={3}
-            placeholder="Share your requirements, site location, or questions..."
+            placeholder="What would you like help with? You can include your location."
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
@@ -349,8 +350,12 @@ export function EnquiryForm({ defaultService = '' }: EnquiryFormProps) {
         aria-busy={submitting || undefined}
       >
         {submitting && <span className="btn-spinner" aria-hidden="true" />}
-        <span className="btn-text">{submitting ? 'Submitting…' : 'Submit Enquiry'}</span>
+        <span className="btn-text">{submitting ? 'Sending…' : 'Send enquiry'}</span>
       </button>
+      <p className="form-privacy-note">
+        We’ll use your details to respond to this enquiry. See our{' '}
+        <Link href="/privacy">Privacy Policy</Link>.
+      </p>
     </form>
   );
 }

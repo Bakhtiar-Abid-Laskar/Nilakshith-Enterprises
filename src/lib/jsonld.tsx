@@ -47,10 +47,12 @@ export function buildCredentialsNodes() {
 
 export function buildLocalBusinessNode() {
   return {
-    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@type': 'LocalBusiness',
     '@id': `${SITE.url}/#business`,
     name: SITE.name,
+    alternateName: SITE.shortName,
     foundingDate: SITE.foundingYear,
+    taxID: SITE.gstin,
     description: SITE.entitySummary,
     url: `${SITE.url}/`,
     telephone: SITE.phone,
@@ -60,7 +62,6 @@ export function buildLocalBusinessNode() {
       url: `${SITE.url}/assets/img/logo_trans.webp`,
     },
     image: `${SITE.url}/images/og-nilakshith.webp`,
-    priceRange: '₹₹',
     hasCredential: buildCredentialsNodes(),
     contactPoint: [
       {
@@ -160,6 +161,12 @@ export function buildLocalBusinessNode() {
         opens: SITE.hours.opens,
         closes: SITE.hours.closes,
       },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: 'Sunday',
+        opens: '00:00',
+        closes: '00:00',
+      },
     ],
     areaServed: SITE_AREA_SERVED,
     sameAs: [SITE.address.mapsUrl],
@@ -198,7 +205,6 @@ export function buildWebPageNode(opts: {
   description: string;
   type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   mainEntityId?: string;
-  speakableSelectors?: string[];
 }) {
   return {
     '@type': opts.type ?? 'WebPage',
@@ -210,14 +216,6 @@ export function buildWebPageNode(opts: {
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@id': `${SITE.url}/#business` },
     ...(opts.mainEntityId ? { mainEntity: { '@id': opts.mainEntityId } } : {}),
-    ...(opts.speakableSelectors && opts.speakableSelectors.length > 0
-      ? {
-          speakable: {
-            '@type': 'SpeakableSpecification',
-            cssSelector: opts.speakableSelectors,
-          },
-        }
-      : {}),
   };
 }
 

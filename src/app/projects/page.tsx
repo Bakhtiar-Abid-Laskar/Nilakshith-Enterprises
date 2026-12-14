@@ -20,11 +20,11 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'CCTV, Network & Solar Projects in Silchar | Nilakshith',
   description:
-    'Verified field installations by Nilakshith Enterprise across Silchar & Barak Valley: 42U server racks, Cat6 & wireless cabling, CCTV monitoring & rooftop solar.',
+    'Project examples from Silchar and Barak Valley, including server racks, structured cabling, CCTV systems, and rooftop solar installations.',
   path: '/projects',
   ogTitle: 'Projects & Field Installations | Nilakshith Enterprise Silchar',
   ogDescription:
-    'Verified IT network infrastructure, CCTV surveillance, structured server racks, and solar installations delivered by our Silchar engineering team.',
+    'Examples include network infrastructure, CCTV systems, server rooms, and solar installations delivered by our Silchar team.',
 });
 
 export default function ProjectsPage() {
@@ -67,9 +67,9 @@ export default function ProjectsPage() {
             ]}
           />
         }
-        eyebrow="PORTFOLIO · VERIFIED INSTALLATIONS"
-        title="Projects & Installations"
-        description="Real client deployments across enterprise structured networking racks, commercial Wi-Fi, CCTV monitoring, and rooftop solar energy."
+        eyebrow="PROJECTS"
+        title="Installation portfolio"
+        description="Browse examples of network infrastructure, server racks, CCTV systems, and rooftop solar installations."
       />
 
       <StripeBand variant="hero-base" />
@@ -81,15 +81,15 @@ export default function ProjectsPage() {
       >
         <div className="ds-container">
           <h2 id="projects-gallery-heading" className="ds-h2" style={{ marginBottom: '20px' }}>
-            Completed Engineering Installations
+            Completed installations
           </h2>
           <ProjectsShowcase projects={PROJECTS} syncWithUrl />
         </div>
       </section>
 
       <ConvergingCta
-        title="Planning a Similar Installation?"
-        subtitle="Talk to our Silchar engineering team for an on-site survey and itemized project estimate."
+        title="Planning a similar project?"
+        subtitle="Contact our Silchar team to discuss your requirements and arrange a site assessment."
       />
     </main>
   );

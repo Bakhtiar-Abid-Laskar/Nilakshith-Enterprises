@@ -67,7 +67,7 @@ export default async function BlogPostPage({
           }}
         >
           <span className="ds-spec-caption">ESTIMATED READING TIME · {readMins} MIN</span>
-          <span className="ds-spec-caption">Nilakshith Enterprise Engineering Team</span>
+          <span className="ds-spec-caption">Nilakshith Enterprise</span>
         </div>
 
         <Reveal variant="up" immediate delay={0}>
@@ -76,8 +76,8 @@ export default async function BlogPostPage({
       </div>
 
       <ConvergingCta
-        title={`Need Help With ${post.relatedServiceLabel}?`}
-        subtitle="Speak with our Rangirkhari, Silchar team for an on-site survey and itemized quotation."
+        title={`Need help with ${post.relatedServiceLabel.toLowerCase()}?`}
+        subtitle="Contact our Silchar team to discuss your requirements or arrange a site assessment."
         ctaHref={`/contact?service=${post.relatedServiceSlug}`}
       />
     </main>

@@ -12,15 +12,18 @@ export function GET() {
     '',
     `> ${SITE.entitySummary}`,
     '',
-    '## Canonical NAP & Support Policy',
+    '> Optional text reference for discovery. The linked pages are the canonical source for current service and contact information.',
+    '',
+    '## Business identity and contact',
     `- **Name:** ${SITE.name}`,
+    `- **Established:** ${SITE.foundingYear}`,
     `- **Address:** ${SITE.address.fullAddress}`,
-    `- **Phone / 24/7 Emergency Support:** ${SITE.phoneDisplay}`,
+    `- **Phone:** ${SITE.phoneDisplay}`,
     `- **WhatsApp:** ${SITE.whatsappDefaultUrl}`,
     `- **Email:** ${SITE.email}`,
-    `- **Office Hours:** ${SITE.hours.display}`,
-    `- **Emergency Support:** ${SITE.hours.emergencyDisplay} (${SITE.phoneDisplay})`,
-    `- **Service Area:** ${SITE.serviceAreas.join(' · ')}`,
+    `- **Office hours (IST):** ${SITE.hours.display}`,
+    `- **Emergency support:** ${SITE.hours.emergencyDisplay} at ${SITE.phoneDisplay}`,
+    `- **Service area:** ${SITE.serviceArea}`,
     `- **GSTIN:** ${SITE.gstin}`,
     '',
     '---',
@@ -47,7 +50,7 @@ export function GET() {
     '',
     '---',
     '',
-    '## Official Certifications & Partner Appointments',
+    '## Credentials and partner appointments',
     ''
   );
   for (const cert of CERTIFICATES) {
@@ -63,7 +66,7 @@ export function GET() {
     '',
     '---',
     '',
-    '## Verified Field Installations',
+    '## Selected project examples',
     ''
   );
   for (const project of PROJECTS) {

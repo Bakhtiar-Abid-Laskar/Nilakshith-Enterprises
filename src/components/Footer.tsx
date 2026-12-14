@@ -41,8 +41,8 @@ export function Footer() {
               <div className="ne-footer__brand-title">{SITE.name}</div>
               <div className="ne-footer__brand-sub">{SITE.tagline}</div>
               <p className="ne-footer__tagline">
-                Providing network infrastructure, CCTV surveillance, website &amp; mobile app
-                development, IT support, and solar energy solutions in Silchar and Barak Valley.
+                CCTV, network infrastructure, IT support, website and app development, and solar
+                services for homes, businesses, and institutions in Silchar and Barak Valley.
               </p>
               <p className="ne-footer__gst">GSTIN: {SITE.gstin}</p>
               <div className="ne-footer__social">
@@ -91,7 +91,7 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <p className="ne-footer__heading">Quick Links</p>
+              <p className="ne-footer__heading">Explore</p>
               <Stagger stagger={0.07}>
                 <ul className="ne-footer__list" role="list">
                   <li data-stagger-item="">
@@ -181,7 +181,7 @@ export function Footer() {
 
             {/* Contact & Hours */}
             <div>
-              <p className="ne-footer__heading">Contact &amp; Hours</p>
+              <p className="ne-footer__heading">Contact</p>
               <ul className="ne-footer__list" role="list">
                 <li className="ne-footer__contact-item">
                   <svg
@@ -281,7 +281,7 @@ export function Footer() {
 
           <div className="ne-footer__bottom">
             <p className="ne-footer__copyright">
-              © 2026 {SITE.name}. All rights reserved. | Website Developed by{' '}
+              © 2026 {SITE.name}. All rights reserved. Website by{' '}
               <a
                 href="https://bakhtiar-abid-laskar.github.io/bakhtiarabidlaskar.github.io/"
                 target="_blank"

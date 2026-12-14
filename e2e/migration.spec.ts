@@ -126,6 +126,15 @@ test.describe('Nilakshith Enterprise 5-service restructure verification', () => 
     }
   });
 
+  test('Mobile WhatsApp button does not cover the home hero', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('.ne-wa-float-btn')).toBeHidden();
+
+    await page.locator('#services').scrollIntoViewIfNeeded();
+    await expect(page.locator('.ne-wa-float-btn')).toBeVisible();
+  });
+
   test('Axe accessibility audit passes without critical violations', async ({ page }) => {
     test.slow();
     for (const route of ['/', '/services', '/network-infrastructure', '/solar-energy', '/contact']) {

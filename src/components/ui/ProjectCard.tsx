@@ -21,11 +21,16 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const coverPhoto = project.photos[0];
   const detailHref = `/projects/${project.slug}`;
+  const imageClassName = project.externalUrl
+    ? 'ne-project-card__img ne-project-card__img--contain'
+    : 'ne-project-card__img';
 
   return (
     <article className={`ne-project-card${className ? ` ${className}` : ''}`}>
       {coverPhoto && (
-        <div className="ne-project-card__media">
+        <div
+          className={`ne-project-card__media${project.externalUrl ? ' ne-project-card__media--website' : ''}`}
+        >
           {onInspectPhoto ? (
             <button
               type="button"
@@ -42,7 +47,7 @@ export function ProjectCard({
                   placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
                   blurDataURL={coverPhoto.blurDataURL}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="ne-project-card__img"
+                  className={imageClassName}
                 />
               </CurtainImage>
             </button>
@@ -57,7 +62,7 @@ export function ProjectCard({
                   placeholder={coverPhoto.blurDataURL ? 'blur' : 'empty'}
                   blurDataURL={coverPhoto.blurDataURL}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="ne-project-card__img"
+                  className={imageClassName}
                 />
               </CurtainImage>
             </Link>
@@ -88,22 +93,36 @@ export function ProjectCard({
 
         <dl className="ne-project-card__details">
           <div>
-            <dt className="ne-project-card__dt">Scope</dt>
+            <dt className="ne-project-card__dt">{project.externalUrl ? 'Brief' : 'Scope'}</dt>
             <dd className="ne-project-card__dd">{project.problem}</dd>
           </div>
           <div>
-            <dt className="ne-project-card__dt">Execution</dt>
+            <dt className="ne-project-card__dt">{project.externalUrl ? 'Overview' : 'Execution'}</dt>
             <dd className="ne-project-card__dd">{project.solution}</dd>
           </div>
         </dl>
 
         <div className="ne-project-card__footer">
-          <Link href={detailHref} className="ne-project-card__cta">
-            <span>View installation details</span>
-            <span className="ne-project-card__arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
+          {project.externalUrl ? (
+            <a
+              href={project.externalUrl}
+              className="ne-project-card__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Visit live website</span>
+              <span className="ne-project-card__arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          ) : (
+            <Link href={detailHref} className="ne-project-card__cta">
+              <span>View installation details</span>
+              <span className="ne-project-card__arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          )}
         </div>
       </div>
     </article>

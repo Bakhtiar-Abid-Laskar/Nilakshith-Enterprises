@@ -1805,10 +1805,19 @@ html:not(.no-js) .ne-timeline-shell.is-inview .ne-stepped-process__item:nth-chil
   overflow: hidden;
 }
 
+.ne-project-card__media--website {
+  background: #11131a;
+}
+
 .ne-project-card__img {
   object-fit: cover;
   object-position: center 22%;
   transition: transform 180ms var(--ease-out);
+}
+
+.ne-project-card__img--contain {
+  object-fit: contain;
+  object-position: center;
 }
 
 .ne-project-card__photo-count {

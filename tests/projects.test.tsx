@@ -2,7 +2,12 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ProjectsShowcase } from '@/components/ProjectsShowcase';
-import { PROJECTS, hasProjects, type ProjectItem } from '@/content/projects';
+import {
+  PROJECTS,
+  getProjectsByCategory,
+  hasProjects,
+  type ProjectItem,
+} from '@/content/projects';
 
 const SAMPLE_FIXTURE: readonly ProjectItem[] = [
   {
@@ -68,5 +73,24 @@ describe('Projects portfolio module', () => {
     expect(solarBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText('Test Showroom CCTV')).not.toBeInTheDocument();
     expect(screen.getByText('Test Clinic Solar')).toBeInTheDocument();
+  });
+
+  it('lists the three website projects under the Website Design filter with live links', () => {
+    const websiteProjects = getProjectsByCategory('website-design');
+
+    expect(websiteProjects.map((project) => project.slug)).toEqual([
+      'south-city-hospital-website',
+      'avalin-laboratories-website',
+      'digital-solution-website',
+    ]);
+
+    render(<ProjectsShowcase projects={websiteProjects} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Website Design' }));
+
+    const liveLinks = screen.getAllByRole('link', { name: /Visit live website/i });
+    expect(liveLinks).toHaveLength(3);
+    expect(liveLinks[0]).toHaveAttribute('href', 'https://southcityhospital.in/');
+    expect(liveLinks[0]).toHaveAttribute('target', '_blank');
+    expect(screen.getByText(/patient-focused homepage/i)).toBeInTheDocument();
   });
 });

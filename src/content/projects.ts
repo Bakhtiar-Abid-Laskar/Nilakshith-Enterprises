@@ -26,6 +26,7 @@ export interface ProjectItem {
   readonly problem: string;
   readonly solution: string;
   readonly photos: readonly ProjectPhoto[];
+  readonly externalUrl?: string;
   readonly featured?: boolean;
 }
 
@@ -136,7 +137,67 @@ function mapGroupToProjectItem(group: ProcessedProjectGroup): ProjectItem {
   };
 }
 
-export const PROJECTS: readonly ProjectItem[] = GENERATED_PROJECT_GROUPS.map(mapGroupToProjectItem);
+const WEBSITE_PROJECTS: readonly ProjectItem[] = [
+  {
+    slug: 'south-city-hospital-website',
+    name: 'South City Hospital Website',
+    category: 'website-design',
+    problem: 'Help patients find hospital information, care services, and emergency contacts online.',
+    solution:
+      'A patient-focused homepage introduces the hospital’s multi-specialty care and provides clear routes to essential information and emergency assistance.',
+    externalUrl: 'https://southcityhospital.in/',
+    photos: [
+      {
+        src: '/images/projects/south-city-hospital-website-hero.webp',
+        alt: 'Homepage hero screenshot of the South City Hospital website',
+        width: 1440,
+        height: 924,
+        caption: 'South City Hospital website homepage hero.',
+      },
+    ],
+  },
+  {
+    slug: 'avalin-laboratories-website',
+    name: 'Avalin Laboratories Website',
+    category: 'website-design',
+    problem: 'Create a clear online presence for Avalin Laboratories and its pharmaceutical work.',
+    solution:
+      'The site presents the company’s pharmaceutical focus and corporate information in a polished, brand-led homepage.',
+    externalUrl: 'https://www.avalinlaboratories.com/',
+    photos: [
+      {
+        src: '/images/projects/avalin-laboratories-website-hero.webp',
+        alt: 'Homepage hero screenshot of the Avalin Laboratories website',
+        width: 1440,
+        height: 650,
+        caption: 'Avalin Laboratories website homepage hero.',
+      },
+    ],
+  },
+  {
+    slug: 'digital-solution-website',
+    name: 'Digital Solution Website',
+    category: 'website-design',
+    problem: 'Help a local IT provider explain its services and make it easy to request assistance.',
+    solution:
+      'The homepage highlights computer and laptop support, CCTV, networking, IT products, and clear quote and contact actions.',
+    externalUrl: 'https://digitalsolution.cc/',
+    photos: [
+      {
+        src: '/images/projects/digital-solution-website-hero.webp',
+        alt: 'Homepage hero screenshot of the Digital Solution website',
+        width: 1440,
+        height: 474,
+        caption: 'Digital Solution website homepage hero.',
+      },
+    ],
+  },
+];
+
+export const PROJECTS: readonly ProjectItem[] = [
+  ...GENERATED_PROJECT_GROUPS.map(mapGroupToProjectItem),
+  ...WEBSITE_PROJECTS,
+];
 
 export function hasProjects(): boolean {
   return PROJECTS.length > 0;

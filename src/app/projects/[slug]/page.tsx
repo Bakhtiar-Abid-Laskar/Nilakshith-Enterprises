@@ -190,15 +190,22 @@ export default async function ProjectDetailPage({
                   </div>
                 )}
                 <div>
-                  <dt className="ne-project-card__dt">Requirement</dt>
+                  <dt className="ne-project-card__dt">{project.externalUrl ? 'Project brief' : 'Requirement'}</dt>
                   <dd className="ne-project-card__dd">{project.problem}</dd>
                 </div>
                 <div>
-                  <dt className="ne-project-card__dt">Execution Delivered</dt>
+                  <dt className="ne-project-card__dt">
+                    {project.externalUrl ? 'Website overview' : 'Execution Delivered'}
+                  </dt>
                   <dd className="ne-project-card__dd">{project.solution}</dd>
                 </div>
               </dl>
               <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                {project.externalUrl && (
+                  <Button href={project.externalUrl} external variant="primary">
+                    Visit Live Website →
+                  </Button>
+                )}
                 <Button href={`/${project.category}`} variant="secondary" compact>
                   Explore {categoryName} →
                 </Button>
@@ -213,9 +220,15 @@ export default async function ProjectDetailPage({
 
       <section className="ds-section ds-surface-paper" data-strip-accent="3" aria-labelledby="project-photos-heading">
         <div className="ds-container">
-          <Eyebrow align="left">FIELD PHOTOGRAPHS</Eyebrow>
+          <Eyebrow align="left">
+            {project.externalUrl ? 'WEBSITE PREVIEW' : 'FIELD PHOTOGRAPHS'}
+          </Eyebrow>
           <h2 id="project-photos-heading" className="ds-h2" style={{ marginTop: '8px', marginBottom: '20px' }}>
-            Installation Gallery ({project.photos.length} {project.photos.length === 1 ? 'photo' : 'photos'})
+            {project.externalUrl
+              ? 'Homepage Hero Preview'
+              : `Installation Gallery (${project.photos.length} ${
+                  project.photos.length === 1 ? 'photo' : 'photos'
+                })`}
           </h2>
           <ProjectDetailGallery
             projectName={project.name}
